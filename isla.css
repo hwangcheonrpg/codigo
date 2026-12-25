@@ -1,0 +1,240 @@
+/* ===== Sistema de la isla (tema /t3) ===== */
+.vade{
+--hj:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/cronicas/hoja-dia.webp);
+--nt:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/cronicas/nota-dia.webp);
+--tr:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/cronicas/tira1-dia.webp);
+--so:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/cronicas/soga-dia.webp);
+--am:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/cronicas/amuleto.webp);
+--tx:var(--littera);--t2:color-mix(in srgb,var(--littera) 64%,var(--pallor));--ro:color-mix(in srgb,var(--rubor) 76%,var(--littera));--cl:#f0e2db;--rb:#6b2a29;
+--fo:color-mix(in srgb,var(--pallor) 48%,var(--fundus));
+position:relative;box-sizing:border-box;padding:0 0 60px;counter-reset:vd;font:13px/1.65 Arial,sans-serif;color:var(--tx);
+background:linear-gradient(color-mix(in srgb,var(--fo) 46%,transparent) 200px,var(--fo) 610px),var(--i-montes) 50% 0/1120px auto no-repeat,var(--i-caelum) 50% 0/1120px auto no-repeat,var(--fo);
+clip-path:polygon(0 5px,11% 0,27% 6px,46% 1px,68% 5px,87% 0,100% 4px,99.7% 12%,100% 27%,99.6% 44%,100% 63%,99.7% 81%,100% 100%,74% calc(100% - 5px),49% 100%,22% calc(100% - 6px),0 100%,.4% 79%,0 57%,.3% 36%,0 18%)}
+.abyssus .vade{
+--hj:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/cronicas/hoja-noche.webp);
+--nt:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/cronicas/nota-noche.webp);
+--tr:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/cronicas/tira1-noche.webp);
+--so:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/cronicas/soga-noche.webp);
+--am:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/cronicas/alta-noche.webp);
+--ro:color-mix(in srgb,var(--rubor) 29%,var(--littera));--fo:var(--fundus)}
+
+.vade *{box-sizing:border-box;min-width:0}
+.vade :is(ul,ol,li,dl,dt,dd){margin:0;padding:0;list-style:none}
+.vade p{margin:0 0 9px;font:inherit;color:inherit}
+.vade :is(p,ul,ol,table):last-child{margin-bottom:0}
+.vade :is(b,em,i){color:inherit;font-style:normal}
+.vade :is(h2,h3){margin:0 0 12px;padding:0;border:0;background:none;font:400 44px/.95 Hwangcheon,Arial,sans-serif;letter-spacing:0;text-transform:uppercase;color:inherit}
+.vade.vade h4{display:block;height:auto;margin:20px 0 7px;padding:0;border:0;background:none;font:400 21px/1.08 Hwangcheon,Arial,sans-serif;letter-spacing:0;text-transform:uppercase;color:inherit}
+.vade.vade h4:first-child{margin-top:0}
+.vade a[href]{padding:2px 6px;font:700 10px/1.6 Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:var(--cl);background:var(--rb);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.vade a[href]:hover{color:var(--cl);background:var(--rubor);text-decoration:none}
+.vade .gi{width:34px;height:34px;color:var(--ro)}
+.vade .ms{font:400 17px/1 "Material Symbols Outlined";font-feature-settings:"liga";letter-spacing:0;text-transform:none;white-space:nowrap}
+.vade input{position:fixed;top:0;left:0;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
+.vade label{padding:0;color:inherit;cursor:pointer}
+
+/* cabecera e indice */
+.vd-c{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:0 40px;align-items:end;padding:150px 64px 0;background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/caza-soga.webp) 50% -18px/1120px auto no-repeat}
+.vade .vd-c h2{margin:0;font-size:128px;line-height:.8}
+.vd-c h2 span{display:block;width:430px;max-width:100%;margin:10px 0 0 76px;padding:19px 0 17px 40px;font-size:62px;line-height:1;color:var(--cl);background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/cronicas/roja.webp) 0 0/100% 100% no-repeat}
+.vd-c>div{padding:16px 24px;border:14px solid transparent;border-image:var(--nt) 40 fill/20px stretch}
+.vd-in{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.04fr 1fr .92fr;gap:0 16px;align-items:start;margin:34px 0 0!important;padding:30px 0 0!important;background:var(--so) 0 0/100% 42px no-repeat}
+.vade .vd-in>li{position:relative;margin-top:var(--y,0);padding:66px 28px 72px;color:var(--cl);border:1px solid transparent;border-image:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/cronicas/amuleto-rojo.webp) 66 28 fill/66px 30px stretch}
+.vd-in>li::before{content:"";position:absolute;left:50%;top:-34px;width:42px;height:68px;margin-left:-21px;background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/cronicas/nudo.webp) 50% 0/contain no-repeat}
+.vd-in>li:nth-child(1){--y:14px}.vd-in>li:nth-child(2){--y:4px}.vd-in>li:nth-child(3){--y:20px}.vd-in>li:nth-child(4){--y:8px}
+.vade .vd-in b{display:block;margin-bottom:10px;font:400 25px/1 Hwangcheon,Arial,sans-serif;text-transform:uppercase}
+.vade .vd-in ol a[href]{display:block;padding:4px 0;line-height:1.3;background:none}
+.vade .vd-in ol a[href]:hover{color:#fff;background:none}
+.vade .vd-in p{font-size:12px;line-height:1.5}
+
+/* titulo de cada parte */
+.vd-p{display:flex;align-items:center;gap:20px;height:112px;margin:66px 0 28px;padding:0 0 4px 60px;color:var(--cl);background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/cronicas/roja.webp) 14px 50%/690px 112px no-repeat,var(--so) 0 50%/100% 46px no-repeat}
+.vade .vd-p b{font:400 34px/1 Hwangcheon,Arial,sans-serif;text-transform:uppercase}
+.vade .vd-p span{max-width:330px;font-size:12px;line-height:1.45}
+
+/* hojas */
+.vd-s{position:relative;display:grid;grid-template-columns:178px minmax(0,1fr);gap:0 36px;margin:0 60px 26px 22px;padding:12px 30px 18px 14px;border:28px solid transparent;border-image:var(--hj) 44 fill/28px stretch;scroll-margin-top:86px}
+.vd-s.x{margin:0 22px 26px 60px;border-image-source:var(--nt)}
+.vade .vd-m{display:flex;flex-direction:column;margin:0;padding:2px 34px 26px 0;font-size:12px;line-height:1.5;color:var(--t2);background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/cuentas/hilo.webp) 100% 0/34px auto repeat-y}
+.vd-m::before{order:-2;counter-increment:vd;content:counter(vd);margin-bottom:16px;font:400 88px/.82 Hwangcheon,Arial,sans-serif;color:var(--ro)}
+.vd-m::after{order:-1;content:"En corto";margin-bottom:3px;font:700 9px/1.4 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ro)}
+.vd-2{display:grid;grid-template-columns:1fr 1fr;gap:0 34px;margin-bottom:9px}
+.vd-2.a{grid-template-columns:1.25fr 1fr}
+.vade .vd-nt{margin:14px 0 12px;padding:11px 16px;background:color-mix(in srgb,var(--rubor) 20%,transparent);clip-path:polygon(0 4%,38% 0,71% 4%,100% 0,99.4% 52%,100% 97%,60% 100%,27% 96%,0 100%,.6% 48%)}
+
+/* lo que se abre */
+.vd-d{margin-top:12px;background:color-mix(in srgb,var(--tx) 9%,transparent);clip-path:polygon(0 3px,24% 0,57% 4px,82% 0,100% 3px,99.7% 48%,100% 100%,68% calc(100% - 4px),33% 100%,0 calc(100% - 3px),.3% 52%)}
+.vd-d+.vd-d{margin-top:5px}
+.vd-d summary{display:flex;justify-content:space-between;gap:18px;padding:12px 16px;font:700 10px/1.35 Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;list-style:none}
+.vd-d summary::-webkit-details-marker{display:none}
+.vd-d summary::after{content:"Abrir";flex:none;color:var(--ro)}
+.vd-d[open] summary::after{content:"Cerrar"}
+.vd-d>div{padding:2px 16px 16px}
+
+/* listas y tablas */
+.vd-l li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:5px 9px;line-height:1.45}
+.vd-l li:nth-child(odd),.vade table tr:nth-child(even){background:color-mix(in srgb,var(--tx) 7%,transparent)}
+.vade :is(.vd-l,.vd-gr,.vd-z,.vd-pu)+p{margin-top:12px}
+.vd-l b{flex:none;color:var(--ro);text-align:right}
+.vade table{display:table;width:100%;margin:10px 0 14px;border:0;border-collapse:collapse;background:none}
+.vade table :is(th,td){padding:7px 9px;border:0;background:none;text-align:left;vertical-align:top;font:12.5px/1.45 Arial,sans-serif;color:inherit}
+.vade table th{font:700 9.5px/1.35 Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase;vertical-align:bottom;color:var(--t2)}
+.vade table.n :is(th,td)+:is(th,td){text-align:center;white-space:nowrap}
+.vade table.n td+td{font-weight:700;color:var(--ro)}
+.vade table td:first-child b{text-transform:uppercase;font-size:11.5px}
+.vade dt{font-weight:700;font-size:11.5px;text-transform:uppercase;color:var(--ro)}
+.vade dl dd{margin:0 0 9px;line-height:1.5}
+.vade .vd-pu li{position:relative;margin-bottom:7px;padding-left:16px}
+.vd-pu li::before{content:"";position:absolute;left:0;top:8px;width:9px;height:4px;background:var(--ro);clip-path:polygon(0 30%,100% 0,92% 100%,6% 82%)}
+
+/* pasos numerados */
+.vd-n{display:grid;grid-template-columns:1fr 1fr;gap:16px 30px;margin-bottom:9px;counter-reset:n}
+.vade .vd-n li{position:relative;padding-left:50px;counter-increment:n}
+.vd-n li::before{content:counter(n);position:absolute;left:0;top:2px;font:400 54px/.8 Hwangcheon,Arial,sans-serif;color:var(--ro)}
+.vade .vd-n b{display:block;font:400 21px/1.15 Hwangcheon,Arial,sans-serif;text-transform:uppercase}
+
+/* grupos */
+.vd-gr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:16px -10px 14px -14px!important}
+.vade .vd-gr li{padding:62px 20px 62px;font-size:11.5px;line-height:1.5;border:1px solid transparent;border-image:var(--am) 66 26 fill/58px 18px stretch}
+.vd-gr li:nth-child(2n){margin-top:12px}
+.vd-gr i{display:block;margin-bottom:8px;font:400 40px/1 minuta;text-align:center;color:var(--ga)}
+.vd-gr i::before{content:var(--g)}
+.vade .vd-gr b{display:block;margin-bottom:5px;font:700 11px/1.2 Arial,sans-serif;text-transform:uppercase;text-align:center;color:var(--ga)}
+
+/* cordura: la cuerda que se adelgaza */
+.vd-co{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:18px 0 16px!important}
+.vade .vd-co li{padding:52px 12px 0 0;font-size:12px;line-height:1.45;background:var(--so) var(--x,0) 50%/760px 44px no-repeat;background-position-y:0}
+.vd-co li:nth-child(1){--x:0}
+.vade .vd-co li:nth-child(2){--x:-140px;background-size:760px 33px;background-position-y:5px}
+.vade .vd-co li:nth-child(3){--x:-280px;background-size:760px 23px;background-position-y:10px}
+.vade .vd-co li:nth-child(4){--x:-420px;background-size:760px 12px;background-position-y:16px}
+.vade .vd-co li:nth-child(5){background:none}
+.vade .vd-co em{display:block;font:400 25px/1 Hwangcheon,Arial,sans-serif;color:var(--ro)}
+.vade .vd-co b{display:block;margin:3px 0 2px;font-size:11.5px;text-transform:uppercase}
+
+/* alma: el papel que se va rompiendo */
+.vd-al{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;align-items:start;margin:18px 0 16px!important}
+.vade .vd-al li{height:var(--h);padding:15px 6px 0;font:700 10px/1.2 Arial,sans-serif;text-align:center;text-transform:uppercase;color:var(--cl);background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/cronicas/roja.webp) var(--x,0) -20px/900px 200px;clip-path:polygon(2% 3px,46% 0,98% 4px,100% 60%,97% 86%,84% 95%,71% 87%,55% 100%,41% 89%,26% 97%,12% 88%,0 94%,3% 48%)}
+.vd-al li:nth-child(1){--h:158px;--x:-40px}.vd-al li:nth-child(2){--h:136px;--x:-170px}.vd-al li:nth-child(3){--h:114px;--x:-300px}.vd-al li:nth-child(4){--h:92px;--x:-430px}.vd-al li:nth-child(5){--h:70px;--x:-90px}
+.vade .vd-al li:nth-child(6){--h:48px;color:var(--tx);background:color-mix(in srgb,var(--tx) 26%,transparent)}
+
+/* tres salidas */
+.vd-3{display:grid;grid-template-columns:.8fr .9fr 1.5fr;gap:0 24px}
+
+/* zonas */
+.vd-z{display:grid;grid-template-columns:1.18fr 1fr 1.1fr .96fr 1.08fr;gap:12px;margin:18px 0 6px!important}
+.vade .vd-z li{font-size:12px;line-height:1.5}
+.vd-z li::before{content:"";display:block;height:150px;margin:var(--y,0) 0 9px;background:var(--z) 50% 50%/cover no-repeat;clip-path:polygon(3% 2%,31% 0,66% 3%,98% 1%,100% 38%,97% 71%,99% 98%,62% 96%,34% 100%,1% 97%,3% 62%,0 29%)}
+.vd-z li:nth-child(2n){--y:14px}
+.vd-z b{display:block;margin-bottom:3px;font:400 23px/1 Hwangcheon,Arial,sans-serif;text-transform:uppercase}
+.vade .vd-z a[href]{display:inline-block;margin-top:7px;font-size:9px}
+.z1{--z:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/hanseong-comeback.webp)}
+.z2{--z:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/haemu-comeback.webp)}
+.z3{--z:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/seori-comeback.webp)}
+.z4{--z:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/noeul-comeback.webp)}
+.z5{--z:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/hwaro-comeback.webp)}
+.abyssus .z1{--z:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/hanseong-bn_profundo.webp)}
+.abyssus .z2{--z:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/haemu-bn_profundo.webp)}
+.abyssus .z3{--z:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/seori-bn_profundo.webp)}
+.abyssus .z4{--z:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/noeul-bn_profundo.webp)}
+.abyssus .z5{--z:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/hwaro-bn_profundo.webp)}
+
+/* hallazgos y pistas */
+.vd-h{display:grid;grid-template-columns:1fr 1fr;gap:16px 28px;margin:14px 0 16px!important}
+.vade .vd-h li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 14px;align-items:start;line-height:1.5}
+.vade .vd-h .gi{width:42px;height:42px}
+.vd-h b{display:block;font-size:11.5px;text-transform:uppercase}
+.vd-h small{display:block;margin-top:2px;font:700 10px/1.4 Arial,sans-serif;color:var(--ro)}
+.vd-pi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 16px;margin:10px 0 12px!important}
+.vade .vd-pi li{display:flex;align-items:center;gap:10px;font-size:12px;line-height:1.35}
+.vade .vd-pi .gi{width:26px;height:26px}
+.vd-pi b{display:block;font-size:11px;text-transform:uppercase}
+
+/* ejemplos en vivo */
+.vd-ej{--tx:#dedbd6;--t2:#aaa5a0;--ro:#cf9a95;position:relative;margin:0 14px 30px;padding:18px 34px 30px;color:var(--tx);border:34px solid transparent;border-image:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/cronicas/negra.webp) 60 fill/34px stretch;scroll-margin-top:86px}
+.abyssus .vade .vd-ej{border-image-source:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/cronicas/negra.webp)}
+.vade .vd-ej>h3{font-size:72px;line-height:.86}
+.vade .vd-ej>p{max-width:690px}
+.vd-le{display:flex;flex-wrap:wrap;gap:8px 22px;margin:16px 0 20px!important}
+.vade .vd-le li{display:flex;align-items:center;gap:7px;font-size:12px}
+.vd-ta{display:flex;gap:8px;padding-top:24px;background:var(--so) 0 0/100% 40px no-repeat}
+.vade .vd-ta label{flex:1;display:block;padding:30px 10px 26px;font:400 20px/1.05 Hwangcheon,Arial,sans-serif;text-align:center;text-transform:uppercase;color:#2b2521;border:1px solid transparent;border-image:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/cronicas/amuleto.webp) 26 fill/20px stretch;transition:translate .3s}
+.vade .vd-ta label:hover{translate:0 4px}
+.vd-ej>input:nth-of-type(1):checked~.vd-ta label:nth-child(1),.vd-ej>input:nth-of-type(2):checked~.vd-ta label:nth-child(2),.vd-ej>input:nth-of-type(3):checked~.vd-ta label:nth-child(3),.vd-ej>input:nth-of-type(4):checked~.vd-ta label:nth-child(4),.vd-ej>input:nth-of-type(5):checked~.vd-ta label:nth-child(5){color:#f0e2db;translate:0 8px;border-image-source:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/cronicas/amuleto-rojo.webp)}
+.vd-ej>input:nth-of-type(1):focus-visible~.vd-ta label:nth-child(1),.vd-ej>input:nth-of-type(2):focus-visible~.vd-ta label:nth-child(2),.vd-ej>input:nth-of-type(3):focus-visible~.vd-ta label:nth-child(3),.vd-ej>input:nth-of-type(4):focus-visible~.vd-ta label:nth-child(4),.vd-ej>input:nth-of-type(5):focus-visible~.vd-ta label:nth-child(5),.vd-d summary:focus-visible{outline:2px solid var(--ro);outline-offset:-4px}
+.vd-ca{display:none;padding-top:26px}
+.vd-ej>input:nth-of-type(1):checked~.vd-pa>:nth-child(1),.vd-ej>input:nth-of-type(2):checked~.vd-pa>:nth-child(2),.vd-ej>input:nth-of-type(3):checked~.vd-pa>:nth-child(3),.vd-ej>input:nth-of-type(4):checked~.vd-pa>:nth-child(4),.vd-ej>input:nth-of-type(5):checked~.vd-pa>:nth-child(5){display:block}
+.vd-tu{display:flex;flex-wrap:wrap;gap:5px;margin:14px 0 16px}
+.vade .vd-tu label{display:block;padding:9px 13px;font:700 10px/1.2 Arial,sans-serif;letter-spacing:.03em;text-transform:uppercase;color:#dedbd6;background:#34302e;clip-path:polygon(0 6%,48% 0,100% 5%,98.5% 95%,50% 100%,1% 93%)}
+.vade .vd-tu label:hover{background:#4d3a38}
+.vd-ca>input:nth-of-type(1):checked~.vd-tu label:nth-child(1),.vd-ca>input:nth-of-type(2):checked~.vd-tu label:nth-child(2),.vd-ca>input:nth-of-type(3):checked~.vd-tu label:nth-child(3),.vd-ca>input:nth-of-type(4):checked~.vd-tu label:nth-child(4),.vd-ca>input:nth-of-type(5):checked~.vd-tu label:nth-child(5),.vd-ca>input:nth-of-type(6):checked~.vd-tu label:nth-child(6){color:var(--cl);background:var(--rubor)}
+.vd-ca>input:nth-of-type(1):focus-visible~.vd-tu label:nth-child(1),.vd-ca>input:nth-of-type(2):focus-visible~.vd-tu label:nth-child(2),.vd-ca>input:nth-of-type(3):focus-visible~.vd-tu label:nth-child(3),.vd-ca>input:nth-of-type(4):focus-visible~.vd-tu label:nth-child(4),.vd-ca>input:nth-of-type(5):focus-visible~.vd-tu label:nth-child(5),.vd-ca>input:nth-of-type(6):focus-visible~.vd-tu label:nth-child(6){outline:2px solid var(--ro);outline-offset:-4px}
+.vd-ps>div{display:none;grid-template-columns:minmax(0,1fr) 236px;gap:14px 26px;align-items:start}
+.vd-ca>input:nth-of-type(1):checked~.vd-ps>:nth-child(1),.vd-ca>input:nth-of-type(2):checked~.vd-ps>:nth-child(2),.vd-ca>input:nth-of-type(3):checked~.vd-ps>:nth-child(3),.vd-ca>input:nth-of-type(4):checked~.vd-ps>:nth-child(4),.vd-ca>input:nth-of-type(5):checked~.vd-ps>:nth-child(5),.vd-ca>input:nth-of-type(6):checked~.vd-ps>:nth-child(6){display:grid}
+
+/* el mensaje de mentira */
+.vd-po{--tx:var(--littera);--t2:color-mix(in srgb,var(--littera) 64%,var(--pallor));--ro:color-mix(in srgb,var(--rubor) 76%,var(--littera));padding:8px 16px 10px;color:var(--tx);border:20px solid transparent;border-image:var(--hj) 44 fill/24px stretch}
+.abyssus .vade .vd-po{--ro:color-mix(in srgb,var(--rubor) 29%,var(--littera))}
+.vade .vd-qu{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin-bottom:10px;padding-bottom:8px;font-size:11px;color:var(--t2);background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/cronicas/rama.webp) 0 100%/330px 14px no-repeat}
+.vade .vd-qu b{font:700 13px/1.2 Arial,sans-serif;text-transform:uppercase;color:var(--ga,var(--tx))}
+.vade .vd-qu+p{padding-top:6px;line-height:1.75;text-align:justify}
+.vade .vd-pl,.vd-po::after{font-size:11px;color:var(--t2)}
+.vd-po::after{content:"Aquí van tus 250 palabras. Te mostramos solo un pedazo"}
+.vd-po.n::after{content:none}
+.vd-bo{display:inline-block;margin:0 6px 4px 0;padding:6px 11px;font:700 10px/1.2 Arial,sans-serif;text-transform:uppercase;color:var(--cl);background:var(--rb);clip-path:polygon(0 8%,40% 0,100% 6%,98% 94%,50% 100%,1% 94%)}
+.vd-re{padding:4px 2px 0}
+.vade .vd-re h4{margin:0 0 6px;font-size:23px}
+.vd-da{display:grid;grid-template-columns:74px minmax(0,1fr);gap:0 16px;align-items:center;margin:12px 0}
+.vd-da>b{display:grid;place-items:center;width:74px;height:74px;font:400 40px/1 Hwangcheon,Arial,sans-serif;color:#17110f;background:#b9b1a5;-webkit-mask:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/cronicas/sello-dia.webp) 50%/contain no-repeat;mask:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/cronicas/sello-dia.webp) 50%/contain no-repeat}
+.vd-da.si>b{color:#f0e2db;background:#8c3c3d}
+.vd-su{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0 12px!important}
+.vade .vd-su li{flex:1 1 70px;padding:7px 8px 8px;font-size:10.5px;line-height:1.3;background:#26221f}
+.vd-su b{display:block;font:700 17px/1.2 Arial,sans-serif;color:var(--ro)}
+.vade .vd-su li:last-child{color:#f0e2db;background:#6b2a29}
+.vade .vd-su li:last-child b{color:#f0e2db}
+.vade s{display:block;text-decoration:none;height:7px;margin-top:4px;background:color-mix(in srgb,var(--tx) 20%,transparent);clip-path:polygon(0 20%,40% 0,100% 16%,99.6% 84%,55% 100%,.3% 88%)}
+.vade s::before{content:"";display:block;width:var(--v);height:100%;background:#a34a48}
+.vd-no{grid-column:2;grid-row:1/4}
+.vade .vd-no li{margin-bottom:6px;padding:9px 12px 11px;font-size:12px;line-height:1.5;color:var(--tx);border:6px solid transparent;border-image:var(--tr) 26 40 fill/12px 16px stretch;--tx:var(--littera)}
+.abyssus .vade .vd-no li{background:#2c2927;border-image:none;clip-path:polygon(0 3%,45% 0,100% 2%,98.5% 50%,100% 97%,60% 100%,1% 98%,2% 46%)}
+.vd-no li:nth-child(even){rotate:.7deg}
+.vd-no li:nth-child(odd){rotate:-.5deg}
+.vd-no li::before{display:block;margin-bottom:2px;font:700 9px/1.4 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--rubor)}
+.abyssus .vd-no li::before{color:#cf9a95}
+.vd-no .j::before{content:"Lo haces tú"}.vd-no .d::before{content:"Lo decide el dado"}.vd-no .f::before{content:"Va a tu perfil"}.vd-no .s::before{content:"Lo hace el staff"}
+.vd-es{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:4px!important;padding:12px 16px 14px!important;background:#26221f;clip-path:polygon(0 4%,33% 0,70% 5%,100% 1%,99.5% 97%,58% 100%,21% 96%,.4% 100%)}
+.vade .vd-es li{flex:1 1 150px;font-size:12px}
+.vd-es b{float:right;color:#f0e2db}
+.vade .vd-ps>div>label{grid-column:1/-1;justify-self:end;padding:11px 18px;font:700 10px/1.2 Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--cl);background:var(--rubor);clip-path:polygon(0 8%,40% 0,100% 6%,98.5% 94%,50% 100%,1% 94%)}
+.vade .vd-ps>div>label:hover{background:#a34a48}
+.quies .vade *{transition:none}
+
+@media (max-width:900px){
+.vd-c{grid-template-columns:minmax(0,1fr);gap:24px;padding:120px 24px 0;background-size:900px auto}
+.vade .vd-c h2{font-size:84px}.vd-c h2 span{margin-left:30px;font-size:48px}
+.vd-in,.vd-ta{grid-template-columns:1fr 1fr;gap:30px 12px}
+.vd-p{height:auto;min-height:104px;padding:20px 40px;background-size:100% 100%,100% 40px;background-position:0 50%}
+.vd-s,.vd-s.x{grid-template-columns:minmax(0,1fr);margin:0 8px 20px;padding:6px 8px 12px;border-width:20px}
+.vade .vd-m{display:block;padding:0 0 16px;background:none}
+.vd-m::before{float:left;margin:0 16px 0 0;font-size:62px}
+.vd-m::after{content:none}
+.vd-gr{grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0!important}
+.vd-z{grid-template-columns:repeat(3,minmax(0,1fr))}
+.vd-ej{margin:0 4px 20px;padding:8px 10px 16px;border-width:20px}
+.vd-ta{flex-wrap:wrap}.vade .vd-ta label{flex:1 1 30%}
+.vd-ps>div{grid-template-columns:minmax(0,1fr)}
+.vd-no{grid-column:1;grid-row:auto}
+}
+@media (max-width:600px){
+.vade .vd-c h2{font-size:62px}.vd-c h2 span{width:auto;margin-left:0;padding-left:26px;font-size:42px}.vade h3{font-size:34px}.vade .vd-ej>h3{font-size:46px}
+.vd-in,.vd-2,.vd-2.a,.vd-3,.vd-n,.vd-h{grid-template-columns:minmax(0,1fr);gap:14px}
+.vd-in{gap:30px}
+.vd-p{flex-direction:column;align-items:flex-start;gap:4px}
+.vd-gr,.vd-z,.vd-pi{grid-template-columns:1fr 1fr}
+.vd-co{grid-template-columns:minmax(0,1fr);gap:12px}
+.vd-al{grid-template-columns:repeat(3,minmax(0,1fr))}
+.vade table :is(th,td){padding:6px 5px;font-size:11.5px}
+.vade table th{font-size:9px}
+.vade table.n :is(th,td)+:is(th,td){white-space:normal}
+.vade .vd-ta label{flex-basis:44%}
+}
