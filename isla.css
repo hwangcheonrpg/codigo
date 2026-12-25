@@ -30,7 +30,6 @@ clip-path:polygon(0 5px,11% 0,27% 6px,46% 1px,68% 5px,87% 0,100% 4px,99.7% 12%,1
 .vade a[href]:hover{color:var(--cl);background:var(--rubor);text-decoration:none}
 .vade .gi{width:34px;height:34px;color:var(--ro)}
 .vade .ms{font:400 17px/1 "Material Symbols Outlined";font-feature-settings:"liga";letter-spacing:0;text-transform:none;white-space:nowrap}
-.vade input{position:fixed;top:0;left:0;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
 .vade label{padding:0;color:inherit;cursor:pointer}
 
 /* cabecera e indice */
@@ -38,14 +37,15 @@ clip-path:polygon(0 5px,11% 0,27% 6px,46% 1px,68% 5px,87% 0,100% 4px,99.7% 12%,1
 .vade .vd-c h2{margin:0;font-size:128px;line-height:.8}
 .vd-c h2 span{display:block;width:430px;max-width:100%;margin:10px 0 0 76px;padding:19px 0 17px 40px;font-size:62px;line-height:1;color:var(--cl);background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/cronicas/roja.webp) 0 0/100% 100% no-repeat}
 .vd-c>div{padding:16px 24px;border:14px solid transparent;border-image:var(--nt) 40 fill/20px stretch}
-.vd-in{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.04fr 1fr .92fr;gap:0 16px;align-items:start;margin:34px 0 0!important;padding:30px 0 0!important;background:var(--so) 0 0/100% 42px no-repeat}
-.vade .vd-in>li{position:relative;margin-top:var(--y,0);padding:66px 28px 72px;color:var(--cl);border:1px solid transparent;border-image:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/cronicas/amuleto-rojo.webp) 66 28 fill/66px 30px stretch}
+.vd-in{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 6px;align-items:start;margin:34px -26px 0!important;padding:30px 0 0!important;background:var(--so) 0 0/100% 42px no-repeat}
+.vade .vd-in>li{position:relative;margin-top:var(--y,0);padding:74px 42px 86px;color:var(--cl);border:1px solid transparent;border-image:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/cronicas/amuleto-rojo.webp) 66 28 fill/66px 28px stretch}
 .vd-in>li::before{content:"";position:absolute;left:50%;top:-34px;width:42px;height:68px;margin-left:-21px;background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/cronicas/nudo.webp) 50% 0/contain no-repeat}
 .vd-in>li:nth-child(1){--y:14px}.vd-in>li:nth-child(2){--y:4px}.vd-in>li:nth-child(3){--y:20px}.vd-in>li:nth-child(4){--y:8px}
-.vade .vd-in b{display:block;margin-bottom:10px;font:400 25px/1 Hwangcheon,Arial,sans-serif;text-transform:uppercase}
-.vade .vd-in ol a[href]{display:block;padding:4px 0;line-height:1.3;background:none}
-.vade .vd-in ol a[href]:hover{color:#fff;background:none}
+.vade .vd-in b{display:block;margin-bottom:12px;font:400 27px/1 Hwangcheon,Arial,sans-serif;text-transform:uppercase}
 .vade .vd-in p{font-size:12px;line-height:1.5}
+.vade .vd-in a[href]{display:flex;align-items:center;gap:8px;margin-bottom:4px;padding:6px 8px 6px 7px;font-size:9.5px;line-height:1.25;background:#421918;clip-path:polygon(0 6%,46% 0,100% 5%,98.6% 52%,100% 95%,52% 100%,.8% 94%);transition:translate .25s}
+.vade .vd-in a[href]:hover{color:#fff;background:#250d0c;translate:3px}
+.vd-in .ms{font-size:16px;color:#e0a49c}
 
 /* titulo de cada parte */
 .vd-p{display:flex;align-items:center;gap:20px;height:112px;margin:66px 0 28px;padding:0 0 4px 60px;color:var(--cl);background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/cronicas/roja.webp) 14px 50%/690px 112px no-repeat,var(--so) 0 50%/100% 46px no-repeat}
@@ -143,6 +143,7 @@ clip-path:polygon(0 5px,11% 0,27% 6px,46% 1px,68% 5px,87% 0,100% 4px,99.7% 12%,1
 .vd-h{display:grid;grid-template-columns:1fr 1fr;gap:16px 28px;margin:14px 0 16px!important}
 .vade .vd-h li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 14px;align-items:start;line-height:1.5}
 .vade .vd-h .gi{width:42px;height:42px}
+.vd-h li:last-child:nth-child(odd){grid-column:1/-1}
 .vd-h b{display:block;font-size:11.5px;text-transform:uppercase}
 .vd-h small{display:block;margin-top:2px;font:700 10px/1.4 Arial,sans-serif;color:var(--ro)}
 .vd-pi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 16px;margin:10px 0 12px!important}
@@ -150,69 +151,120 @@ clip-path:polygon(0 5px,11% 0,27% 6px,46% 1px,68% 5px,87% 0,100% 4px,99.7% 12%,1
 .vade .vd-pi .gi{width:26px;height:26px}
 .vd-pi b{display:block;font-size:11px;text-transform:uppercase}
 
-/* ejemplos en vivo */
-.vd-ej{--tx:#dedbd6;--t2:#aaa5a0;--ro:#cf9a95;position:relative;margin:0 14px 30px;padding:18px 34px 30px;color:var(--tx);border:34px solid transparent;border-image:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/cronicas/negra.webp) 60 fill/34px stretch;scroll-margin-top:86px}
-.abyssus .vade .vd-ej{border-image-source:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/cronicas/negra.webp)}
+/* los dos ejemplos que se juegan: el HTML de adentro lo arma el modulo ambientacion */
+.vd-ej{--tx:#dedbd6;--t2:#aaa5a0;--ro:#cf9a95;--cj:#26221f;position:relative;margin:0 14px 30px;padding:18px 34px 30px;color:var(--tx);border:34px solid transparent;border-image:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/cronicas/negra.webp) 60 fill/34px stretch;scroll-margin-top:86px}
 .vade .vd-ej>h3{font-size:72px;line-height:.86}
 .vade .vd-ej>p{max-width:690px}
-.vd-le{display:flex;flex-wrap:wrap;gap:8px 22px;margin:16px 0 20px!important}
-.vade .vd-le li{display:flex;align-items:center;gap:7px;font-size:12px}
-.vd-ta{display:flex;gap:8px;padding-top:24px;background:var(--so) 0 0/100% 40px no-repeat}
-.vade .vd-ta label{flex:1;display:block;padding:30px 10px 26px;font:400 20px/1.05 Hwangcheon,Arial,sans-serif;text-align:center;text-transform:uppercase;color:#2b2521;border:1px solid transparent;border-image:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/cronicas/amuleto.webp) 26 fill/20px stretch;transition:translate .3s}
-.vade .vd-ta label:hover{translate:0 4px}
-.vd-ej>input:nth-of-type(1):checked~.vd-ta label:nth-child(1),.vd-ej>input:nth-of-type(2):checked~.vd-ta label:nth-child(2),.vd-ej>input:nth-of-type(3):checked~.vd-ta label:nth-child(3),.vd-ej>input:nth-of-type(4):checked~.vd-ta label:nth-child(4),.vd-ej>input:nth-of-type(5):checked~.vd-ta label:nth-child(5){color:#f0e2db;translate:0 8px;border-image-source:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/cronicas/amuleto-rojo.webp)}
-.vd-ej>input:nth-of-type(1):focus-visible~.vd-ta label:nth-child(1),.vd-ej>input:nth-of-type(2):focus-visible~.vd-ta label:nth-child(2),.vd-ej>input:nth-of-type(3):focus-visible~.vd-ta label:nth-child(3),.vd-ej>input:nth-of-type(4):focus-visible~.vd-ta label:nth-child(4),.vd-ej>input:nth-of-type(5):focus-visible~.vd-ta label:nth-child(5),.vd-d summary:focus-visible{outline:2px solid var(--ro);outline-offset:-4px}
-.vd-ca{display:none;padding-top:26px}
-.vd-ej>input:nth-of-type(1):checked~.vd-pa>:nth-child(1),.vd-ej>input:nth-of-type(2):checked~.vd-pa>:nth-child(2),.vd-ej>input:nth-of-type(3):checked~.vd-pa>:nth-child(3),.vd-ej>input:nth-of-type(4):checked~.vd-pa>:nth-child(4),.vd-ej>input:nth-of-type(5):checked~.vd-pa>:nth-child(5){display:block}
-.vd-tu{display:flex;flex-wrap:wrap;gap:5px;margin:14px 0 16px}
-.vade .vd-tu label{display:block;padding:9px 13px;font:700 10px/1.2 Arial,sans-serif;letter-spacing:.03em;text-transform:uppercase;color:#dedbd6;background:#34302e;clip-path:polygon(0 6%,48% 0,100% 5%,98.5% 95%,50% 100%,1% 93%)}
-.vade .vd-tu label:hover{background:#4d3a38}
-.vd-ca>input:nth-of-type(1):checked~.vd-tu label:nth-child(1),.vd-ca>input:nth-of-type(2):checked~.vd-tu label:nth-child(2),.vd-ca>input:nth-of-type(3):checked~.vd-tu label:nth-child(3),.vd-ca>input:nth-of-type(4):checked~.vd-tu label:nth-child(4),.vd-ca>input:nth-of-type(5):checked~.vd-tu label:nth-child(5),.vd-ca>input:nth-of-type(6):checked~.vd-tu label:nth-child(6){color:var(--cl);background:var(--rubor)}
-.vd-ca>input:nth-of-type(1):focus-visible~.vd-tu label:nth-child(1),.vd-ca>input:nth-of-type(2):focus-visible~.vd-tu label:nth-child(2),.vd-ca>input:nth-of-type(3):focus-visible~.vd-tu label:nth-child(3),.vd-ca>input:nth-of-type(4):focus-visible~.vd-tu label:nth-child(4),.vd-ca>input:nth-of-type(5):focus-visible~.vd-tu label:nth-child(5),.vd-ca>input:nth-of-type(6):focus-visible~.vd-tu label:nth-child(6){outline:2px solid var(--ro);outline-offset:-4px}
-.vd-ps>div{display:none;grid-template-columns:minmax(0,1fr) 236px;gap:14px 26px;align-items:start}
-.vd-ca>input:nth-of-type(1):checked~.vd-ps>:nth-child(1),.vd-ca>input:nth-of-type(2):checked~.vd-ps>:nth-child(2),.vd-ca>input:nth-of-type(3):checked~.vd-ps>:nth-child(3),.vd-ca>input:nth-of-type(4):checked~.vd-ps>:nth-child(4),.vd-ca>input:nth-of-type(5):checked~.vd-ps>:nth-child(5),.vd-ca>input:nth-of-type(6):checked~.vd-ps>:nth-child(6){display:grid}
+#vd-j{min-height:560px;margin-top:18px}
+#vd-j button{margin:0;padding:0;border:0;border-radius:0;font:12px/1.4 Arial,sans-serif;text-align:left;color:inherit;background:none;cursor:pointer}
+#vd-j button:disabled{cursor:default}
+#vd-j :is(button,summary,textarea):focus-visible{outline:2px solid var(--ro);outline-offset:-3px}
+#vd-j .ms{font-size:18px}
+.te{font:400 34px/1 telum;color:var(--ro)}
+#vd-j h5{margin:16px 0 7px;padding:0;font:700 11px/1.3 Arial,sans-serif;text-transform:uppercase;color:var(--tx)}
+#vd-j h5 span{margin-left:8px;font-weight:400;text-transform:none;color:var(--t2)}
+.vd-ta{display:flex;gap:10px;padding-top:24px;background:var(--so) 0 0/100% 40px no-repeat}
+#vd-j .vd-ta button{display:flex;align-items:center;justify-content:center;gap:10px;width:230px;padding:28px 12px 24px;font:400 25px/1 Hwangcheon,Arial,sans-serif;text-transform:uppercase;color:#2b2521;border:1px solid transparent;border-image:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/cronicas/amuleto.webp) 26 fill/20px stretch}
+#vd-j .vd-ta button.on{color:var(--cl);border-image-source:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/cronicas/amuleto-rojo.webp)}
+.vade .vd-de{margin:16px 0 14px;max-width:690px}
+.vd-ju{display:grid;grid-template-columns:minmax(0,1fr) 224px;gap:0 22px;align-items:start}
+.vd-ju>div:last-child{position:sticky;top:90px}
+.vd-tr{padding:20px 22px 22px;background:var(--cj);clip-path:polygon(0 4px,31% 0,64% 5px,100% 1px,99.6% 47%,100% 100%,70% calc(100% - 5px),33% 100%,0 calc(100% - 3px),.4% 52%)}
+.vade.vade .vd-tr>h4{margin:0 0 6px;font-size:26px}
+.vd-tr .vd-vi+h4{margin-top:14px}
 
-/* el mensaje de mentira */
-.vd-po{--tx:var(--littera);--t2:color-mix(in srgb,var(--littera) 64%,var(--pallor));--ro:color-mix(in srgb,var(--rubor) 76%,var(--littera));padding:8px 16px 10px;color:var(--tx);border:20px solid transparent;border-image:var(--hj) 44 fill/24px stretch}
-.abyssus .vade .vd-po{--ro:color-mix(in srgb,var(--rubor) 29%,var(--littera))}
-.vade .vd-qu{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin-bottom:10px;padding-bottom:8px;font-size:11px;color:var(--t2);background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/cronicas/rama.webp) 0 100%/330px 14px no-repeat}
-.vade .vd-qu b{font:700 13px/1.2 Arial,sans-serif;text-transform:uppercase;color:var(--ga,var(--tx))}
-.vade .vd-qu+p{padding-top:6px;line-height:1.75;text-align:justify}
-.vade .vd-pl,.vd-po::after{font-size:11px;color:var(--t2)}
-.vd-po::after{content:"Aquí van tus 250 palabras. Te mostramos solo un pedazo"}
-.vd-po.n::after{content:none}
-.vd-bo{display:inline-block;margin:0 6px 4px 0;padding:6px 11px;font:700 10px/1.2 Arial,sans-serif;text-transform:uppercase;color:var(--cl);background:var(--rb);clip-path:polygon(0 8%,40% 0,100% 6%,98% 94%,50% 100%,1% 94%)}
-.vd-re{padding:4px 2px 0}
-.vade .vd-re h4{margin:0 0 6px;font-size:23px}
-.vd-da{display:grid;grid-template-columns:74px minmax(0,1fr);gap:0 16px;align-items:center;margin:12px 0}
-.vd-da>b{display:grid;place-items:center;width:74px;height:74px;font:400 40px/1 Hwangcheon,Arial,sans-serif;color:#17110f;background:#b9b1a5;-webkit-mask:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/cronicas/sello-dia.webp) 50%/contain no-repeat;mask:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/cronicas/sello-dia.webp) 50%/contain no-repeat}
-.vd-da.si>b{color:#f0e2db;background:#8c3c3d}
-.vd-su{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0 12px!important}
-.vade .vd-su li{flex:1 1 70px;padding:7px 8px 8px;font-size:10.5px;line-height:1.3;background:#26221f}
-.vd-su b{display:block;font:700 17px/1.2 Arial,sans-serif;color:var(--ro)}
-.vade .vd-su li:last-child{color:#f0e2db;background:#6b2a29}
-.vade .vd-su li:last-child b{color:#f0e2db}
-.vade s{display:block;text-decoration:none;height:7px;margin-top:4px;background:color-mix(in srgb,var(--tx) 20%,transparent);clip-path:polygon(0 20%,40% 0,100% 16%,99.6% 84%,55% 100%,.3% 88%)}
-.vade s::before{content:"";display:block;width:var(--v);height:100%;background:#a34a48}
-.vd-no{grid-column:2;grid-row:1/4}
-.vade .vd-no li{margin-bottom:6px;padding:9px 12px 11px;font-size:12px;line-height:1.5;color:var(--tx);border:6px solid transparent;border-image:var(--tr) 26 40 fill/12px 16px stretch;--tx:var(--littera)}
-.abyssus .vade .vd-no li{background:#2c2927;border-image:none;clip-path:polygon(0 3%,45% 0,100% 2%,98.5% 50%,100% 97%,60% 100%,1% 98%,2% 46%)}
-.vd-no li:nth-child(even){rotate:.7deg}
-.vd-no li:nth-child(odd){rotate:-.5deg}
-.vd-no li::before{display:block;margin-bottom:2px;font:700 9px/1.4 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--rubor)}
-.abyssus .vd-no li::before{color:#cf9a95}
-.vd-no .j::before{content:"Lo haces tú"}.vd-no .d::before{content:"Lo decide el dado"}.vd-no .f::before{content:"Va a tu perfil"}.vd-no .s::before{content:"Lo hace el staff"}
-.vd-es{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:4px!important;padding:12px 16px 14px!important;background:#26221f;clip-path:polygon(0 4%,33% 0,70% 5%,100% 1%,99.5% 97%,58% 100%,21% 96%,.4% 100%)}
-.vade .vd-es li{flex:1 1 150px;font-size:12px}
-.vd-es b{float:right;color:#f0e2db}
-.vade .vd-ps>div>label{grid-column:1/-1;justify-self:end;padding:11px 18px;font:700 10px/1.2 Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--cl);background:var(--rubor);clip-path:polygon(0 8%,40% 0,100% 6%,98.5% 94%,50% 100%,1% 94%)}
-.vade .vd-ps>div>label:hover{background:#a34a48}
+/* mensajes ya publicados */
+.vd-hi{margin-bottom:8px}
+.vd-hi summary{display:flex;gap:14px;align-items:baseline;padding:10px 16px;font-size:12px;cursor:pointer;list-style:none;background:var(--cj)}
+.vd-hi summary::-webkit-details-marker{display:none}
+.vade .vd-hi summary b{font-size:10px;text-transform:uppercase;color:var(--ro)}
+.vd-hi summary::after{content:"Ver";margin-left:auto;font:700 9px/1 Arial,sans-serif;text-transform:uppercase;color:var(--t2)}
+.vd-hi[open] summary::after{content:"Cerrar"}
+.vd-po{--tx:var(--littera);--t2:color-mix(in srgb,var(--littera) 64%,var(--pallor));padding:6px 14px 8px;color:var(--tx);border:20px solid transparent;border-image:var(--hj) 44 fill/24px stretch}
+.vade .vd-qu{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-items:center;margin-bottom:8px;font-size:11px;line-height:1.4;color:var(--t2)}
+.vd-qu i{grid-row:1/3;font:400 36px/1 minuta;color:var(--ga)}
+.vd-qu i::before{content:var(--g)}
+.vade .vd-qu b{align-self:end;font-size:13px;text-transform:uppercase;color:var(--ga)}
+.vade .vd-qu+p{line-height:1.75;text-align:justify;overflow-wrap:break-word}
+.vd-re{padding:4px 16px 14px}
+.vade.vade .vd-re h4{margin:6px 0;font-size:25px}
+.vd-da{display:grid;grid-template-columns:66px minmax(0,1fr);gap:0 16px;align-items:center;margin:8px 0 10px}
+.vd-da>b{display:grid;place-items:center;width:66px;height:66px;font:400 34px/1 Hwangcheon,Arial,sans-serif;color:#17110f;background:#b9b1a5;-webkit-mask:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/cronicas/sello-dia.webp) 50%/contain no-repeat;mask:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/cronicas/sello-dia.webp) 50%/contain no-repeat}
+.vade .vd-da.si>b{color:#f0e2db;background:#8c3c3d}
+.vd-su{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 10px!important}
+.vade .vd-su li{flex:1 1 74px;padding:7px 8px 8px;font-size:10.5px;line-height:1.3;background:var(--cj)}
+.vd-su b{display:block;font-size:17px;line-height:1.2;color:var(--ro)}
+.vade .vd-su li:last-child,.vade .vd-su li:last-child b{color:#f0e2db;background:#6b2a29}
+.vade .vd-li li{display:grid;grid-template-columns:74px minmax(0,1fr);gap:10px;padding:6px 0;font-size:12.5px;line-height:1.5}
+.vade .vd-li b{align-self:start;margin-top:1px;padding:3px 4px;font:700 9px/1.3 Arial,sans-serif;text-align:center;text-transform:uppercase;color:#17110f;background:#b9b1a5}
+.vade .vd-li .d b{color:#f0e2db;background:#8c3c3d}
+.vade .vd-li .f b{color:#dedbd6;background:#4b4643}
+.vade .vd-li .s b{color:#17110f;background:#cf9a95}
+.vd-tj{margin:8px 0;padding:14px 18px;color:#f0e2db;background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/cronicas/roja.webp) 50% 50%/112% 118%}
+.vd-tj small{display:block;font:700 9px/1.4 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.vade.vade .vd-tj h4{margin:2px 0 4px;font-size:25px}
+
+/* lo que se elige */
+.vd-op,.vd-lu{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+#vd-j :is(.vd-op,.vd-lu) button{display:flex;align-items:center;gap:8px;padding:9px 14px 9px 10px;background:#3a3532}
+#vd-j :is(.vd-op,.vd-lu) small{margin-left:4px;font-size:10px;color:var(--t2)}
+.vd-lu{margin:0 0 -2px}
+#vd-j .vd-lu button{padding:11px 18px 13px 14px;font-weight:700;text-transform:uppercase;font-size:11px;background:#1b1816}
+#vd-j .vd-lu button.on{background:var(--cj)}
+.vd-ar{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px}
+#vd-j .vd-ar button{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:11px 13px;background:#3a3532}
+.vd-ar b{display:block;font-size:12px}
+#vd-j :is(.vd-ar,.vd-he) small{display:block;font:700 9px/1.4 Arial,sans-serif;text-transform:uppercase;color:var(--ro)}
+.vd-he{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}
+.vd-he.tres{grid-template-columns:repeat(3,minmax(0,1fr))}
+#vd-j .vd-he button{display:block;padding:8px 2px 7px;font-size:10px;line-height:1.35;text-align:center;background:#3a3532}
+.vd-he img{display:block;width:44px;height:44px;margin:0 auto 4px}
+#vd-j :is(.vd-op,.vd-ar,.vd-he,.vd-nm) button.on{color:#f0e2db;background:#8c3c3d}
+#vd-j :is(.vd-op,.vd-ar,.vd-he) button.on :is(small,.te){color:#f0e2db}
+#vd-j .vd-he button.no img,#vd-j .vd-op button:disabled{opacity:.45}
+#vd-j .vd-ar button.no:not(.on){color:var(--t2)}
+.vade .vd-nm p{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:0 0 7px}
+.vd-nm b{width:76px;font-size:10px;text-transform:uppercase;color:var(--t2)}
+#vd-j .vd-nm button{padding:6px 9px;font-size:11.5px;line-height:1.2;background:#3a3532}
+#vd-j .vd-nm button.no{color:#a09a95;background:none;text-decoration:line-through}
+.vd-vi b{margin-right:12px;font-size:13px}
+.vd-vi span{font-size:12px;color:var(--t2)}
+.vade s{display:block;height:7px;margin-top:5px;text-decoration:none;background:#4a4542}
+.vade s::before{content:"";display:block;width:var(--v);height:100%;background:#b0524f}
+.vade .vd-tx{display:block;margin-top:14px}
+.vd-tx span{display:flex;justify-content:space-between;margin-bottom:5px;font:700 11px/1.3 Arial,sans-serif;text-transform:uppercase}
+.vd-tx b{font-weight:400;text-transform:none;color:var(--t2)}
+#vd-j textarea{display:block;width:100%;min-height:96px;margin:0;padding:12px 14px;border:0;border-radius:0;resize:vertical;font:13px/1.65 Arial,sans-serif;color:var(--littera);background:var(--capsa)}
+.vd-tx small{display:block;margin-top:5px;font-size:11px;line-height:1.4;color:var(--t2)}
+.vade .vd-ojo{margin:10px 0 0;padding:8px 12px;font-size:12px;color:#f0e2db;background:#6b2a29}
+.vade .vd-ma{margin:14px 0 0}
+#vd-j .vd-ma button{display:grid;grid-template-columns:auto auto;gap:0 12px;align-items:center;padding:12px 22px 12px 16px;color:var(--cl);background:var(--rb)}
+#vd-j .vd-ma .ms{grid-row:1/3;font-size:26px}
+.vd-ma b{font-size:12px;text-transform:uppercase}
+.vd-ma span{font-size:11px}
+#vd-j .vd-ma button:not(:disabled):hover{background:#8c3c3d}
+#vd-j .vd-ma button:disabled{color:var(--t2);background:#3a3532}
+
+/* perfil del personaje */
+.vd-pf{margin-bottom:8px;padding:14px 16px 15px;background:var(--cj)}
+.vade.vade .vd-pf h4{margin:0;font-size:20px}
+.vade .vd-pf>p{margin:0 0 6px;font-size:11px;color:var(--t2)}
+.vade .vd-pf li{padding:5px 0;font-size:12px;line-height:1.4}
+.vd-pf li b{float:right;max-width:66%;text-align:right;color:#f0e2db}
+.vd-pp{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;margin-top:6px!important}
+.vade .vd-pp li{padding:3px 0;color:#a09a95}
+.vade .vd-pp .si{font-weight:700;color:#f0e2db}
+.vade .vd-pp .no{text-decoration:line-through}
+.vade .vd-at{display:grid;gap:5px;margin:0}
+#vd-j .vd-at button{display:flex;align-items:center;gap:9px;padding:10px 14px;font-weight:700;color:#17110f;background:#b9b1a5}
+#vd-j .vd-at button:disabled{color:#a09a95;background:var(--cj)}
+
 .quies .vade *{transition:none}
 
 @media (max-width:900px){
 .vd-c{grid-template-columns:minmax(0,1fr);gap:24px;padding:120px 24px 0;background-size:900px auto}
 .vade .vd-c h2{font-size:84px}.vd-c h2 span{margin-left:30px;font-size:48px}
-.vd-in,.vd-ta{grid-template-columns:1fr 1fr;gap:30px 12px}
+.vd-in{grid-template-columns:1fr 1fr;gap:30px 8px;margin:20px 0 0!important}
 .vd-p{height:auto;min-height:104px;padding:20px 40px;background-size:100% 100%,100% 40px;background-position:0 50%}
 .vd-s,.vd-s.x{grid-template-columns:minmax(0,1fr);margin:0 8px 20px;padding:6px 8px 12px;border-width:20px}
 .vade .vd-m{display:block;padding:0 0 16px;background:none}
@@ -221,9 +273,8 @@ clip-path:polygon(0 5px,11% 0,27% 6px,46% 1px,68% 5px,87% 0,100% 4px,99.7% 12%,1
 .vd-gr{grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0!important}
 .vd-z{grid-template-columns:repeat(3,minmax(0,1fr))}
 .vd-ej{margin:0 4px 20px;padding:8px 10px 16px;border-width:20px}
-.vd-ta{flex-wrap:wrap}.vade .vd-ta label{flex:1 1 30%}
-.vd-ps>div{grid-template-columns:minmax(0,1fr)}
-.vd-no{grid-column:1;grid-row:auto}
+.vd-ju{grid-template-columns:minmax(0,1fr);gap:12px}.vd-ju>div:last-child{position:static}
+.vd-he{grid-template-columns:repeat(5,minmax(0,1fr))}
 }
 @media (max-width:600px){
 .vade .vd-c h2{font-size:62px}.vd-c h2 span{width:auto;margin-left:0;padding-left:26px;font-size:42px}.vade h3{font-size:34px}.vade .vd-ej>h3{font-size:46px}
@@ -236,5 +287,6 @@ clip-path:polygon(0 5px,11% 0,27% 6px,46% 1px,68% 5px,87% 0,100% 4px,99.7% 12%,1
 .vade table :is(th,td){padding:6px 5px;font-size:11.5px}
 .vade table th{font-size:9px}
 .vade table.n :is(th,td)+:is(th,td){white-space:normal}
-.vade .vd-ta label{flex-basis:44%}
+.vd-he{grid-template-columns:repeat(3,minmax(0,1fr))}
+.vd-tr{padding:16px 12px}.vade .vd-li li{grid-template-columns:62px minmax(0,1fr)}
 }
