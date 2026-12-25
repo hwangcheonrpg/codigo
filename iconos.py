@@ -40,7 +40,7 @@ o.hinting = True
 o.notdef_outline = True
 o.glyph_names = True
 s = subset.Subsetter(o)
-s.populate(unicodes=[ord(c) for c in letras.values()])
+s.populate(unicodes=[c for c in f.getBestCmap() if c < 128])
 s.subset(f)
 
 # el Mac ajusta los iconos chicos con estos datos: van iguales a los de la completa
