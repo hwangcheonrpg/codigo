@@ -10,6 +10,7 @@ ad
 add
 add_circle
 add_circle_outline
+add_comment
 add_link
 add_notes
 add_photo_alternate
@@ -36,6 +37,7 @@ arrow_right
 arrow_upward
 article
 article_person
+aspect_ratio
 assessment
 assistant_photo
 atm
@@ -172,6 +174,7 @@ directions_boat
 directions_boat_filled
 directions_run
 distance
+diversity_1
 diversity_3
 do_disturb
 do_disturb_on
@@ -216,6 +219,7 @@ error_circle_rounded
 error_outline
 event
 event_available
+event_note
 event_repeat
 exclamation
 expand
@@ -229,6 +233,7 @@ face
 face_unlock
 fact_check
 falling
+family_restroom
 favorite
 favorite_border
 feed
@@ -278,6 +283,7 @@ frame_person
 front_hand
 fullscreen
 function
+gallery_thumbnail
 gamepad
 games
 gate
@@ -300,6 +306,7 @@ group
 groups
 handshake
 hd
+headphones
 healing
 hearing
 heart_broken
@@ -332,6 +339,7 @@ https
 hub
 id_card
 image
+imagesmode
 import_export
 inbox
 info
@@ -618,6 +626,7 @@ speaker_notes_off
 spellcheck
 sprint
 square
+stacked_email
 stairs
 stairs_2
 star
@@ -658,6 +667,7 @@ sync
 sync_alt
 syringe
 tab
+tab_group
 table
 tablet
 tabs
@@ -684,9 +694,12 @@ thumb_up_off
 thumb_up_off_alt
 thunderstorm
 tibia
+timelapse
+timeline
 timer_off
 tips_and_updates
 title
+toc
 today
 token
 toll
@@ -724,6 +737,7 @@ volcano
 volunteer_activism
 vpn_key
 wallet
+wallpaper
 warning
 warning_amber
 watch
