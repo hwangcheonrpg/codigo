@@ -27,6 +27,7 @@ animation
 announcement
 approval
 architecture
+archive
 arrow_back
 arrow_downward
 arrow_drop_down
@@ -39,6 +40,7 @@ article
 article_person
 aspect_ratio
 assessment
+assignment_ind
 assistant_photo
 atm
 attach_file
@@ -55,6 +57,7 @@ backpack
 backspace
 badge
 balance
+bar_chart
 bed
 bedtime
 block
@@ -145,6 +148,14 @@ cookie
 copyright
 cottage
 counter_1
+counter_2
+counter_3
+counter_4
+counter_5
+counter_6
+counter_7
+counter_8
+counter_9
 create
 credit_card
 crisis_alert
@@ -183,6 +194,7 @@ do_not_disturb_on
 docs
 domain
 done
+done_all
 door_front
 door_open
 download
@@ -259,6 +271,7 @@ foggy
 folder
 folder_open
 folder_special
+folder_zip
 footprint
 forest
 format_align_center
@@ -334,6 +347,7 @@ hourglass_top
 house
 houseboat
 how_to_reg
+how_to_vote
 html
 https
 hub
@@ -410,8 +424,11 @@ mail
 mail_outline
 male
 man
+manage_accounts
 map
 margin
+mark_as_unread
+mark_email_read
 mark_email_unread
 markunread
 masks
@@ -441,6 +458,7 @@ more_horiz
 mouse
 move
 move_item
+move_to_inbox
 movie
 movie_creation
 mp
@@ -460,6 +478,7 @@ nights_stay
 no_accounts
 not_interested
 note
+notes
 notification_important
 notifications
 notifications_active
@@ -468,6 +487,7 @@ notifications_off
 opacity
 open_in_new
 orbit
+outbox
 outgoing_mail
 outlined_flag
 output
@@ -533,6 +553,7 @@ psychiatry
 psychology
 psychology_alt
 public
+publish
 push_pin
 query_builder
 query_stats
@@ -577,6 +598,7 @@ savings
 scale
 scan_delete
 schedule
+schedule_send
 schema
 science
 script
