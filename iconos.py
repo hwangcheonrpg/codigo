@@ -13,6 +13,7 @@ f = instancer.instantiateVariableFont(f, {'wght': 400, 'GRAD': 0})
 f.flavor = 'woff2'
 f.save('iconos-todos.woff2')
 f = TTFont('iconos-todos.woff2')
+todos = TTFont('iconos-todos.woff2')
 
 letras = {g: chr(c) for c, g in f.getBestCmap().items() if c < 128}
 hay = set()
@@ -35,11 +36,23 @@ for lk in f['GSUB'].table.LookupList.Lookup:
 
 o = subset.Options()
 o.layout_features = ['*']
-o.hinting = False
+o.hinting = True
 o.notdef_outline = True
+o.glyph_names = True
 s = subset.Subsetter(o)
 s.populate(unicodes=[ord(c) for c in letras.values()])
 s.subset(f)
+
+# el Mac ajusta los iconos chicos con estos datos: van iguales a los de la completa
+f.recalcBBoxes = False
+f['OS/2'] = todos['OS/2']
+for t, campos in {
+    'head': 'xMin yMin xMax yMax',
+    'maxp': 'maxPoints maxContours',
+    'hhea': 'minLeftSideBearing minRightSideBearing xMaxExtent',
+}.items():
+    for c in campos.split():
+        setattr(f[t], c, getattr(todos[t], c))
 f.flavor = 'woff2'
 f.save('iconos.woff2')
 print(len(hay), 'iconos. No existen:', sorted(lista - hay))
