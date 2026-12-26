@@ -1,0 +1,17 @@
+/* texto seleccionado y barras de scroll, igual en todo el foro */
+::selection{background:var(--rubor);color:var(--lux)}
+
+::-webkit-scrollbar{width:12px;height:12px}
+html::-webkit-scrollbar{background:var(--fundus)}
+::-webkit-scrollbar-corner{background:none}
+::-webkit-scrollbar-track{background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d/recientes/riel.webp) 0 0/100% 100%}
+::-webkit-scrollbar-thumb{min-width:44px;min-height:44px;border:solid transparent;border-width:12px 0;border-image:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d/recientes/tirador.webp) 36 0 fill/12px 0}
+
+/* las que van de lado */
+::-webkit-scrollbar-track:horizontal{background-image:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@c3e9571b0d/scroll-riel.webp)}
+::-webkit-scrollbar-thumb:horizontal{border-width:0 12px;border-image:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@c3e9571b0d/scroll-tirador.webp) 0 36 fill/0 12px}
+
+/* Firefox no deja usar imágenes en la barra */
+@supports not selector(::-webkit-scrollbar){
+	*{scrollbar-width:thin;scrollbar-color:var(--rubor) transparent}
+}
