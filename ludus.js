@@ -2,7 +2,7 @@
 (() => {
   const OCIO = {
 
-    // JUEGOS: pega el enlace de cada tema entre las comillas. Vacío = abre el foro Juegos.
+    // enlaces de los juegos
     juegos: {
       'Confesionario': '/t70-confesionario',
       'En qué estás pensando': '/t71-en-que-estas-pensando',
@@ -11,18 +11,18 @@
       'Qué poción le darías al de arriba': '/t76-que-pocion-le-darias-al-de-arriba'
     },
 
-    // TALLER: el número del tema. En /t75-taller-comunitario es el 75.
+    // número del tema del Taller
     taller: { nombre: 'Taller comunitario', topicId: 75 },
 
-    // GALERÍAS: una línea por galería. Estado: 'abierta', 'llena' o 'cerrada'.
+    // galerías: abierta, llena o cerrada
     galerias: [
       // { nombre: 'Galería de Haru', topicId: 120, estado: 'abierta' },
     ],
 
-    // IMÁGENES: PNG con fondo transparente. Vacío = sale el dibujo del foro.
+    // sin imagen sale el dibujo del foro
     png: { juegos: '', graficos: '' },
 
-    // PIEZAS: lo que se puede pedir. Para agregar una, escríbela entre comillas en su grupo.
+    // lo que se puede pedir
     piezas: {
       'Perfil': ['Avatar 350×550', 'Portada 1120×250', 'Lámina 400×700', 'Fotografía 100×100', 'Retrato 100×100'],
       'Ficha de Oráculo': ['Imagen 320×320', 'Retrato 210×400', 'Conjuro 100×100'],
@@ -35,7 +35,7 @@
       'Otros': ['Firma']
     },
 
-    // En false, los pedidos no se publican solos: siempre se copian y se pegan.
+    // false: el pedido solo se copia
     envioDirecto: true
   };
 

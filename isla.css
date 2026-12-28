@@ -101,7 +101,7 @@ clip-path:polygon(0 5px,11% 0,27% 6px,46% 1px,68% 5px,87% 0,100% 4px,99.7% 12%,1
 .vd-gr i::before{content:var(--g)}
 .vade .vd-gr b{display:block;margin-bottom:5px;font:700 11px/1.2 Arial,sans-serif;text-transform:uppercase;text-align:center;color:var(--ga)}
 
-/* cordura: la cuerda que se adelgaza */
+/* cordura */
 .vd-co{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:18px 0 16px!important}
 .vade .vd-co li{padding:52px 12px 0 0;font-size:12px;line-height:1.45;background:var(--so) var(--x,0) 50%/760px 44px no-repeat;background-position-y:0}
 .vd-co li:nth-child(1){--x:0}
@@ -112,7 +112,7 @@ clip-path:polygon(0 5px,11% 0,27% 6px,46% 1px,68% 5px,87% 0,100% 4px,99.7% 12%,1
 .vade .vd-co em{display:block;font:400 25px/1 Hwangcheon,Arial,sans-serif;color:var(--ro)}
 .vade .vd-co b{display:block;margin:3px 0 2px;font-size:11.5px;text-transform:uppercase}
 
-/* alma: el papel que se va rompiendo */
+/* alma */
 .vd-al{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;align-items:start;margin:18px 0 16px!important}
 .vade .vd-al li{height:var(--h);padding:15px 6px 0;font:700 10px/1.2 Arial,sans-serif;text-align:center;text-transform:uppercase;color:var(--cl);background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/cronicas/roja.webp) var(--x,0) -20px/900px 200px;clip-path:polygon(2% 3px,46% 0,98% 4px,100% 60%,97% 86%,84% 95%,71% 87%,55% 100%,41% 89%,26% 97%,12% 88%,0 94%,3% 48%)}
 .vd-al li:nth-child(1){--h:158px;--x:-40px}.vd-al li:nth-child(2){--h:136px;--x:-170px}.vd-al li:nth-child(3){--h:114px;--x:-300px}.vd-al li:nth-child(4){--h:92px;--x:-430px}.vd-al li:nth-child(5){--h:70px;--x:-90px}
