@@ -1,11 +1,11 @@
 /* La carreta fantasma de Mi Ok, evento de San Valentín */
-@font-face{font-family:pincel;src:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@a64cee3870fdb6301569b54a58aa870922f5d063/miok/pincel.woff2) format("woff2");font-display:block}
+@font-face{font-family:pincel;src:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@3c86f6d9100cf1eb0bc74fbb1f27896ee09b864c/miok/pincel.woff2) format("woff2");font-display:block}
 .mo,.mo-r{
 --ti:var(--littera);--su:color-mix(in srgb,var(--littera) 66%,var(--pallor));--ro:var(--rubor);--cr:#eadccf;
---ve:color-mix(in srgb,var(--littera) 7%,transparent);--ho:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@a64cee3870fdb6301569b54a58aa870922f5d063/miok/hoja-dia.webp);--bo:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@a64cee3870fdb6301569b54a58aa870922f5d063/miok/bosque-dia.webp);--ri:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@a64cee3870fdb6301569b54a58aa870922f5d063/miok/rincon-dia.webp);
+--ve:color-mix(in srgb,var(--littera) 7%,transparent);--ho:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@3c86f6d9100cf1eb0bc74fbb1f27896ee09b864c/miok/hoja-dia.webp);--bo:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@3c86f6d9100cf1eb0bc74fbb1f27896ee09b864c/miok/bosque-dia.webp);--ri:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@3c86f6d9100cf1eb0bc74fbb1f27896ee09b864c/miok/rincon-dia.webp);
 box-sizing:border-box;font:13px/1.6 Arial,sans-serif;letter-spacing:0;text-align:left;color:var(--ti)}
 .mo{padding:0 48px 48px}
-.abyssus :is(.mo,.mo-r){--ho:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@a64cee3870fdb6301569b54a58aa870922f5d063/miok/hoja-noche.webp);--bo:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@a64cee3870fdb6301569b54a58aa870922f5d063/miok/bosque-noche.webp);--ri:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@a64cee3870fdb6301569b54a58aa870922f5d063/miok/rincon-noche.webp);--ro:color-mix(in srgb,var(--rubor) 62%,var(--littera))}
+.abyssus :is(.mo,.mo-r){--ho:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@3c86f6d9100cf1eb0bc74fbb1f27896ee09b864c/miok/hoja-noche.webp);--bo:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@3c86f6d9100cf1eb0bc74fbb1f27896ee09b864c/miok/bosque-noche.webp);--ri:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@3c86f6d9100cf1eb0bc74fbb1f27896ee09b864c/miok/rincon-noche.webp);--ro:color-mix(in srgb,var(--rubor) 62%,var(--littera))}
 :is(.mo,.mo-r) *{box-sizing:border-box;min-width:0}
 :is(.mo,.mo-r) :is(ul,ol,li,dl,dt,dd){margin:0;padding:0;list-style:none}
 :is(.mo,.mo-r) p{margin:0 0 9px;font:inherit;color:inherit}
@@ -14,11 +14,11 @@ box-sizing:border-box;font:13px/1.6 Arial,sans-serif;letter-spacing:0;text-align
 .mo :is(input,textarea){display:block;width:100%;margin:0;padding:8px 10px;border:0;border-radius:0;background:var(--ve);font:13px/1.5 Arial,sans-serif;color:var(--ti);resize:none;outline:0}
 .mo :is(input,textarea)::placeholder{color:var(--su);opacity:.8}
 .mo button{margin:0;padding:0;border:0;border-radius:0;background:none;font:inherit;color:inherit;cursor:pointer}
-.mo :is(button,input,textarea):focus-visible{outline:2px solid var(--ro);outline-offset:1px}
+.mo :is(button,input,textarea,.cu):focus-visible{outline:2px solid var(--ro);outline-offset:1px}
 .mo-pi{font-family:pincel,serif;font-weight:400;font-style:normal;color:var(--ro)}
 .mo-l{display:block;margin:0 0 5px;font:700 9px/1.3 Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--su)}
 .mo-l u{float:right;text-decoration:none;letter-spacing:0;font-weight:400}
-.mo .mo-b{display:inline-block;padding:11px 24px 10px;background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@a64cee3870fdb6301569b54a58aa870922f5d063/miok/tira-roja.webp) 0 0/100% 100% no-repeat;font:700 11px/1.3 Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--cr)}
+.mo .mo-b{display:inline-block;padding:11px 24px 10px;background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@3c86f6d9100cf1eb0bc74fbb1f27896ee09b864c/miok/tira-roja.webp) 0 0/100% 100% no-repeat;font:700 11px/1.3 Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--cr)}
 .mo-b[disabled]{opacity:.45;cursor:default}
 .mo .mo-c{padding:6px 11px 5px;background:var(--ve);font:700 10px/1.3 Arial,sans-serif;text-transform:uppercase;color:var(--ti)}
 .mo .mo-c.on{background:var(--rubor);color:var(--cr)}
@@ -26,12 +26,12 @@ box-sizing:border-box;font:13px/1.6 Arial,sans-serif;letter-spacing:0;text-align
 
 /* cabecera */
 .mo-cab{position:relative;height:568px;margin:0 -48px;overflow:hidden;background:var(--bo) 0 0/100% 100% no-repeat}
-.mo-soga{position:absolute;inset:4px 26px auto;height:160px;background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@a64cee3870fdb6301569b54a58aa870922f5d063/miok/soga.webp) 0 0/100% auto no-repeat}
+.mo-soga{position:absolute;inset:4px 26px auto;height:160px;background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@3c86f6d9100cf1eb0bc74fbb1f27896ee09b864c/miok/soga.webp) 0 0/100% auto no-repeat}
 .abyssus .mo-soga{filter:brightness(.84)}
 .mo-esc{position:absolute;right:38px;bottom:14px;width:626px;height:451px}
 .mo-esc>*{position:absolute;inset:0;width:100%;height:100%;background:0 0/100% 100% no-repeat}
-.mo-esc .a{background-image:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@a64cee3870fdb6301569b54a58aa870922f5d063/miok/atras.webp)}
-.mo-esc .f{background-image:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@a64cee3870fdb6301569b54a58aa870922f5d063/miok/frente.webp)}
+.mo-esc .a{background-image:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@3c86f6d9100cf1eb0bc74fbb1f27896ee09b864c/miok/atras.webp)}
+.mo-esc .f{background-image:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@3c86f6d9100cf1eb0bc74fbb1f27896ee09b864c/miok/frente.webp)}
 .mo-tit{position:absolute;left:78px;top:160px;width:364px;text-align:center}
 .mo .mo-tit h2{font-size:66px;line-height:.86}
 .mo-tit h2 em{display:block;font-style:normal;color:var(--ro)}
@@ -42,11 +42,11 @@ box-sizing:border-box;font:13px/1.6 Arial,sans-serif;letter-spacing:0;text-align
 .mo .mo-dias{display:grid;grid-template-columns:repeat(5,1fr);gap:0 14px;margin:16px 0 20px}
 .mo-dias li{display:grid;grid-template-columns:58px 1fr;gap:0 10px;align-items:center;opacity:.8}
 .mo-dias li.on{opacity:1}
-.mo-dias .mo-pi{display:grid;place-content:center;width:58px;height:84px;padding-bottom:14px;font-size:21px;line-height:1.02;text-align:center;background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@a64cee3870fdb6301569b54a58aa870922f5d063/miok/tal-1.webp) 0 0/100% 100% no-repeat;color:#793a38;writing-mode:vertical-rl;text-orientation:upright;letter-spacing:-2px}
-.mo-dias li:nth-child(2) .mo-pi{background-image:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@a64cee3870fdb6301569b54a58aa870922f5d063/miok/tal-2.webp)}
-.mo-dias li:nth-child(3) .mo-pi{background-image:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@a64cee3870fdb6301569b54a58aa870922f5d063/miok/tal-3.webp)}
-.mo-dias li:nth-child(4) .mo-pi{background-image:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@a64cee3870fdb6301569b54a58aa870922f5d063/miok/tal-4.webp)}
-.mo-dias li.on .mo-pi{background-image:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@a64cee3870fdb6301569b54a58aa870922f5d063/miok/tal-r.webp);color:var(--cr)}
+.mo-dias .mo-pi{display:grid;place-content:center;width:58px;height:84px;padding-bottom:14px;font-size:21px;line-height:1.02;text-align:center;background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@3c86f6d9100cf1eb0bc74fbb1f27896ee09b864c/miok/tal-1.webp) 0 0/100% 100% no-repeat;color:#793a38;writing-mode:vertical-rl;text-orientation:upright;letter-spacing:-2px}
+.mo-dias li:nth-child(2) .mo-pi{background-image:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@3c86f6d9100cf1eb0bc74fbb1f27896ee09b864c/miok/tal-2.webp)}
+.mo-dias li:nth-child(3) .mo-pi{background-image:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@3c86f6d9100cf1eb0bc74fbb1f27896ee09b864c/miok/tal-3.webp)}
+.mo-dias li:nth-child(4) .mo-pi{background-image:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@3c86f6d9100cf1eb0bc74fbb1f27896ee09b864c/miok/tal-4.webp)}
+.mo-dias li.on .mo-pi{background-image:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@3c86f6d9100cf1eb0bc74fbb1f27896ee09b864c/miok/tal-r.webp);color:var(--cr)}
 .abyssus .mo-dias .mo-pi,.abyssus .mo-op .mo-pi{filter:brightness(.88)}
 .mo-dias b{display:block;font:400 19px/1 Hwangcheon,Arial,sans-serif;text-transform:uppercase}
 .mo-dias span{display:block;margin-top:4px;font-size:12px;line-height:1.35;color:var(--su)}
@@ -75,10 +75,18 @@ box-sizing:border-box;font:13px/1.6 Arial,sans-serif;letter-spacing:0;text-align
 .mo .mo-op1 button.on span{color:var(--ro);font-weight:700}
 .mo-op1.x6{grid-template-columns:repeat(6,1fr);gap:2px}.mo .mo-op1.x6 button{padding-inline:0;font-size:9.5px}.mo-op1.x5{grid-template-columns:repeat(5,1fr)}.mo-op1.x4{grid-template-columns:repeat(4,1fr)}
 .mo-op1 i{display:block;background-repeat:no-repeat}
-.mo-op1 .pe{width:45px;height:60px;background-image:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@a64cee3870fdb6301569b54a58aa870922f5d063/miok/ramo.webp);background-size:1080px 300px}
+.mo-op1 .pe{display:block;width:45px;height:60px}
 .mo-op1 .co{width:26px;height:26px;border-radius:50%}
-.mo-op1 .ce{width:46px;height:46px;background-image:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@a64cee3870fdb6301569b54a58aa870922f5d063/miok/centros.webp);background-size:276px 46px}
-.mo-op1 .ch,.mo-ch{display:block;width:58px;height:58px;background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@a64cee3870fdb6301569b54a58aa870922f5d063/miok/chocolates.webp) 0 0/1160px 58px no-repeat}
+.mo-op1 .co.no{background:conic-gradient(#b85f5f,#b8a55f,#6fa06a,#5f9aa0,#6a6fa8,#a05f98,#b85f5f)}
+/* elegir el color a mano */
+.mo-sc{--co:color-mix(in srgb,hsl(var(--h) 100% 50%) 52%,#fff);display:grid;gap:9px;margin:-4px 0 15px}
+.mo-sc .cu{position:relative;height:92px;background:linear-gradient(#e6e6e6,#333),linear-gradient(90deg,#fff,var(--co));background-blend-mode:multiply;cursor:crosshair;touch-action:none}
+.mo-sc .cu i{position:absolute;left:var(--x);top:var(--y);width:14px;height:14px;margin:-7px;border:2px solid #f1ece2;border-radius:50%;pointer-events:none}
+.mo .mo-sc input{height:14px;padding:0;background:linear-gradient(90deg,#b85f5f,#b8b85f,#5fb85f,#5fb8b8,#5f5fb8,#b85fb8,#b85f5f);appearance:none;-webkit-appearance:none;cursor:pointer}
+.mo-sc input::-webkit-slider-thumb{width:8px;height:20px;border:0;border-radius:0;background:var(--ti);-webkit-appearance:none}
+.mo-sc input::-moz-range-thumb{width:8px;height:20px;border:0;border-radius:0;background:var(--ti)}
+.mo-op1 .ce{width:46px;height:46px;background-image:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@3c86f6d9100cf1eb0bc74fbb1f27896ee09b864c/miok/centros.webp);background-size:276px 46px}
+.mo-op1 .ch,.mo-ch{display:block;width:58px;height:58px;background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@3c86f6d9100cf1eb0bc74fbb1f27896ee09b864c/miok/chocolates.webp) 0 0/1160px 58px no-repeat}
 .mo-cp{position:relative;margin-bottom:11px}
 .mo-sg{position:absolute;z-index:5;left:0;right:0;top:100%;background:var(--capsa)}
 .mo .mo-sg button{display:block;width:100%;padding:7px 10px 6px;font:700 11px/1.3 Arial,sans-serif;text-align:left;text-transform:uppercase}
@@ -137,9 +145,9 @@ box-sizing:border-box;font:13px/1.6 Arial,sans-serif;letter-spacing:0;text-align
 .mo .mo-hi>h3{margin-bottom:16px;font-size:31px;line-height:1.05;text-align:center;color:var(--ro)}
 .mo-hi>.mo-fil{justify-content:center;margin-bottom:18px}
 .mo-voz{position:relative;display:grid;grid-template-columns:286px 1fr;grid-template-rows:auto 1fr;gap:0 26px;align-items:start}
-.mo-voz::before{content:"";width:286px;height:422px;background:var(--mi,url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@a64cee3870fdb6301569b54a58aa870922f5d063/miok/mi-ok.webp)) 50% 0/contain no-repeat,var(--ri) 0 0/100% 100% no-repeat}
+.mo-voz::before{content:"";width:286px;height:422px;background:var(--mi,url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@3c86f6d9100cf1eb0bc74fbb1f27896ee09b864c/miok/mi-ok.webp)) 50% 0/contain no-repeat,var(--ri) 0 0/100% 100% no-repeat}
 /* cambia con lo que ganó en la segunda votación */
-.mo-voz.m2a{--mi:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@a64cee3870fdb6301569b54a58aa870922f5d063/miok/mi-ok-chaqueta.webp)}.mo-voz.m2c{--mi:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@a64cee3870fdb6301569b54a58aa870922f5d063/miok/mi-ok-corta.webp)}.mo-voz.sin{--mi:none}
+.mo-voz.m2a{--mi:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@3c86f6d9100cf1eb0bc74fbb1f27896ee09b864c/miok/mi-ok-chaqueta.webp)}.mo-voz.m2c{--mi:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@3c86f6d9100cf1eb0bc74fbb1f27896ee09b864c/miok/mi-ok-corta.webp)}.mo-voz.sin{--mi:none}
 .mo .mo-qe{margin:12px 10px 0;text-align:center;font:700 10px/1.6 Arial,sans-serif;text-transform:uppercase;color:var(--ro)}
 .mo-vz{grid-area:1/2/3/3;padding:14px 0 6px}
 .mo .mo-vz h3{margin:0 0 12px;font-size:34px}
@@ -152,11 +160,11 @@ box-sizing:border-box;font:13px/1.6 Arial,sans-serif;letter-spacing:0;text-align
 .mo-vt ul{display:grid;grid-template-columns:repeat(4,1fr);gap:0 14px}
 .mo-vt.v1 ul,.mo-vt.v2 ul{grid-template-columns:repeat(3,1fr)}
 .mo-op{position:relative;text-align:center;cursor:pointer;font-size:12px;line-height:1.45}
-.mo-op .mo-pi{display:grid;place-content:center;width:112px;height:157px;margin:0 auto 7px;padding-bottom:26px;font-size:44px;line-height:1;background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@a64cee3870fdb6301569b54a58aa870922f5d063/miok/tal-1.webp) 0 0/100% 100% no-repeat;color:#793a38;writing-mode:vertical-rl;text-orientation:upright;letter-spacing:-5px}
-.mo-op.b .mo-pi{background-image:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@a64cee3870fdb6301569b54a58aa870922f5d063/miok/tal-2.webp)}
-.mo-op.c .mo-pi{background-image:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@a64cee3870fdb6301569b54a58aa870922f5d063/miok/tal-3.webp)}
-.mo-op.d .mo-pi{background-image:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@a64cee3870fdb6301569b54a58aa870922f5d063/miok/tal-4.webp)}
-.mo-op.mia .mo-pi{background-image:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@a64cee3870fdb6301569b54a58aa870922f5d063/miok/tal-r.webp);color:var(--cr)}
+.mo-op .mo-pi{display:grid;place-content:center;width:112px;height:157px;margin:0 auto 7px;padding-bottom:26px;font-size:44px;line-height:1;background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@3c86f6d9100cf1eb0bc74fbb1f27896ee09b864c/miok/tal-1.webp) 0 0/100% 100% no-repeat;color:#793a38;writing-mode:vertical-rl;text-orientation:upright;letter-spacing:-5px}
+.mo-op.b .mo-pi{background-image:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@3c86f6d9100cf1eb0bc74fbb1f27896ee09b864c/miok/tal-2.webp)}
+.mo-op.c .mo-pi{background-image:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@3c86f6d9100cf1eb0bc74fbb1f27896ee09b864c/miok/tal-3.webp)}
+.mo-op.d .mo-pi{background-image:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@3c86f6d9100cf1eb0bc74fbb1f27896ee09b864c/miok/tal-4.webp)}
+.mo-op.mia .mo-pi{background-image:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@3c86f6d9100cf1eb0bc74fbb1f27896ee09b864c/miok/tal-r.webp);color:var(--cr)}
 .mo-op b{display:block;font:700 11px/1.35 Arial,sans-serif;text-transform:uppercase}
 .mo-op span{display:block;color:var(--su)}
 .mo-op em{display:block;margin-top:5px;font:400 18px/1 Hwangcheon,Arial,sans-serif;color:var(--ro)}
@@ -170,15 +178,15 @@ box-sizing:border-box;font:13px/1.6 Arial,sans-serif;letter-spacing:0;text-align
 /* respuestas: los papeles teñidos arriba, el rol al medio y el regalo en la repisa */
 .mo-r{display:grid;grid-template:140px 1fr 206px/176px 1fr;width:638px;max-width:100%;min-height:541px;margin:0 auto}
 .mo-r .mo-d{display:none}
-.mo-r::before,.mo-r::after{content:"";grid-area:1/1/2/-1;background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@a64cee3870fdb6301569b54a58aa870922f5d063/miok/tendido.webp) 50% 0/638px 140px no-repeat}
-.mo-r::after{grid-area:3/1/4/-1;background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@a64cee3870fdb6301569b54a58aa870922f5d063/miok/repisa.webp) 50% 0/638px 206px no-repeat}
+.mo-r::before,.mo-r::after{content:"";grid-area:1/1/2/-1;background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@3c86f6d9100cf1eb0bc74fbb1f27896ee09b864c/miok/tendido.webp) 50% 0/638px 140px no-repeat}
+.mo-r::after{grid-area:3/1/4/-1;background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@3c86f6d9100cf1eb0bc74fbb1f27896ee09b864c/miok/repisa.webp) 50% 0/638px 206px no-repeat}
 .mo-r .mo-tx{grid-area:2/1/3/-1;padding:0 18px 6px}
 .mo-r .mo-tx::before{content:"Un regalo para la carreta";display:block;margin:-24px 0 18px;font:400 32px/1 Hwangcheon,Arial,sans-serif;text-align:center;text-transform:uppercase;color:var(--ro)}
 .mo-r.mo-rb .mo-tx::before{content:"Lo que llegó a su puerta"}
 .mo-r .mo-tx>p{margin-bottom:10px;font-size:14px;line-height:1.75;overflow-wrap:anywhere}
 .mo-r .mo-tx.ca>p:first-child::first-letter{float:left;margin:3px 9px 0 0;font:400 57px/.76 Hwangcheon,Arial,sans-serif;text-transform:uppercase;color:var(--ro)}
 .mo-r .mo-tx>.mo-ta{margin:16px 0 0;font-size:15px;text-align:center;color:var(--ro)}
-.mo-r .mo-pq{position:relative;z-index:1;grid-area:3/1/4/2;width:150px;height:150px;margin:-3px 0 0 16px;background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@a64cee3870fdb6301569b54a58aa870922f5d063/miok/bultos.webp) 0 0/1500px 150px no-repeat}
+.mo-r .mo-pq{position:relative;z-index:1;grid-area:3/1/4/2;width:150px;height:150px;margin:-3px 0 0 16px;background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@3c86f6d9100cf1eb0bc74fbb1f27896ee09b864c/miok/bultos.webp) 0 0/1500px 150px no-repeat}
 .mo-r :is(.ab,.mo-pq) canvas{display:block}
 .mo-r.ab .mo-pq,.mo-r.mo-rb .mo-pq{background:none}
 .mo-r.ab .mo-pq canvas{width:118px;height:158px;margin-top:-28px}
@@ -188,7 +196,7 @@ box-sizing:border-box;font:13px/1.6 Arial,sans-serif;letter-spacing:0;text-align
 .mo-r .mo-pie{z-index:1;grid-area:3/2/4/3;display:flex;align-items:center;gap:9px;height:60px;margin:132px 34px 0 0;color:var(--cr)}
 .mo-r .mo-pie b{margin-right:auto;font:400 23px/1 Hwangcheon,Arial,sans-serif;text-transform:uppercase}
 .mo-r .mo-pie u{font:700 14px/1 Arial,sans-serif;text-decoration:none}
-.mo-r .mo-pie .mo-pi{display:grid;flex:none;place-content:center;width:40px;height:56px;padding-bottom:8px;background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@a64cee3870fdb6301569b54a58aa870922f5d063/miok/tal-r.webp) 0 0/100% 100% no-repeat;font-size:16px;line-height:1;color:var(--cr);writing-mode:vertical-rl;text-orientation:upright;letter-spacing:-2px}
+.mo-r .mo-pie .mo-pi{display:grid;flex:none;place-content:center;width:40px;height:56px;padding-bottom:8px;background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@3c86f6d9100cf1eb0bc74fbb1f27896ee09b864c/miok/tal-r.webp) 0 0/100% 100% no-repeat;font-size:16px;line-height:1;color:var(--cr);writing-mode:vertical-rl;text-orientation:upright;letter-spacing:-2px}
 .mo-r .mo-pie span{max-width:186px;font:700 9px/1.35 Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase}
 
 /* el tema y los mensajes de Mi Ok van a todo el ancho, sin avatar ni cajas de la cuenta */
