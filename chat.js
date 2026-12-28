@@ -37,7 +37,7 @@ function aTono(x){
 }
 var TINTAS=['#e6e0d6','#b9b2a8','#c98079','#b0605c','#c4a06a','#9fae7c','#7fa8a0','#7f9cc0','#a08fc4','#c08aae'];
 function rueda(){
-	var c=abrir('color','Color de tu voz');
+	var c=abrir('color','Color del texto');
 	if(!c)return;
 	c.insertAdjacentHTML('beforeend','<div class="rueda"><i></i></div><label class="luz">Luz<input type="range" min="15" max="100"></label><p class="muestra">Así se verá tu mensaje</p><div class="tintas">'+TINTAS.map(function(t){return '<button type="button" value="'+t+'" title="'+t+'" style="background:'+t+'"></button>'}).join('')+'</div><div class="hex"><input maxlength="7" spellcheck="false" aria-label="Código del color"><button type="button" class="usar">Usar</button></div>');
 	var aro=c.querySelector('.rueda'),pto=aro.firstChild,luz=c.querySelector('.luz input'),hex=c.querySelector('.hex input'),mu=c.querySelector('.muestra');
@@ -81,7 +81,7 @@ function ponLetra(){
 	d.getElementById('letra').classList.toggle('puesta',f!==LETRAS[0]);
 }
 function letras(){
-	var c=abrir('letras','Letra de tu voz');
+	var c=abrir('letras','Tipo de letra');
 	if(!c)return;
 	c.insertAdjacentHTML('beforeend','<div class="lista">'+LETRAS.map(function(f){return '<button type="button" value="'+f+'"'+(f===letra()?' class="esta"':'')+' style="font-family:'+familia(f)+'">'+f+'</button>'}).join('')+'</div>');
 	c.querySelector('.lista').onclick=function(e){
