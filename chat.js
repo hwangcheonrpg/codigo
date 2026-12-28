@@ -39,7 +39,7 @@ var TINTAS=['#e6e0d6','#b9b2a8','#c98079','#b0605c','#c4a06a','#9fae7c','#7fa8a0
 function rueda(){
 	var c=abrir('color','Color de tu voz');
 	if(!c)return;
-	c.insertAdjacentHTML('beforeend','<div class="rueda"><i></i></div><label class="luz">Luz<input type="range" min="15" max="100"></label><p class="muestra">Así se leerá tu susurro</p><div class="tintas">'+TINTAS.map(function(t){return '<button type="button" value="'+t+'" title="'+t+'" style="background:'+t+'"></button>'}).join('')+'</div><div class="hex"><input maxlength="7" spellcheck="false" aria-label="Código del color"><button type="button" class="usar">Usar</button></div>');
+	c.insertAdjacentHTML('beforeend','<div class="rueda"><i></i></div><label class="luz">Luz<input type="range" min="15" max="100"></label><p class="muestra">Así se verá tu mensaje</p><div class="tintas">'+TINTAS.map(function(t){return '<button type="button" value="'+t+'" title="'+t+'" style="background:'+t+'"></button>'}).join('')+'</div><div class="hex"><input maxlength="7" spellcheck="false" aria-label="Código del color"><button type="button" class="usar">Usar</button></div>');
 	var aro=c.querySelector('.rueda'),pto=aro.firstChild,luz=c.querySelector('.luz input'),hex=c.querySelector('.hex input'),mu=c.querySelector('.muestra');
 	var ya=d.getElementById('scolor').value,n=aTono(/^#[\da-f]{6}$/i.test(ya)&&ya.toLowerCase()!==String(w.chatbox.defaultColor).toLowerCase()?ya:'#e6e0d6');
 	function pinta(sinHex){
