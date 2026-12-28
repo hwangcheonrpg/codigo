@@ -159,8 +159,8 @@
   };
 
   const AVISOS = {
-    personaje: ['hw-req-pe', 'Escribe el nombre: nadie pinta a quien no se presenta.'],
-    faceclaim: ['hw-req-fe', 'Falta el rostro que va a llevar.'],
+    personaje: ['hw-req-pe', 'Escribe el nombre de tu personaje.'],
+    faceclaim: ['hw-req-fe', 'Falta el faceclaim.'],
     piezas: ['hw-req-qe', 'Marca al menos una pieza para el encargo.']
   };
   function falta(campo, texto) {
@@ -229,7 +229,7 @@
     if (boton.disabled) return;
     if (!OCIO.envioDirecto || !para.topicId) return terminar(para, texto, para.topicId ? 'copia' : 'sin tema');
     boton.disabled = true;
-    nota('La tinta se está secando…');
+    nota('Enviando tu pedido…');
     let link, estado;
     try { link = await publicar(para.topicId, texto); estado = link ? 'enviado' : 'duda'; } catch { estado = 'fallo'; }
     boton.disabled = false;
@@ -244,7 +244,7 @@
     const paso = copiado ? 'Ya está copiado: solo tienes que pegarlo.' : 'Cópialo y pégalo en el tema.';
     h3.textContent = enviado ? 'Pedido entregado' : 'Tu pedido está listo';
     p.textContent = {
-      enviado: 'Tu encargo ya está en ' + lugar(para) + '. Alguien lo tomará cuando moje el pincel.',
+      enviado: 'Tu encargo ya está en ' + lugar(para) + '. Te avisarán cuando alguien lo tome.',
       copia: paso,
       'sin tema': 'Todavía no hay un tema asignado para ' + lugar(para) + '. ' + (copiado ? 'El pedido ya está copiado.' : 'Copia tu pedido y guárdalo.'),
       fallo: 'No se pudo publicar solo. ' + paso,
