@@ -4,7 +4,7 @@
 --ti:var(--littera);--su:color-mix(in srgb,var(--littera) 66%,var(--pallor));--ro:var(--rubor);--cr:#eadccf;
 --ve:color-mix(in srgb,var(--littera) 7%,transparent);--ho:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@a64cee3870fdb6301569b54a58aa870922f5d063/miok/hoja-dia.webp);--bo:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@a64cee3870fdb6301569b54a58aa870922f5d063/miok/bosque-dia.webp);--ri:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@a64cee3870fdb6301569b54a58aa870922f5d063/miok/rincon-dia.webp);
 box-sizing:border-box;font:13px/1.6 Arial,sans-serif;letter-spacing:0;text-align:left;color:var(--ti)}
-.mo{padding:0 48px 26px}
+.mo{padding:0 48px 48px}
 .abyssus :is(.mo,.mo-r){--ho:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@a64cee3870fdb6301569b54a58aa870922f5d063/miok/hoja-noche.webp);--bo:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@a64cee3870fdb6301569b54a58aa870922f5d063/miok/bosque-noche.webp);--ri:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@a64cee3870fdb6301569b54a58aa870922f5d063/miok/rincon-noche.webp);--ro:color-mix(in srgb,var(--rubor) 62%,var(--littera))}
 :is(.mo,.mo-r) *{box-sizing:border-box;min-width:0}
 :is(.mo,.mo-r) :is(ul,ol,li,dl,dt,dd){margin:0;padding:0;list-style:none}
