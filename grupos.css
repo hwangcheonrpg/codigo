@@ -74,6 +74,7 @@
 /* icono del grupo: usa la fuente de iconos que ya tiene el foro */
 .jo-ic{display:block;font:normal 400 24px/1 var(--ic-fuente,stirps),stirps;letter-spacing:0;text-transform:none}
 .jo-ic::before{content:var(--g)}
+.jokbo :is(.jo-se,.jo-tr) .jo-ic{font-family:stirps}                    /* la version con detalle, para tamaños grandes */
 /* hojas de papel: el color va en ::before para que la orilla no corte el hilo */
 .jo-co,.jo-ho,.jo-to{position:relative;isolation:isolate}
 :is(.jo-co,.jo-ho,.jo-to)::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--hanji) 50% 0/720px,var(--pa);-webkit-mask:var(--hoja);-webkit-mask-composite:source-out,source-over;mask:var(--hoja);mask-composite:subtract,add,add,add}
@@ -106,8 +107,9 @@
 .jokbo .jo-co .n td{font:400 30px/1 var(--lt)}
 
 /* 5. LOMO COSIDO E HILO ROJO ------------------------------------------ */
-.jo-lo{position:sticky;top:108px;z-index:4;display:flex;height:86px;margin:0 22px;padding:0 var(--ma) 0 calc(var(--ma) + var(--la));color:var(--cl);background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@824f616f77ee/grupos/cordon.webp) 0 40px/104px 10px repeat-x,var(--tapa) 0 100%/1120px 480px,var(--ti)}
-.jokbo .jo-lo label{position:relative;flex:1 1 0;display:flex;align-items:flex-end;padding:0 4px 17px 34px;font:700 11px/1.2 Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:color-mix(in srgb,var(--cl) 74%,var(--ti));background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@824f616f77ee/grupos/puntada.webp) -17px -13px/60px 75px no-repeat;transition:color .2s}
+/* top:74px deja ver los nombres justo debajo de la barra fija del foro (108px) */
+.jo-lo{position:sticky;top:74px;z-index:4;display:flex;height:86px;margin:0 22px;padding:0 var(--ma) 0 calc(var(--ma) + var(--la));color:var(--cl);background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@824f616f77ee/grupos/cordon.webp) 0 40px/104px 10px repeat-x,var(--tapa) 0 100%/1120px 480px,var(--ti)}
+.jokbo .jo-lo label{position:relative;flex:1 1 0;display:flex;align-items:flex-end;padding:0 4px 17px 34px;font:700 11px/1.2 Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:color-mix(in srgb,var(--cl) 88%,var(--ti));background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@824f616f77ee/grupos/puntada.webp) -17px -13px/60px 75px no-repeat;transition:color .2s}
 .jokbo .jo-lo label:hover{color:#fff}
 /* el hilo va en dos partes: una se queda en el lomo y la otra cuelga sobre la hoja */
 .jo-hi,.jo-nu{position:absolute;left:calc(var(--ma) + var(--la) + var(--i)*var(--col) + 13px);width:75px;margin-left:-37px;pointer-events:none;background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@824f616f77ee/grupos/hilo.webp) 0 0/75px 165px no-repeat;transition:left .55s cubic-bezier(.3,.8,.3,1)}
