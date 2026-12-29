@@ -41,7 +41,7 @@
   --tapa:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@824f616f77ee/grupos/tapa.webp);
   --trazo:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@824f616f77ee/grupos/trazo.webp);
   --hoja:linear-gradient(#000 0 0),url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@824f616f77ee/grupos/falta-a.webp) 0 0/100% 30px no-repeat,url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@824f616f77ee/grupos/falta-b.webp) 0 100%/100% 30px no-repeat,url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@824f616f77ee/grupos/falta-c.webp) 0 0/26px 1000px repeat-y,url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@824f616f77ee/grupos/falta-d.webp) 100% 0/26px 1000px repeat-y;
-  position:relative;box-sizing:border-box;padding:0 0 54px;font:13px/1.65 Arial,sans-serif;text-align:left;color:var(--tx);
+  container:jokbo/inline-size;position:relative;box-sizing:border-box;padding:0 0 54px;font:13px/1.65 Arial,sans-serif;text-align:left;color:var(--tx);
   background:linear-gradient(transparent 180px,var(--fundus,#d8d2c8) 600px),var(--i-montes) 50% 0/1120px auto no-repeat,var(--i-caelum) 50% 0/1120px auto no-repeat,var(--fundus,#d8d2c8)}
 .abyssus .jokbo{
   --su:color-mix(in srgb,var(--littera) 74%,var(--pallor));
@@ -230,7 +230,8 @@
 .jokbo .jo-fi a[href]:hover{background:#8c3c3d}
 
 /* 10. QUÉ GRUPO SE VE -------------------------------------------------- */
-.jokbo>input{position:fixed;top:50%;left:0;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
+/* sticky: así la página no salta al elegir un grupo */
+.jokbo>input{position:sticky;top:50vh;display:block;width:1px;height:1px;margin:0 0 -1px;opacity:0;pointer-events:none}
 #jo2:checked~*{--i:1}#jo3:checked~*{--i:2}#jo4:checked~*{--i:3}#jo5:checked~*{--i:4}
 :is(#jo1:checked~.jo-ho>.g1,#jo2:checked~.jo-ho>.g2,#jo3:checked~.jo-ho>.g3,#jo4:checked~.jo-ho>.g4,#jo5:checked~.jo-ho>.g5){display:grid}
 #jo1:checked~.jo-lo label:nth-of-type(1),#jo2:checked~.jo-lo label:nth-of-type(2),#jo3:checked~.jo-lo label:nth-of-type(3),#jo4:checked~.jo-lo label:nth-of-type(4),#jo5:checked~.jo-lo label:nth-of-type(5){color:#fff!important}
@@ -242,8 +243,9 @@
 #jo5:checked~.jo-ho>.g-civiles{--gb:var(--grp-forasteros,#8b573c)}
 
 /* 11. PANTALLAS ANGOSTAS Y SIN MOVIMIENTO ------------------------------ */
-@media (max-width:900px){
-  .jokbo{--ma:20px;--la:0px}
+/* dependen del ancho del tema, no de la ventana */
+@container jokbo (max-width:900px){
+  .jokbo>*{--ma:20px;--la:0px;--col:calc((100% - 2*var(--ma))/5)}
   .jo-ta{grid-template-columns:1fr;gap:24px;padding:28px 20px 120px}
   .jokbo.jokbo h2{padding:24px 22px 28px;font-size:72px}
   .jokbo h2 span{font-size:42px}
@@ -271,7 +273,7 @@
   .jokbo .jo-lo label{padding:0 2px 12px 0;justify-content:center;font-size:9px;letter-spacing:0;background-position:50% -13px}
   .jo-hi,.jo-nu{left:calc(var(--ma) + (var(--i) + .5)*var(--col))}
 }
-@media (max-width:480px){
+@container jokbo (max-width:480px){
   .jo-ma ul,.jo-ra ol{grid-template-columns:1fr}
   .jokbo details li{grid-template-columns:34px 1fr}
   .jokbo details li small{grid-column:2;text-align:left}
