@@ -1,0 +1,278 @@
+/* =====================================================================
+   GRUPOS DE LA ISLA
+   Un libro de registro coreano: tapa prensada, lomo cosido con cinco
+   agujeros (uno por grupo) y un hilo rojo que marca el que estás leyendo.
+
+   Orden de este archivo
+   1. Colores, letras y papeles   (aquí se ajusta casi todo)
+   2. Base de textos y links
+   3. Tapa y aviso
+   4. Tabla que compara los grupos
+   5. Lomo cosido e hilo rojo
+   6. Hoja del grupo
+   7. Marcas de los Oráculos
+   8. Rangos y habilidades
+   9. Lo que vale para todos
+  10. Qué grupo se ve
+  11. Pantallas angostas y sin movimiento
+   ===================================================================== */
+
+/* 1. COLORES, LETRAS Y PAPELES ---------------------------------------- */
+.jokbo{
+  /* colores del foro; el segundo valor es por si faltara la variable */
+  --tx:var(--littera,#2b2521);                                          /* texto */
+  --su:color-mix(in srgb,var(--littera,#2b2521) 72%,var(--pallor,#716864)); /* texto suave */
+  --ro:var(--rubor,#793a38);                                            /* rojo para letras */
+  --pa:var(--capsa,#e9e4db);                                            /* papel */
+  --ti:#5b5857;                                                         /* tapa y lomo */
+  --cl:#efe9e4;                                                         /* letras sobre la tapa */
+  --ve:color-mix(in srgb,var(--littera,#2b2521) 7%,transparent);        /* franja suave */
+  --gc:var(--ro);                                                       /* color del grupo */
+  /* letras */
+  --lt:Hwangcheon,Arial,sans-serif;
+  --l9:700 9px/1.4 Arial,sans-serif;
+  /* medidas */
+  --la:132px;                                                           /* columna de nombres */
+  --ma:46px;                                                            /* margen de la hoja */
+  --col:calc((100% - var(--la) - 2*var(--ma))/5);                       /* ancho de cada grupo */
+  --i:0;                                                                /* grupo abierto, de 0 a 4 */
+  /* papeles */
+  --hanji:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@824f616f77ee/grupos/hanji.webp);
+  --tapa:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@824f616f77ee/grupos/tapa.webp);
+  --trazo:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@824f616f77ee/grupos/trazo.webp);
+  --hoja:linear-gradient(#000 0 0),url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@824f616f77ee/grupos/falta-a.webp) 0 0/100% 30px no-repeat,url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@824f616f77ee/grupos/falta-b.webp) 0 100%/100% 30px no-repeat,url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@824f616f77ee/grupos/falta-c.webp) 0 0/26px 1000px repeat-y,url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@824f616f77ee/grupos/falta-d.webp) 100% 0/26px 1000px repeat-y;
+  position:relative;box-sizing:border-box;padding:0 0 54px;font:13px/1.65 Arial,sans-serif;text-align:left;color:var(--tx);
+  background:linear-gradient(transparent 180px,var(--fundus,#d8d2c8) 600px),var(--i-montes) 50% 0/1120px auto no-repeat,var(--i-caelum) 50% 0/1120px auto no-repeat,var(--fundus,#d8d2c8)}
+.abyssus .jokbo{
+  --su:color-mix(in srgb,var(--littera) 74%,var(--pallor));
+  --ro:color-mix(in srgb,var(--rubor) 34%,var(--littera));
+  --ti:#262424}
+/* color de cada grupo, sacado de los colores del foro */
+.jokbo :is(.g-oraculos,.c1){--gb:var(--grp-oraculos,#715b88)}
+.jokbo :is(.g-vigias,.c2){--gb:var(--grp-vigias,#4e6a7e)}
+.jokbo :is(.g-herederos,.c3){--gb:var(--grp-herederos,#7b6235)}
+.jokbo :is(.g-islenos,.c4){--gb:var(--grp-islenos,#526e57)}
+.jokbo :is(.g-forasteros,.c5){--gb:var(--grp-forasteros,#8b573c)}
+.jokbo :is(.c1,.c2,.c3,.c4,.c5,[class*="g-"]){--gc:color-mix(in srgb,var(--gb,var(--rubor)) 78%,var(--littera))}
+.abyssus .jokbo :is(.c1,.c2,.c3,.c4,.c5,[class*="g-"]){--gc:color-mix(in srgb,var(--gb,var(--rubor)) 52%,var(--littera))}
+
+/* 2. BASE DE TEXTOS Y LINKS ------------------------------------------- */
+.jokbo *{box-sizing:border-box;min-width:0}
+.jokbo :is(ul,ol,li){margin:0;padding:0;list-style:none}
+.jokbo p{margin:0 0 10px;font:inherit;color:inherit}
+.jokbo :is(p,ul,ol,table):last-child{margin-bottom:0}
+.jokbo :is(b,i,small){color:inherit;font-style:normal}
+.jokbo.jokbo :is(h2,h3,h4){height:auto;margin:0;padding:0;border:0;background:none;font:400 22px/1.08 var(--lt);letter-spacing:0;text-transform:uppercase;color:inherit}
+.jokbo.jokbo h4{margin:26px 0 8px;font-size:24px}
+.jokbo.jokbo :is(h4:first-child,header h4){margin-top:0}
+.jokbo small{display:block;font:var(--l9);letter-spacing:.06em;text-transform:uppercase}
+.jokbo label{padding:0;color:inherit;cursor:pointer}
+.jokbo a[href]{display:inline-block;margin:2px 3px 2px 0;padding:3px 8px;font:700 10px/1.5 Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:#f0e2db;background:#6b2a29;transition:background .2s}
+.jokbo a[href]:hover{color:#fff;background:#8c3c3d;text-decoration:none}
+.jokbo :is(a,label,summary,li):focus-visible{outline:2px solid var(--ro);outline-offset:3px}
+.jokbo .jo-pi{font-size:12px;color:var(--su)}
+/* icono del grupo: usa la fuente de iconos que ya tiene el foro */
+.jo-ic{display:block;font:normal 400 24px/1 var(--ic-fuente,stirps),stirps;letter-spacing:0;text-transform:none}
+.jo-ic::before{content:var(--g)}
+/* hojas de papel: el color va en ::before para que la orilla no corte el hilo */
+.jo-co,.jo-ho,.jo-to{position:relative;isolation:isolate}
+:is(.jo-co,.jo-ho,.jo-to)::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--hanji) 50% 0/720px,var(--pa);-webkit-mask:var(--hoja);-webkit-mask-composite:source-out,source-over;mask:var(--hoja);mask-composite:subtract,add,add,add}
+
+/* 3. TAPA Y AVISO ----------------------------------------------------- */
+.jo-ta{position:relative;display:grid;grid-template-columns:500px minmax(0,1fr);gap:0 46px;align-items:center;padding:58px 58px 150px;color:var(--cl);background:var(--tapa) 0 0/100% 100% no-repeat,var(--ti);clip-path:polygon(0 0,100% 0,99.6% 34%,100% 72%,99.2% 98.6%,71% 99.6%,38% 98.8%,.7% 100%,.2% 61%,0 28%)}
+.jokbo.jokbo h2{position:relative;isolation:isolate;padding:40px 38px 46px;font-size:146px;line-height:.78;color:var(--tx)}
+.jokbo h2 span{display:block;margin:18px 0 0 5px;font-size:82px;line-height:.86}
+.jokbo h2::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--hanji) 30% 20%/720px,var(--pa);-webkit-mask:var(--hoja);-webkit-mask-composite:source-out,source-over;mask:var(--hoja);mask-composite:subtract,add,add,add}
+.jo-in p{font-size:15px;line-height:1.6}
+.jo-av{grid-column:1/-1;display:grid;grid-template-columns:212px minmax(0,1fr);gap:0 26px;align-items:center;margin-top:30px;padding:16px 26px 17px;background:color-mix(in srgb,#5c2423 90%,transparent);clip-path:polygon(0 5%,31% 0,66% 4%,100% 0,99.5% 48%,100% 96%,58% 100%,24% 96%,0 100%,.4% 52%)}
+.jokbo .jo-av a[href]{background:#36110f}
+.jokbo .jo-av a[href]:hover{background:#8c3c3d}
+.jo-av>b{font:400 23px/1.05 var(--lt);text-transform:uppercase}
+
+/* 4. TABLA QUE COMPARA LOS GRUPOS ------------------------------------- */
+.jo-co{margin:-104px 22px 26px;padding:44px var(--ma) 40px}
+.jokbo table{display:table;width:100%;margin:0 0 14px;border:0;border-collapse:collapse;table-layout:fixed;background:none}
+.jokbo table :is(th,td){padding:11px 12px 11px 13px;border:0;background:none;text-align:left;vertical-align:top;font:12.5px/1.5 Arial,sans-serif;color:inherit}
+.jo-co thead :is(td,tr>th:first-child),.jo-co tbody>tr>th{width:var(--la)}
+.jokbo .jo-co tbody th{padding-left:0;font:var(--l9);letter-spacing:.05em;line-height:1.5;text-transform:uppercase;color:var(--su)}
+.jokbo .jo-co tbody tr{background:var(--trazo) 0 0/100% 5px no-repeat;background-size:0}
+.jokbo .jo-co tbody tr:nth-child(odd){background:var(--ve)}
+.jokbo .jo-co tbody tr:nth-child(odd) th{padding-left:10px}
+.jokbo .jo-co tbody tr:nth-child(even) th{padding-left:10px}
+.jokbo .jo-co thead th{padding:0 0 12px}
+.jo-co label{display:flex;align-items:center;gap:9px;padding:9px 6px 9px 11px!important;font:400 23px/1 var(--lt);text-transform:uppercase;color:var(--gc)!important;transition:background .2s}
+.jo-co label:hover{background:color-mix(in srgb,var(--gb) 24%,transparent)}
+.jo-co td{transition:background .35s}
+.jokbo .jo-co .n td{font:400 30px/1 var(--lt)}
+
+/* 5. LOMO COSIDO E HILO ROJO ------------------------------------------ */
+.jo-lo{position:sticky;top:108px;z-index:4;display:flex;height:86px;margin:0 22px;padding:0 var(--ma) 0 calc(var(--ma) + var(--la));color:var(--cl);background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@824f616f77ee/grupos/cordon.webp) 0 40px/104px 10px repeat-x,var(--tapa) 0 100%/1120px 480px,var(--ti)}
+.jokbo .jo-lo label{position:relative;flex:1 1 0;display:flex;align-items:flex-end;padding:0 4px 17px 34px;font:700 11px/1.2 Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:color-mix(in srgb,var(--cl) 74%,var(--ti));background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@824f616f77ee/grupos/puntada.webp) -17px -13px/60px 75px no-repeat;transition:color .2s}
+.jokbo .jo-lo label:hover{color:#fff}
+/* el hilo va en dos partes: una se queda en el lomo y la otra cuelga sobre la hoja */
+.jo-hi,.jo-nu{position:absolute;left:calc(var(--ma) + var(--la) + var(--i)*var(--col) + 13px);width:75px;margin-left:-37px;pointer-events:none;background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@824f616f77ee/grupos/hilo.webp) 0 0/75px 165px no-repeat;transition:left .55s cubic-bezier(.3,.8,.3,1)}
+.jo-hi{top:45px;height:41px}
+.jo-nu{top:0;height:124px;background-position:0 -41px}
+
+/* 6. HOJA DEL GRUPO --------------------------------------------------- */
+.jo-ho{margin:0 22px 30px;padding:0 var(--ma) 50px}
+.jo-ho::before{top:-30px;clip-path:inset(30px 0 0)}
+.jo-ho>article{display:none;grid-template-columns:minmax(0,1fr) 300px;gap:0 44px}
+.jo-ho>article:nth-of-type(-n+5){padding-top:138px}
+.jo-ca{grid-column:1/-1;position:relative;margin-bottom:24px;padding:0 150px 26px 0;background:none}
+.jo-ca::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:var(--gc);-webkit-mask:var(--trazo) 0 0/100% 100%;mask:var(--trazo) 0 0/100% 100%}
+.jokbo.jokbo .jo-ca h3{font-size:98px;line-height:.82;color:var(--gc)}
+.jokbo .jo-ca p{margin:14px 0 0;font-size:17px;line-height:1.4}
+/* sello del grupo */
+.jokbo .jo-se{position:absolute;right:4px;bottom:34px;display:grid;place-items:center;width:112px;height:112px;color:#efe9e4;rotate:-4deg}
+.jo-se::before{content:"";position:absolute;inset:0;background:var(--gb,var(--rubor));-webkit-mask:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@824f616f77ee/grupos/sello.webp) 0 0/100% 100%;mask:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@824f616f77ee/grupos/sello.webp) 0 0/100% 100%}
+.jo-se .jo-ic{position:relative;font-size:74px}
+.jo-cu{font-size:13.5px;line-height:1.7}
+/* columna de datos */
+.jo-ho aside{align-self:start;padding:22px 24px 24px;background:var(--ve);clip-path:polygon(0 .5%,38% 0,74% .7%,100% 0,99% 31%,100% 64%,98.8% 99.4%,61% 100%,27% 99.2%,0 100%,1% 58%)}
+.jokbo.jokbo aside h4{margin:22px 0 7px;font-size:20px}
+.jokbo.jokbo aside h4:first-child{margin-top:0}
+.jo-at li{display:grid;grid-template-columns:92px 1fr 20px;align-items:center;gap:8px;padding:3px 0}
+.jo-at i{height:15px;width:calc(var(--n)*19px);background:var(--gc);-webkit-mask:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@824f616f77ee/grupos/sello.webp) 0 0/19px 15px;mask:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@824f616f77ee/grupos/sello.webp) 0 0/19px 15px}
+.jo-at b{font:400 20px/1 var(--lt);text-align:right}
+.jokbo .jo-at{margin-bottom:12px}
+/* dia a dia, que busca y que sabe */
+.jo-3{grid-column:1/-1;display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:0 40px;margin-top:34px}
+/* casos del Oraculo y familias de los Herederos */
+.jo-ca2{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px;margin:4px 0 0}
+.jo-ca2 b{display:block;margin-bottom:2px}
+.jo-ca2 small{margin-bottom:3px;color:var(--gc)}
+.jo-fa li{display:grid;grid-template-columns:74px 176px 1fr;align-items:baseline;gap:12px;padding:7px 10px}
+.jo-fa li:nth-child(odd){background:var(--ve)}
+.jo-fa b{font:400 22px/1 var(--lt);text-transform:uppercase;color:var(--gc)}
+.jo-fa small{color:var(--su)}
+/* relaciones */
+.jo-tr{grid-column:1/-1;margin-top:36px}
+.jo-tr ul{display:grid;grid-template-columns:1fr 1fr;gap:20px 40px}
+.jo-tr li{display:grid;grid-template-columns:44px 1fr;gap:12px}
+.jo-tr .jo-ic{font-size:40px;color:var(--gc)}
+.jo-tr li b{display:block;color:var(--gc)}
+
+/* 7. MARCAS DE LOS ORACULOS ------------------------------------------- */
+.jo-ma{grid-column:1/-1;margin-top:38px}
+.jo-ma header{display:grid;grid-template-columns:250px 1fr;gap:0 34px;margin-bottom:20px}
+.jokbo.jokbo .jo-ma header h4{font-size:34px;line-height:.95}
+.jo-ma ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 20px}
+.jo-ma li{font-size:12px;line-height:1.55}
+.jo-ma li>i{position:relative;display:block;height:216px;margin-bottom:12px;background:var(--tx);-webkit-mask:var(--mt) 50% 50%/contain no-repeat;mask:var(--mt) 50% 50%/contain no-repeat;transition:background .3s}
+.jo-ma li>i::after{content:"";position:absolute;inset:0;background:#a5413d;-webkit-mask:var(--mr) 50% 50%/contain no-repeat;mask:var(--mr) 50% 50%/contain no-repeat}
+.jo-ma li:is(:hover,:focus)>i{background:#a5413d}
+.jo-ma li>b{display:block;font:400 21px/1 var(--lt);text-transform:uppercase}
+.jokbo .jo-ma li>small{margin:3px 0 8px;color:var(--su)}
+.jokbo .jo-ma>.jo-pi{max-width:760px;margin-top:20px}
+.ma-han{--mt:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/marcas/han-tinta.webp);--mr:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/marcas/han-rojo.webp)}
+.ma-moon{--mt:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/marcas/moon-tinta.webp);--mr:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/marcas/moon-rojo.webp)}
+.ma-kwon{--mt:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/marcas/kwon-tinta.webp);--mr:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/marcas/kwon-rojo.webp)}
+.ma-ryu{--mt:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/marcas/ryu-tinta.webp);--mr:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/marcas/ryu-rojo.webp)}
+.ma-nam{--mt:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/marcas/nam-tinta.webp);--mr:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/hwangcheon@25e7d54d4a3b/marcas/nam-rojo.webp)}
+
+/* 8. RANGOS Y HABILIDADES --------------------------------------------- */
+.jo-ra{grid-column:1/-1;margin-top:40px}
+.jo-ra ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;margin-bottom:12px}
+.jo-ra li{position:relative;padding-top:18px}
+.jo-ra li::before{content:"";position:absolute;left:0;right:-24px;top:0;height:9px;background:var(--gc);-webkit-mask:var(--trazo) 0 0/420% 100%;mask:var(--trazo) 0 0/420% 100%}
+.jo-ra li:nth-child(2)::before{-webkit-mask-position:20% 0;mask-position:20% 0}
+.jo-ra li:nth-child(3)::before{-webkit-mask-position:45% 0;mask-position:45% 0}
+.jo-ra li:last-child::before{right:0;-webkit-mask-position:100% 0;mask-position:100% 0}
+.jo-ra li i{display:block;font:400 42px/1 var(--lt);color:var(--gc)}
+.jo-ra li b{display:block;margin:2px 0 4px;font:400 22px/1.1 var(--lt);text-transform:uppercase}
+.jo-ra li span{font-size:12.5px;line-height:1.5}
+.jo-pe{grid-column:1/-1;margin-top:36px}
+.jo-hb{grid-column:1/-1;margin-top:38px}
+.jokbo details{margin-top:7px;background:var(--ve);clip-path:polygon(0 3px,24% 0,57% 4px,82% 0,100% 3px,99.7% 48%,100% 100%,68% calc(100% - 4px),33% 100%,0 calc(100% - 3px),.3% 52%)}
+.jokbo summary{display:flex;align-items:baseline;gap:14px;padding:14px 20px 15px;cursor:pointer;list-style:none;transition:background .2s}
+.jokbo summary::-webkit-details-marker{display:none}
+.jokbo summary:hover{background:color-mix(in srgb,var(--gb,var(--rubor)) 20%,transparent)}
+.jokbo summary b{font:400 22px/1 var(--lt);text-transform:uppercase}
+.jokbo summary span{font-size:12px;color:var(--su)}
+.jokbo summary::after{content:"Abrir";margin-left:auto;font:var(--l9);letter-spacing:.06em;text-transform:uppercase;color:var(--ro)}
+.jokbo details[open] summary::after{content:"Cerrar"}
+.jokbo details ol{padding:2px 20px 16px}
+.jokbo details li{display:grid;grid-template-columns:42px minmax(0,1fr) 110px;align-items:baseline;gap:12px;padding:8px 0}
+.jokbo details li>i{font:400 28px/1 var(--lt);color:var(--gc)}
+.jokbo details li div b{display:block}
+.jokbo details li small{text-align:right;color:var(--su)}
+
+/* 9. LO QUE VALE PARA TODOS ------------------------------------------- */
+.jo-to{margin:0 22px;padding:56px var(--ma) 48px}
+.jo-to::after{content:"";position:absolute;right:0;top:20px;z-index:-1;width:560px;height:384px;pointer-events:none;background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@824f616f77ee/grupos/mancha.webp) 50%/100% 100% no-repeat;opacity:.36}
+.jo-to>header{margin-bottom:26px}
+.jokbo.jokbo .jo-to>header h3{font-size:62px;line-height:.9}
+.jokbo .jo-to>header p{margin:8px 0 0;font-size:15px}
+.jo-to>:is(section,.jo-2)+*{margin-top:38px}
+.jo-2{display:grid;grid-template-columns:1fr 1fr;gap:0 44px;align-items:start}
+.jo-sa :is(td,th):first-child{width:29%}
+.jo-sa :is(td,th):nth-child(2){width:21%}
+.jokbo thead th[scope=col]:not([class]),.jokbo .jo-pr thead th{font:var(--l9);letter-spacing:.05em;text-transform:uppercase;vertical-align:bottom;color:var(--su)}
+.jokbo :is(.jo-sa,.jo-pr) tbody tr:nth-child(odd){background:var(--ve)}
+.jokbo .jo-sa tbody th{color:var(--su)}
+.jokbo .jo-sa tbody th b{display:block;font-size:13px;color:var(--tx)}
+.jokbo .jo-pr{margin:0}
+.jokbo .jo-pr th:first-child{width:36%}
+.jokbo .jo-pr td{font:400 23px/1 var(--lt)}
+.jo-al{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px!important;counter-reset:a}
+.jokbo .jo-al li{flex:1 1 74px;padding:8px 6px 7px;font:400 16px/1 var(--lt);text-align:center;text-transform:uppercase;background:color-mix(in srgb,var(--rubor) calc((var(--n) - 1)*13%),var(--ve))}
+.jo-al li:nth-child(1){--n:1}.jo-al li:nth-child(2){--n:2}.jo-al li:nth-child(3){--n:3}.jo-al li:nth-child(4){--n:4}.jo-al li:nth-child(5){--n:5}.jo-al li:nth-child(6){--n:6}
+.jo-ce{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 34px;margin-top:14px!important}
+.jo-ce li>b{display:block;margin-bottom:5px;font:400 20px/1.1 var(--lt);text-transform:uppercase;color:var(--ro)}
+.jokbo .jo-to .jo-hb{margin-top:38px}
+.jo-fi{display:flex;align-items:center;justify-content:space-between;gap:30px;margin-top:44px;padding:20px 26px;color:#f0e2db;background:#5c2423;clip-path:polygon(0 4%,31% 0,66% 4%,100% 0,99.6% 48%,100% 97%,58% 100%,24% 96%,0 100%,.3% 52%)}
+.jo-fi>div{max-width:560px}
+.jokbo .jo-fi>p{flex:none;margin:0}
+.jokbo .jo-fi a[href]{display:block;margin:4px 0;padding:6px 12px;text-align:center;background:#3a1514}
+.jokbo .jo-fi a[href]:hover{background:#8c3c3d}
+
+/* 10. QUÉ GRUPO SE VE -------------------------------------------------- */
+.jokbo>input{position:fixed;top:50%;left:0;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
+#jo2:checked~*{--i:1}#jo3:checked~*{--i:2}#jo4:checked~*{--i:3}#jo5:checked~*{--i:4}
+:is(#jo1:checked~.jo-ho>.g1,#jo2:checked~.jo-ho>.g2,#jo3:checked~.jo-ho>.g3,#jo4:checked~.jo-ho>.g4,#jo5:checked~.jo-ho>.g5){display:grid}
+#jo1:checked~.jo-lo label:nth-of-type(1),#jo2:checked~.jo-lo label:nth-of-type(2),#jo3:checked~.jo-lo label:nth-of-type(3),#jo4:checked~.jo-lo label:nth-of-type(4),#jo5:checked~.jo-lo label:nth-of-type(5){color:#fff!important}
+:is(#jo1:checked~.jo-co .c1,#jo2:checked~.jo-co .c2,#jo3:checked~.jo-co .c3:not([colspan]),#jo4:checked~.jo-co .c4:not([colspan]),#jo5:checked~.jo-co .c5:not([colspan])){background:color-mix(in srgb,var(--gb) 17%,transparent)!important}
+.jokbo>input:focus-visible~.jo-lo{outline:2px solid var(--ro)}
+/* el color de los civiles sigue al grupo abierto */
+#jo3:checked~.jo-ho>.g-civiles{--gb:var(--grp-herederos,#7b6235)}
+#jo4:checked~.jo-ho>.g-civiles{--gb:var(--grp-islenos,#526e57)}
+#jo5:checked~.jo-ho>.g-civiles{--gb:var(--grp-forasteros,#8b573c)}
+
+/* 11. PANTALLAS ANGOSTAS Y SIN MOVIMIENTO ------------------------------ */
+@media (max-width:900px){
+  .jokbo{--ma:20px;--la:0px}
+  .jo-ta{grid-template-columns:1fr;gap:24px;padding:28px 20px 120px}
+  .jokbo.jokbo h2{padding:24px 22px 28px;font-size:72px}
+  .jokbo h2 span{font-size:42px}
+  .jo-av{grid-template-columns:1fr;gap:8px;margin-top:0}
+  .jo-co,.jo-lo,.jo-ho,.jo-to{margin-left:8px;margin-right:8px}
+  .jo-ho>article,.jo-2,.jo-3,.jo-tr ul,.jo-ma header,.jo-ce{grid-template-columns:1fr;grid-auto-flow:row;grid-template-rows:none;gap:20px}
+  .jo-ca2{grid-template-columns:1fr}
+  .jo-ma ul{grid-template-columns:1fr 1fr;gap:26px 20px}
+  .jo-ra ol{grid-template-columns:1fr 1fr;gap:22px 20px}
+  .jokbo.jokbo .jo-ca h3{font-size:62px}
+  .jo-ca{padding-right:96px}
+  .jokbo .jo-se{width:84px;height:84px}
+  .jo-se .jo-ic{font-size:56px}
+  .jo-fa li{grid-template-columns:74px 1fr;gap:2px 12px}
+  .jo-fa span{grid-column:2}
+  .jokbo .jo-ra li::before{right:0}
+  .jo-hi{height:20px}
+  .jo-fi{flex-direction:column;align-items:stretch}
+  /* las tablas pasan a lista: cada dato lleva el nombre de su columna */
+  .jokbo :is(.jo-co,.jo-sa) :is(table,tbody,tr,th,td),.jokbo table.jo-sa{display:block;width:auto!important}
+  .jokbo :is(.jo-co,.jo-sa) thead{display:none}
+  .jokbo :is(.jo-co,.jo-sa) tr{padding:10px 0}
+  .jokbo :is(.jo-co,.jo-sa) :is(td,th){padding:4px 10px!important}
+  .jokbo :is(.jo-co,.jo-sa) td::before{content:attr(data-g);display:block;font:var(--l9);text-transform:uppercase;color:var(--gc)}
+  .jokbo .jo-lo label{padding:0 2px 12px 0;justify-content:center;font-size:9px;letter-spacing:0;background-position:50% -13px}
+  .jo-hi,.jo-nu{left:calc(var(--ma) + (var(--i) + .5)*var(--col))}
+}
+@media (max-width:480px){
+  .jo-ma ul,.jo-ra ol{grid-template-columns:1fr}
+  .jokbo details li{grid-template-columns:34px 1fr}
+  .jokbo details li small{grid-column:2;text-align:left}
+}
+.quies .jokbo *{transition:none}
+@media (prefers-reduced-motion:reduce){.jokbo *{transition:none}}
