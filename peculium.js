@@ -15,8 +15,8 @@ function fecha(t){var n=new Date();if(/hoy/i.test(t))return dia(n);if(/ayer/i.te
 function txt(e){return e?e.textContent.replace(/\s+/g,' ').trim():''}
 function guardar(c){try{localStorage.setItem(K,JSON.stringify(c))}catch(e){}}
 function cargar(){try{return JSON.parse(localStorage.getItem(K))}catch(e){return null}}
-/* lista del foro */
-function lista(h){return qq('li.row',doc(h)).map(function(li){var a=q('a.topictitle',li);if(!a)return null;var id=+(a.getAttribute('href').match(/\/t(\d+)/)||[])[1];if(!id||id===MI)return null;var au=q('dd.dterm a[href*="/u"]',li);return{id:id,url:a.getAttribute('href').replace(/#.*$/,''),tit:txt(a),quien:txt(au)}}).filter(Boolean).sort(function(a,b){return b.id-a.id})}
+/* lista del foro, sin el modelo ni el anuncio global (t145) */
+function lista(h){return qq('li.row',doc(h)).map(function(li){var a=q('a.topictitle',li);if(!a)return null;var id=+(a.getAttribute('href').match(/\/t(\d+)/)||[])[1];if(!id||id===MI||id===145)return null;var au=q('dd.dterm a[href*="/u"]',li);return{id:id,url:a.getAttribute('href').replace(/#.*$/,''),tit:txt(a),quien:txt(au)}}).filter(Boolean).sort(function(a,b){return b.id-a.id})}
 /* primer mensaje del baúl */
 function tema(h,it){var d=doc(h),p=q('article.ep',d)||d,x=q('.ep-msg .arca',p),au=q('.ep-nom a',p),av=q('.ep-av img',p);it.aut=au?au.innerHTML:esc(it.quien);it.av=av?av.getAttribute('src'):'';it.fec=fecha(txt(q('.ep-cab b',p)));it.t=Date.now();if(x){var g=function(s){return txt(q(s,x))},par=function(a){var k=q('i',a),t=txt(k),m=q('img',a);return{t:txt(a).replace(t,'').trim(),u:a.getAttribute('href'),i:t,a:m?m.getAttribute('src'):''}};it.a={nom:g('.ar-nom'),can:g('.ar-can'),art:g('.ar-art'),dur:g('.ar-dur'),
 cro:qq('.ar-cro a',x).map(par),rel:qq('.ar-rel a',x).map(par),
