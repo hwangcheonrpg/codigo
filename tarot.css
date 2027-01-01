@@ -1,0 +1,159 @@
+@charset "utf-8";
+/* El tarot maldito de Dalbit. Solo se carga dentro de su tema y todo empieza con dt- */
+:is(.dt,.dt-j,.dt-cierre){--dt-ti:var(--littera,#2b2521);--dt-su:color-mix(in srgb,var(--littera,#2b2521) 74%,var(--pallor,#716864));--dt-ro:#793a38;--dt-cr:#eadccf;--dt-ve:color-mix(in srgb,var(--littera,#2b2521) 8%,transparent);--dt-me:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@b7c8411e27/tarot/mesa-dia.webp);--dt-ho:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@b7c8411e27/tarot/hoja-dia.webp);--dt-lu:1;box-sizing:border-box;font:14px/1.55 Arial,sans-serif;letter-spacing:0;text-align:left;color:var(--dt-ti)}
+.abyssus :is(.dt,.dt-j,.dt-cierre){--dt-ro:#c9807b;--dt-me:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@b7c8411e27/tarot/mesa-noche.webp);--dt-ho:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@b7c8411e27/tarot/hoja-noche.webp);--dt-lu:.88}
+:is(.dt,.dt-j) *{box-sizing:border-box;min-width:0}
+:is(.dt,.dt-j) :is(ul,ol,li){margin:0;padding:0;list-style:none;font:inherit!important;color:inherit}
+:is(.dt,.dt-j) p{margin:0 0 9px;padding:0;font:inherit;color:inherit}
+:is(.dt,.dt-j) p:last-child{margin-bottom:0}
+:is(.dt,.dt-j) :is(h2,h3,h4){display:block;height:auto;margin:0;padding:0;border:0;background:none;font:400 34px/1 Hwangcheon,Georgia,serif;letter-spacing:0;text-transform:uppercase;text-align:inherit;color:inherit}
+:is(.dt,.dt-j) .dt-l{margin:0 0 5px;font:700 10px/1.4 Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--dt-su)}
+.dt{position:relative;padding:0 0 44px;background:var(--dt-me) 50% 0/1120px 960px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='12' viewBox='0 0 800 12'%3E%3Cpath d='M-9 3.5L0 3.5L7 4.3L14 5.0L21 4.9L28 3.6L35 4.9L42 6.3L49 6.4L56 6.4L63 5.2L70 2.9L77 2.3L84 2.7L91 1.0L98 2.4L105 1.1L112 1.0L119 1.0L126 3.3L133 4.4L140 6.1L147 6.6L154 4.5L161 3.7L168 3.7L175 1.9L182 4.0L189 3.4L196 1.8L203 3.3L210 1.6L217 3.5L224 3.3L231 3.5L238 2.8L245 2.8L252 1.3L259 1.0L266 2.7L273 1.5L280 2.8L287 1.4L294 3.6L301 5.4L308 6.6L315 7.8L322 8.1L329 9.0L336 7.3L343 7.2L350 8.7L357 7.3L364 9.0L371 9.0L378 8.6L385 8.0L392 7.7L399 7.2L406 9.0L413 8.5L420 6.3L427 4.4L434 5.4L441 7.7L448 7.7L455 7.6L462 7.9L469 9.0L476 7.7L483 8.2L490 8.5L497 9.0L504 7.5L511 6.0L518 5.3L525 7.3L532 6.6L539 7.0L546 6.1L553 4.3L560 2.3L567 3.8L574 5.0L581 4.5L588 5.3L595 6.1L602 7.9L609 9.0L616 8.6L623 9.0L630 9.0L637 9.0L644 9.0L651 9.0L658 8.4L665 7.2L672 9.0L679 7.4L686 5.4L693 6.8L700 8.1L707 8.0L714 9.0L721 6.9L728 5.8L735 4.9L742 4.5L749 3.0L756 1.0L763 1.0L770 2.8L777 5.1L784 6.2L791 6.1L800 3.5L809 3.5L809 14L-9 14z'/%3E%3C/svg%3E") 0 0/800px 12px repeat-x,linear-gradient(#000 0 0) 0 11px/100% calc(100% - 22px) no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='12' viewBox='0 0 800 12'%3E%3Cpath d='M-9 7.2L0 7.2L7 5.5L14 7.6L21 8.6L28 6.5L35 5.7L42 7.4L49 8.1L56 6.4L63 6.7L70 8.8L77 7.0L84 8.7L91 8.1L98 7.5L105 7.7L112 5.6L119 7.1L126 6.6L133 8.3L140 6.2L147 7.8L154 7.8L161 6.2L168 4.5L175 6.3L182 4.6L189 3.0L196 3.9L203 3.0L210 4.3L217 5.8L224 7.4L231 8.3L238 6.8L245 7.0L252 4.7L259 3.0L266 4.3L273 4.6L280 6.6L287 6.3L294 5.8L301 5.4L308 7.3L315 6.7L322 8.5L329 7.0L336 7.1L343 9.0L350 6.8L357 4.7L364 5.5L371 3.5L378 4.5L385 4.4L392 4.0L399 3.0L406 5.0L413 7.1L420 8.7L427 9.3L434 7.9L441 6.9L448 8.7L455 7.6L462 9.0L469 11.0L476 11.0L483 9.1L490 7.2L497 7.5L504 6.1L511 7.6L518 9.1L525 7.0L532 6.2L539 7.7L546 8.5L553 7.2L560 9.3L567 10.7L574 9.3L581 10.5L588 10.9L595 11.0L602 11.0L609 11.0L616 11.0L623 9.6L630 8.4L637 6.4L644 8.5L651 10.1L658 8.4L665 9.3L672 7.9L679 8.8L686 9.3L693 8.6L700 8.9L707 8.8L714 10.9L721 9.3L728 8.7L735 9.9L742 10.0L749 9.3L756 7.3L763 9.5L770 7.6L777 7.2L784 9.3L791 9.9L800 7.2L809 7.2L809-2L-9-2z'/%3E%3C/svg%3E") 0 100%/800px 12px repeat-x}
+.dt img{max-width:none}
+.dt-ho{border:30px solid transparent;border-image:var(--dt-ho) 62 fill/30px stretch}
+.dt button{margin:0;border:0;border-radius:0;font:inherit;cursor:pointer}
+.dt .dt-b{padding:13px 26px 12px;background:#793a38;font:700 12px/1.3 Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--dt-cr)}
+.dt .dt-b:disabled{opacity:.45;cursor:default}
+.dt :is(button,textarea):focus-visible,.dt label:has(input:focus-visible){outline:2px solid var(--dt-ro);outline-offset:3px}
+.dt-su{position:absolute;pointer-events:none}
+
+/* cabecera: el nombre quemado en la madera, entre las velas */
+.dt-ca{position:relative;height:410px}
+.dt-ca>img{position:absolute;top:6px;width:292px;height:409px}
+.dt-ca>img:first-child{left:22px}
+.dt-ca>img:nth-child(2){right:22px}
+.dt-no{position:absolute;left:150px;top:28px;display:grid;place-content:center;width:820px;height:380px;padding-bottom:6px;background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@b7c8411e27/tarot/quemadura.webp) 0 0/100% 100% no-repeat;text-align:center;color:#eadccf}
+.dt .dt-no h2{font-size:92px;line-height:.84}
+.dt-no h2 em{display:block;font-size:70px;line-height:.92;font-style:normal;color:#c9807b}
+
+/* de qué se trata */
+.dt-de{position:relative;width:1016px;margin:-26px auto 0;padding:10px 26px 8px}
+.dt .dt-de>p{max-width:800px;margin:0 auto 20px;font-size:18px;line-height:1.5;text-align:center}
+.dt-pa{display:grid;grid-template-columns:repeat(4,1fr);gap:0 26px;counter-reset:p}
+.dt-pa li{counter-increment:p}
+.dt-pa li::before{content:counter(p);float:left;margin:-3px 9px 0 0;font:400 44px/1 Hwangcheon,Georgia,serif;color:var(--dt-ro)}
+.dt-pa b{display:block;min-height:36px;margin-bottom:6px;padding-top:6px;font:700 13px/1.25 Arial,sans-serif;text-transform:uppercase}
+.dt-do{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;margin-top:20px}
+.dt-do>div{padding:14px 20px 13px;background:var(--dt-ve);font-size:13px;line-height:1.52}
+.dt .dt-do h3{margin-bottom:4px;font-size:25px;color:var(--dt-ro)}
+
+/* la mesa: doce cartas atadas al plato */
+.dt-ru{position:relative;height:800px;margin-top:24px}
+.dt-pl{position:absolute;left:150px;top:196px;width:820px;height:380px;background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@b7c8411e27/tarot/quemadura.webp) 0 0/100% 100% no-repeat;scale:-1 1}
+.dt-pt{position:absolute;left:336px;top:232px;width:448px;height:235px}
+.dt-ru>p{position:absolute;left:0;right:0;top:474px;font:400 25px/1 Hwangcheon,Georgia,serif;text-align:center;text-transform:uppercase;color:#eadccf}
+.dt-va{margin-right:3px;font-size:34px;color:#c9807b}
+.dt-ru>svg{position:absolute;inset:0;width:1120px;height:800px;pointer-events:none;z-index:2}
+.dt-ru path{fill:none;stroke:#793a38;stroke-width:1.7;transition:opacity .4s}
+.dt-k{position:absolute;left:var(--dt-x);top:var(--dt-y);width:128px;height:192px;margin:0;padding:0;rotate:var(--dt-g);cursor:pointer;transition:translate .25s}
+.dt-k img{display:block;width:128px;height:192px;filter:brightness(var(--dt-lu))}
+.dt-k::before{content:"";position:absolute;z-index:3;left:51px;top:-7px;width:26px;height:26px;background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@b7c8411e27/tarot/clavo.webp) 50% 50%/100% 100% no-repeat}
+.dt-k:hover{translate:0 -5px}
+.dt-k:has(input:checked){translate:0 -8px}
+.dt-k:has(input:checked)::after,.dt-k.e::after{content:"La tienes encima";position:absolute;left:-6px;right:-6px;bottom:-9px;padding:5px 2px 4px;background:#793a38;font:700 9px/1.3 Arial,sans-serif;letter-spacing:.03em;text-align:center;text-transform:uppercase;color:#eadccf}
+.dt-k:not(.e):has(input:checked)::after{content:"Leyendo"}
+.dt-k.q img{opacity:0}
+.dt-k.q{background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@b7c8411e27/tarot/marca.webp) 50% 50%/146px 219px no-repeat}
+.dt-k.q::before{opacity:.5}
+.dt-ru:has(.dt-k:nth-of-type(1).q) path:nth-child(1),.dt-ru:has(.dt-k:nth-of-type(2).q) path:nth-child(2),.dt-ru:has(.dt-k:nth-of-type(3).q) path:nth-child(3),.dt-ru:has(.dt-k:nth-of-type(4).q) path:nth-child(4),.dt-ru:has(.dt-k:nth-of-type(5).q) path:nth-child(5),.dt-ru:has(.dt-k:nth-of-type(6).q) path:nth-child(6),.dt-ru:has(.dt-k:nth-of-type(7).q) path:nth-child(7),.dt-ru:has(.dt-k:nth-of-type(8).q) path:nth-child(8),.dt-ru:has(.dt-k:nth-of-type(9).q) path:nth-child(9),.dt-ru:has(.dt-k:nth-of-type(10).q) path:nth-child(10),.dt-ru:has(.dt-k:nth-of-type(11).q) path:nth-child(11),.dt-ru:has(.dt-k:nth-of-type(12).q) path:nth-child(12){opacity:0}
+.dt-ru:has(.dt-k:nth-of-type(1) input:checked) path:nth-child(1),.dt-ru:has(.dt-k:nth-of-type(1).e) path:nth-child(1),.dt-ru:has(.dt-k:nth-of-type(2) input:checked) path:nth-child(2),.dt-ru:has(.dt-k:nth-of-type(2).e) path:nth-child(2),.dt-ru:has(.dt-k:nth-of-type(3) input:checked) path:nth-child(3),.dt-ru:has(.dt-k:nth-of-type(3).e) path:nth-child(3),.dt-ru:has(.dt-k:nth-of-type(4) input:checked) path:nth-child(4),.dt-ru:has(.dt-k:nth-of-type(4).e) path:nth-child(4),.dt-ru:has(.dt-k:nth-of-type(5) input:checked) path:nth-child(5),.dt-ru:has(.dt-k:nth-of-type(5).e) path:nth-child(5),.dt-ru:has(.dt-k:nth-of-type(6) input:checked) path:nth-child(6),.dt-ru:has(.dt-k:nth-of-type(6).e) path:nth-child(6),.dt-ru:has(.dt-k:nth-of-type(7) input:checked) path:nth-child(7),.dt-ru:has(.dt-k:nth-of-type(7).e) path:nth-child(7),.dt-ru:has(.dt-k:nth-of-type(8) input:checked) path:nth-child(8),.dt-ru:has(.dt-k:nth-of-type(8).e) path:nth-child(8),.dt-ru:has(.dt-k:nth-of-type(9) input:checked) path:nth-child(9),.dt-ru:has(.dt-k:nth-of-type(9).e) path:nth-child(9),.dt-ru:has(.dt-k:nth-of-type(10) input:checked) path:nth-child(10),.dt-ru:has(.dt-k:nth-of-type(10).e) path:nth-child(10),.dt-ru:has(.dt-k:nth-of-type(11) input:checked) path:nth-child(11),.dt-ru:has(.dt-k:nth-of-type(11).e) path:nth-child(11),.dt-ru:has(.dt-k:nth-of-type(12) input:checked) path:nth-child(12),.dt-ru:has(.dt-k:nth-of-type(12).e) path:nth-child(12){stroke:#a14d4a;stroke-width:3.4}
+.dt-ru input{position:absolute;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
+.dt-f{position:absolute;z-index:4;left:188px;top:226px;display:none;width:744px;min-height:330px;align-content:center;padding:0 10px}
+.dt-ru:has(.dt-k:nth-of-type(1) input:checked) .dt-f[data-n="0"],.dt-ru:has(.dt-k:nth-of-type(2) input:checked) .dt-f[data-n="1"],.dt-ru:has(.dt-k:nth-of-type(3) input:checked) .dt-f[data-n="2"],.dt-ru:has(.dt-k:nth-of-type(4) input:checked) .dt-f[data-n="3"],.dt-ru:has(.dt-k:nth-of-type(5) input:checked) .dt-f[data-n="4"],.dt-ru:has(.dt-k:nth-of-type(6) input:checked) .dt-f[data-n="5"],.dt-ru:has(.dt-k:nth-of-type(7) input:checked) .dt-f[data-n="6"],.dt-ru:has(.dt-k:nth-of-type(8) input:checked) .dt-f[data-n="7"],.dt-ru:has(.dt-k:nth-of-type(9) input:checked) .dt-f[data-n="8"],.dt-ru:has(.dt-k:nth-of-type(10) input:checked) .dt-f[data-n="9"],.dt-ru:has(.dt-k:nth-of-type(11) input:checked) .dt-f[data-n="10"],.dt-ru:has(.dt-k:nth-of-type(12) input:checked) .dt-f[data-n="11"]{display:grid}
+.dt .dt-f h4{font-size:46px;line-height:.95;text-align:center}
+.dt .dt-f .dt-l{margin:4px 0 14px;text-align:center}
+.dt-f>div{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
+.dt-f b,.dt-pe b{display:block;margin-bottom:4px;font:700 11px/1.4 Arial,sans-serif;text-transform:uppercase;color:var(--dt-ro)}
+.dt-f>div p{margin:0;line-height:1.6}
+.dt-x{position:absolute;right:-8px;top:-10px;margin:0;padding:8px 13px 7px;background:#793a38;font:700 10px/1.3 Arial,sans-serif;text-transform:uppercase;color:#eadccf;cursor:pointer}
+
+/* tu turno */
+.dt-tu{position:relative;display:grid;grid-template-columns:172px 1fr;gap:0 32px;align-items:center;width:1016px;margin:28px auto 0;padding:2px 20px 4px 12px}
+.dt-im{position:relative;display:block;width:172px;height:258px;rotate:-3deg;filter:brightness(var(--dt-lu))}
+.dt-im img{display:block;width:100%;height:100%;margin:0}
+.dt .dt-tu h3{font-size:42px;line-height:.95}
+.dt-qu{margin-top:8px!important}
+.dt .dt-re{margin:0 0 10px;font-weight:700;color:var(--dt-ro)}
+.dt-re:empty{display:none}
+.dt textarea{display:block;width:100%;height:112px;margin:0 0 12px;padding:12px 15px;border:0;border-radius:0;background:var(--dt-ve);font:14px/1.55 Arial,sans-serif;color:var(--dt-ti);resize:vertical;outline:0}
+.dt textarea::placeholder{color:var(--dt-su);opacity:1}
+.dt-pi{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap}
+.dt-av{font-size:13px;color:var(--dt-su)}
+
+/* el azufaifo */
+.dt-az{position:relative;display:grid;grid-template-columns:474px 1fr;align-items:end;width:1060px;margin:26px auto 0}
+.dt-az>img{display:block;width:560px;height:541px;margin:0 -60px 0 -26px}
+.dt-az>div{padding:4px 12px}
+.dt .dt-az h3,.dt .dt-hi h3,.dt .dt-pm h3,.dt .dt-pe2 h3{margin-bottom:10px;font-size:38px;color:var(--dt-ro)}
+.dt-as{display:grid;grid-auto-flow:column;grid-template:auto repeat(3,auto)/1fr 1fr;gap:10px 24px;margin-top:14px!important;font-size:13px;line-height:1.48}
+.dt-as b{display:block;font:700 12px/1.45 Arial,sans-serif;text-transform:uppercase}
+.dt-as h4{font-size:23px!important}
+
+/* historia, reglas y premios */
+.dt-hi{display:grid;grid-template-columns:1fr 1.12fr;gap:0 18px;align-items:stretch;width:1040px;margin:22px auto 0}
+.dt-hi>div{padding:2px 12px 4px}
+.dt-hi h4{margin:14px 0 5px!important;font-size:22px!important}
+.dt-rg{display:grid;gap:8px;counter-reset:r}
+.dt-rg li{display:grid;grid-template-columns:32px 1fr;counter-increment:r;line-height:1.45}
+.dt-rg li::before{content:counter(r);font:400 26px/.9 Hwangcheon,Georgia,serif;color:var(--dt-ro)}
+.dt-pm{width:1040px;margin:22px auto 0;padding:4px 14px 6px;text-align:center}
+.dt-pr{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 10px}
+.dt-pr li{width:182px;padding:12px 8px 11px;font-size:12.5px!important;line-height:1.45!important}
+.dt-pr li.on{background:var(--dt-ve)}
+.dt-pr img{display:block;width:80px;height:80px;margin:0 auto 6px}
+.dt-pr b{display:block;font:700 11px/1.4 Arial,sans-serif;text-transform:uppercase}
+.dt-pr em{display:block;margin-top:3px;font-style:normal;font-weight:700;color:var(--dt-ro)}
+.dt-pr li.on em::after{content:"Lo ganaste";display:block;margin:5px auto 0;width:86px;padding:4px 0 3px;background:#793a38;font:700 9px/1.3 Arial,sans-serif;text-transform:uppercase;color:#eadccf}
+.dt-pm>p{max-width:700px;margin:14px auto 12px!important}
+.dt-pm .dt-av{display:block;margin-top:8px}
+.dt .dt-pe2{width:1040px;margin:22px auto 0;padding:2px 14px 4px}
+.dt-pe2 h3{text-align:center!important}
+.dt-ge{display:grid;gap:4px;margin-bottom:14px!important}
+.dt-ge li{display:grid;grid-template-columns:230px 190px 1fr;gap:2px 18px;align-items:center;padding:10px 16px 9px;background:var(--dt-ve)}
+.dt-ge li.va{display:block;text-align:center}
+.dt-ge b{overflow:hidden;font:700 12px/1.4 Arial,sans-serif;text-overflow:ellipsis;text-transform:uppercase;white-space:nowrap}
+.dt-ge small{grid-column:1/-1;font-size:12px;color:var(--dt-su)}
+.dt-todos{display:block;width:100%}
+.dt-ma{display:inline-flex;flex-wrap:wrap;gap:4px;vertical-align:-2px}
+.dt-ma i{width:10px;height:15px;background:color-mix(in srgb,var(--littera,#2b2521) 20%,transparent)}
+.dt-ma i.on{background:#793a38}
+
+/* en las respuestas: la carta que salió o la que arde */
+.dt-j{margin:16px 0 4px}
+.dt-j:not(:has(.dt-v)){min-height:322px;font-size:0;line-height:0;visibility:hidden}
+.dt-j+br{display:none}
+.dt-v{display:grid;grid-template-columns:172px 1fr;gap:0 28px;align-items:center;padding:2px 10px 2px 4px}
+.dt-v .dt-im::before{content:"";position:absolute;z-index:2;left:72px;top:-10px;width:28px;height:28px;background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@b7c8411e27/tarot/clavo.webp) 50% 50%/100% 100% no-repeat}
+.dt-j .dt-v h4{margin-bottom:8px;font-size:38px;line-height:.95}
+.dt-j .dt-v p{margin-bottom:9px;line-height:1.55}
+.dt-j .dt-v p:last-child{margin-bottom:0}
+.dt-j .dt-v .dt-pe{margin-top:12px;padding:11px 15px 10px;background:var(--dt-ve);font-size:13px}
+.dt-v .dt-pe .dt-ma{margin-top:3px}
+.dt-v>div>p>b:first-child:not(.dt-pe b){text-transform:uppercase;font-size:12px}
+.dt-im.dt-q1 img{mask:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@b7c8411e27/tarot/quema-1.webp) 0 0/100% 100%}
+.dt-im.dt-q2 img{mask:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@b7c8411e27/tarot/quema-2.webp) 0 0/100% 100%}
+.dt-im.dt-q3 img{mask:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@b7c8411e27/tarot/quema-3.webp) 0 0/100% 100%}
+.dt-im[class*="dt-q"]::after{content:"";position:absolute;inset:0;background:0 0/100% 100% no-repeat}
+.dt-im.dt-q1::after{background-image:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@b7c8411e27/tarot/filo-1.webp)}
+.dt-im.dt-q2::after{background-image:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@b7c8411e27/tarot/filo-2.webp)}
+.dt-im.dt-q3::after{background-image:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@b7c8411e27/tarot/filo-3.webp)}
+.dt-v .dt-im[class*="dt-q1"]::before,.dt-v .dt-im[class*="dt-q3"]::before{opacity:1}
+.dt-cierre{padding:18px 24px 17px;background:var(--dt-ve);line-height:1.7}
+.dt-cierre b{margin-right:6px;font:700 11px/1.4 Arial,sans-serif;text-transform:uppercase;color:var(--dt-ro)}
+
+/* el tema va a todo el ancho, sin avatar ni cajas de la cuenta */
+article.ep:has(.dt){display:block!important;margin-bottom:26px;padding:0!important;background:none!important;clip-path:none!important}
+article.ep:has(.dt)::before,article.ep:has(.dt)::after,article.ep:has(.dt)>:not(.ep-de,.ep-cab),article.ep:has(.dt) .ep-cab>:not(.ep-acc),article.ep:has(.dt) .ep-acc>:not(:has([href*="mode=editpost"])){display:none!important}
+article.ep:has(.dt) .ep-de{display:block!important;width:auto!important;margin:0!important;padding:0!important}
+article.ep:has(.dt) .ep-cab{position:absolute!important;z-index:5;top:12px;right:10px;width:auto!important;height:auto;min-height:0;margin:0!important;padding:0!important;background:none!important}
+article.ep:has(.dt) .ep-msg{width:auto!important;margin:0!important;padding:0 0 14px!important;background:none!important}
+article.ep:has(.dt) .ep-msg>br{display:none}
+.quies .dt *{transition:none!important}
+@media (prefers-reduced-motion:reduce){.dt *{transition:none!important}}
+@media (max-width:1000px){
+.dt-ca{height:330px;overflow:hidden}.dt-ca>img{width:200px;height:280px;top:50px}.dt-ca>img:first-child{left:-40px}.dt-ca>img:nth-child(2){right:-40px}.dt-no{left:50%;width:560px;height:300px;margin-left:-280px}.dt .dt-no h2{font-size:60px}.dt-no h2 em{font-size:46px}
+.dt-de,.dt-tu,.dt-az,.dt-hi,.dt-pm,.dt .dt-pe2{width:auto;margin-inline:10px;padding-inline:4px}.dt-de{margin-top:0}.dt-pa,.dt-do,.dt-hi{grid-template-columns:1fr 1fr;gap:16px 20px}.dt-hi{grid-template-columns:1fr}
+.dt-ru{display:grid;grid-template-columns:repeat(4,128px);justify-content:center;gap:22px 18px;height:auto;padding:10px}.dt-k{position:relative;left:auto;top:auto}.dt-ru>svg,.dt-pl,.dt-pt{display:none}.dt-ru>p{position:static;grid-column:1/-1;color:var(--dt-ti)}.dt-f{position:relative;left:auto;top:auto;grid-column:1/-1;width:auto}
+.dt-az{grid-template-columns:1fr}.dt-az>img{width:min(460px,100%);height:auto;margin:0 auto}.dt-ge li{grid-template-columns:1fr}.dt-su{display:none}}
+@media (max-width:640px){
+.dt-pa,.dt-do,.dt-f>div,.dt-tu,.dt-v{grid-template-columns:1fr;gap:16px}.dt-as{grid-auto-flow:row;grid-template:none/1fr}.dt-ru{grid-template-columns:repeat(2,128px)}.dt-im{margin:0 auto}.dt-no{width:420px;margin-left:-210px}.dt-ca>img{opacity:.5}.dt .dt-no h2{font-size:46px}.dt-no h2 em{font-size:36px}}
