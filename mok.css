@@ -1,0 +1,180 @@
+/* Las diez hijas del señor Mok, actividad de rol por parejas */
+.mk,.mk-t{--ti:var(--littera);--su:color-mix(in srgb,var(--littera) 68%,var(--pallor));--ro:var(--rubor);--cr:#eadccf;--ve:color-mix(in srgb,var(--littera) 7%,transparent);--ta:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@ccee9b564b/mok/taller-dia.webp);--ca:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@ccee9b564b/mok/caja-dia.webp);--es:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@ccee9b564b/mok/estante.webp);box-sizing:border-box;font:13px/1.6 Arial,sans-serif;letter-spacing:0;text-align:left;color:var(--ti)}
+.abyssus :is(.mk,.mk-t){--ro:color-mix(in srgb,var(--rubor) 62%,var(--littera));--ta:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@ccee9b564b/mok/taller-noche.webp);--ca:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@ccee9b564b/mok/caja-noche.webp)}
+.mk{padding:0 48px 48px}
+:is(.mk,.mk-t) *{box-sizing:border-box;min-width:0}
+:is(.mk,.mk-t) :is(ul,ol,li,dl,dt,dd){margin:0;padding:0;list-style:none}
+:is(.mk,.mk-t) p{margin:0 0 9px;font:inherit;color:inherit}
+:is(.mk,.mk-t) p:last-child{margin-bottom:0}
+:is(.mk,.mk-t) :is(h2,h3,h4){display:block;height:auto;margin:0;padding:0;border:0;background:none;font:400 27px/1 Hwangcheon,Arial,sans-serif;letter-spacing:0;text-transform:uppercase;color:inherit}
+.mk button{margin:0;padding:0;border:0;border-radius:0;background:none;font:inherit;color:inherit;cursor:pointer}
+.mk input{display:block;width:100%;height:34px;margin:0;padding:0 11px;border:0;border-radius:0;background:var(--ve);font:13px/34px Arial,sans-serif;color:var(--ti);outline:0}
+.mk input::placeholder{color:var(--su);opacity:.8}
+.mk :is(button,input):focus-visible{outline:2px solid var(--ro);outline-offset:1px}
+.mk-l,.mk p.mk-l{display:block;margin:0 0 5px;font:700 9px/1.35 Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--su)}
+.mk .mk-b,.mk-t .mk-b{display:inline-block;padding:11px 22px 10px;background:var(--rubor);font:700 11px/1.3 Arial,sans-serif;letter-spacing:.04em;text-align:center;text-decoration:none!important;text-transform:uppercase;color:var(--cr)!important}
+.mk .mk-c{padding:9px 14px 8px;background:var(--ve);font:700 10px/1.3 Arial,sans-serif;letter-spacing:.03em;text-transform:uppercase;color:var(--ti)}
+.mk .mk-c.on{background:var(--rubor);color:var(--cr)}
+.mk .mk-h{margin:0 0 14px;text-align:center;color:var(--ro)}
+.mk .mk-av{min-height:18px;margin:0;font-size:12px;line-height:1.5;color:var(--ro)}
+.mk [hidden]{display:none!important}
+
+/* el taller y el estante */
+.mk-ta{position:relative;height:468px;margin:0 -48px;background:var(--ta) 50% 0/1120px 468px no-repeat}
+.mk-ti{position:absolute;left:50%;top:76px;width:760px;margin-left:-380px;padding:28px 60px 30px;text-align:center;background:radial-gradient(closest-side,var(--fundus) 52%,transparent)}
+.mk .mk-ti h2{font-size:63px;line-height:.9}
+.mk-ti h2 em{display:block;font-style:normal;color:var(--ro)}
+.mk .mk-ti p{margin-top:12px;font:700 11px/1.3 Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.mk-es{position:absolute;inset:auto 16px 0;display:grid;grid-template-columns:3fr 4fr 3fr;height:226px}
+.mk-es>li{position:relative;display:flex;justify-content:center;align-items:flex-start}
+.mk-es>li>b{position:absolute;left:50%;bottom:13px;padding:6px 18px 4px;translate:-50% 0;background:var(--fundus);font:400 23px/1 Hwangcheon,Arial,sans-serif;text-align:center;text-transform:uppercase;color:var(--ti)}
+.mk .mk-m{position:relative;width:106px;height:152px;background:var(--es) calc(var(--n)*-106px) 0/1060px 304px no-repeat;opacity:.9;transition:transform .2s}
+.mk .mk-m:is(:hover,:focus-visible){background-position-y:-152px;opacity:1}
+.mk .mk-m.on{opacity:1;transform:translateY(-7px)}
+.mk-m span{position:absolute;left:50%;top:153px;padding:3px 7px 2px;translate:-50% 0;font:700 9px/1.3 Arial,sans-serif;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;background:var(--fundus);color:var(--ti)}
+.mk-m.on span{background:var(--rubor);color:var(--cr)}
+
+/* de qué se trata */
+.mk-in{display:grid;grid-template-columns:1.55fr 1fr;gap:0 40px;align-items:center;margin:26px 0 24px}
+.mk-in>div>p{font-size:14px;line-height:1.68}
+.mk-sa{padding:20px 26px 19px;background:var(--ve);text-align:center}
+.mk .mk-sa h3{margin-bottom:9px;color:var(--ro)}
+.mk .mk-sa p{font:9px/1.75 Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase}
+.mk-pa{display:grid;grid-template-columns:repeat(6,1fr);gap:0 20px;margin:0 0 28px!important;counter-reset:p}
+.mk-pa li{counter-increment:p;font-size:12px;line-height:1.5;text-align:center}
+.mk-pa li::before{content:counter(p);display:block;font:400 34px/1 Hwangcheon,Arial,sans-serif;color:var(--ro)}
+.mk s{text-decoration:none;white-space:nowrap}
+.mk-pa b{display:block;margin:2px 0 3px;font:700 11px/1.3 Arial,sans-serif;text-transform:uppercase}
+
+/* la ficha de cada muñeca */
+.mk-f{display:none;grid-template-columns:344px 1fr;gap:0 34px;align-items:start}
+.mk-f.on{display:grid}
+.mk-im{position:relative;height:520px;background:var(--ca) 0 0/344px 520px no-repeat}
+.mk-im img{position:absolute;left:22px;top:30px;width:300px;height:429px;max-width:none;margin:0;transition:clip-path .7s ease,opacity .5s ease}
+.mk-im .r{clip-path:circle(0 at 50% 26%)}
+.mk-f.ve .r{clip-path:circle(130% at 50% 26%)}
+.mk-f.ve .p{opacity:0}
+.mk-im button{position:absolute;left:50%;bottom:13px;width:214px;translate:-50% 0}
+.mk-im button::before{content:"Bajo el esmalte"}
+.mk-f.ve .mk-im button::before{content:"Ver la porcelana"}
+.mk-f>div:last-child{padding-top:4px}
+.mk .mk-f h3{font-size:50px;line-height:.9}
+.mk-f h3 small{margin-left:12px;font:400 30px/1 Hwangcheon,Arial,sans-serif;color:var(--ro)}
+.mk .mk-su{display:flex;flex-wrap:wrap;gap:4px 24px;margin:9px 0 13px;font:700 10px/1.4 Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--su)}
+.mk-su b{color:var(--ro)}
+.mk-fin{padding:12px 16px 11px;background:var(--ve);font-size:14px!important}
+.mk-dos{display:grid}
+.mk-dos p{grid-area:1/1;margin:0!important;font-size:14px;line-height:1.6;transition:opacity .4s}
+.mk-dos p+p,.mk-f.ve .mk-dos p:first-child{opacity:0}.mk-f.ve .mk-dos p+p{opacity:1}
+.mk-cu{margin:14px 0 15px!important;padding:10px 14px 9px;background:var(--ve)}
+.mk-cu b{margin-right:6px;font:700 10px/1.3 Arial,sans-serif;text-transform:uppercase;color:var(--ro)}
+.mk-da{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;margin:0 0 20px!important;counter-reset:d}
+.mk-da li{display:grid;grid-template-columns:30px 1fr;align-items:start;counter-increment:d;font-size:14px;line-height:1.48}
+.mk-da li::before{content:counter(d);font:400 30px/.9 Hwangcheon,Arial,sans-serif;color:var(--ro)}
+.mk-da i{font-style:normal;font-weight:700;color:var(--ro)}
+
+/* abrir la caja */
+.mk-cj{display:grid;grid-template-columns:376px 1fr;gap:0 34px;margin:30px 0 0;padding:26px 30px 26px;background:var(--ve)}
+.mk-cj .mk-h{grid-column:1/-1}
+.mk-mo{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:13px}
+.mk-cj label{display:block;margin-bottom:10px}
+.mk-sel{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.mk-cj .mk-b{width:100%}
+.mk-res{align-self:stretch;display:grid;grid-template-columns:1fr 1fr;gap:16px 26px;align-content:center}
+.mk-res>p{grid-column:1/-1;font-size:14px;text-align:center;color:var(--su)}
+.mk-res dt{font:400 22px/1 Hwangcheon,Arial,sans-serif;text-transform:uppercase;color:var(--ro)}
+.mk-res dd{margin-top:5px!important;font-size:13px;line-height:1.5}
+.mk-res dt small{font:700 10px/1 Arial,sans-serif;color:var(--su)}
+
+/* opciones */
+.mk-ba{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:32px 0 20px}
+.mk-se{display:none}.mk-se.on{display:block}
+.mk-no{display:grid;grid-template-columns:repeat(5,1fr);gap:0 22px;counter-reset:n}
+.mk-no li{counter-increment:n;line-height:1.5}
+.mk-no li::before{content:"Noche " counter(n);font:700 10px/1 Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--su)}
+.mk-no b,.mk-nu b{display:block;margin:4px 0 6px;font:400 22px/1 Hwangcheon,Arial,sans-serif;text-transform:uppercase;color:var(--ro)}
+.mk .mk-nt{margin:26px 0 12px;font-size:24px;text-align:center}
+.mk-nu{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 30px}
+.mk-nu b{margin:0 0 4px;font:700 12px/1.35 Arial,sans-serif;color:var(--ti)}
+.mk-gr{display:grid;grid-template-columns:repeat(6,1fr);gap:0 16px;text-align:center}
+.mk-gr i{display:block;width:140px;height:159px;margin:0 auto 4px;background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes@ccee9b564b/mok/grietas.webp) calc(var(--n)*-140px) 0/840px 159px no-repeat}
+.mk-gr b{display:block;font:400 32px/1 Hwangcheon,Arial,sans-serif;color:var(--ro)}
+.mk-gr span{display:block;margin-top:4px;font-size:12px;line-height:1.45}
+.mk-g2{display:grid;grid-template-columns:repeat(3,1fr);gap:0 30px;margin-top:24px}
+.mk-g2 h4{margin-bottom:6px;font-size:22px;color:var(--ro)}
+.mk-rg{display:grid;grid-template-columns:1fr 1fr;gap:13px 34px;counter-reset:r}
+.mk-rg li{display:grid;grid-template-columns:34px 1fr;counter-increment:r;line-height:1.52}
+.mk-rg li::before{content:counter(r);font:400 32px/.9 Hwangcheon,Arial,sans-serif;color:var(--ro)}
+.mk-co{display:grid;grid-template-columns:1fr 1fr;gap:16px 26px}
+.mk-co h4{margin-bottom:5px;font-size:21px;color:var(--ro)}
+.mk-co p{margin-bottom:7px;font-size:12.5px}
+:is(.mk-co,.mk-t.ci) code{display:block;padding:11px 13px 10px;background:var(--ve);font:12px/1.6 Consolas,Menlo,monospace;color:var(--ti);overflow-wrap:anywhere;user-select:all}
+.mk-co>p{grid-column:1/-1;margin:0!important;text-align:center}
+
+/* premios */
+.mk-pr{margin-top:36px}
+.mk-pr ul{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 14px}
+.mk .mk-pr li{width:152px;text-align:center}
+.mk .mk-pr button{display:block;width:100%;padding:10px 6px 9px;font-size:12px;line-height:1.42}
+.mk .mk-pr .mk-b{display:inline-block;width:auto;padding:11px 26px 10px;font-size:11px}
+.mk .mk-pr li button.on{background:var(--ve)}
+.mk-pr img{display:block;width:80px;height:80px;margin:0 auto 7px}
+.mk-pr b{display:block;font:700 11px/1.35 Arial,sans-serif;text-transform:uppercase}
+.mk-pr li button.on b{color:var(--ro)}
+.mk-pr em{display:block;margin:3px 0 0;font-style:normal;color:var(--ro)}
+.mk .mk-pr h4{margin:22px 0 8px;font-size:24px;text-align:center}
+.mk .mk-pr h4+p{margin-bottom:8px;font-size:12.5px;text-align:center;color:var(--su)}
+.mk .mk-ho{padding:20px 20px 14px;background:var(--ve)}
+.mk-ho h4{margin-top:0!important;color:var(--ro)}
+.mk .mk-ho li{width:276px}
+.mk-ho img{width:138px;height:138px}
+.mk-ho b{font:400 21px/1 Hwangcheon,Arial,sans-serif;margin-bottom:4px}
+.mk-rc{margin-top:16px;text-align:center}
+
+/* registro de parejas */
+.mk-re{margin-top:38px}
+.mk-re h4{margin:20px 0 9px;font-size:22px;text-align:center;color:var(--ro)}
+.mk-li{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mk-li>p{grid-column:1/-1;padding:16px;background:var(--ve);text-align:center}
+.mk-k{display:grid;grid-template-columns:72px 1fr auto;gap:0 14px;align-items:center;padding:9px 16px 9px 10px;background:var(--ve)}
+.mk-k>i{width:72px;height:103px;background:var(--es) calc(var(--n)*-72px) 0/720px 206px no-repeat}
+.mk-k.r>i{background-position-y:-103px}
+.mk-k b{display:block;font:700 12px/1.4 Arial,sans-serif;text-transform:uppercase}
+.mk-k em{display:block;margin:1px 0 4px;font-style:normal;font-weight:700;font-size:11px;color:var(--ro)}
+.mk-k span{display:block;font-size:11.5px;line-height:1.45}
+.mk-k .mk-b{padding:8px 12px 7px;font-size:10px}
+.mk-so{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.mk-so li{padding:7px 12px 6px;background:var(--ve);font:700 11px/1.3 Arial,sans-serif;text-transform:uppercase}
+.mk-so small{margin-left:7px;font-size:10px;color:var(--ro)}
+
+/* tarjetas dentro de las respuestas y de los temas de rol */
+.mk-t{max-width:634px;margin:0 auto 14px}
+.mk-t .mk-k{padding:13px 18px 13px 12px;grid-template-columns:96px 1fr}
+.mk-t .mk-k>i{width:96px;height:137px;background-position:calc(var(--n)*-96px) 0;background-size:960px 274px}
+.mk-t .mk-k.r>i{background-position-y:-137px}
+.mk-t h4{margin-bottom:6px;font-size:25px;line-height:1;color:var(--ro)}
+.mk-t .mk-k span{margin-top:3px;font-size:12px}
+.mk-k u{font-weight:700;text-decoration:none}
+.mk-t .mk-b{margin-top:10px}
+.mk-t.solo .mk-k{grid-template-columns:1fr;padding:17px 22px 16px;text-align:center}
+.mk-pi{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px!important}
+.mk-pi img{width:56px;height:56px}
+.mk-t h4 .mk-ma{display:inline-flex;gap:5px;margin:0 0 0 14px;vertical-align:1px}
+.mk-ma i{width:7px;height:15px;background:color-mix(in srgb,var(--littera) 18%,transparent);transform:skewX(-14deg)}
+.mk-ma i.on{background:var(--rubor)}
+.mk-t.ci{max-width:1120px;margin:0 auto 20px}
+.mk-t.ci .mk-k{grid-template-columns:96px 1fr 1.1fr}
+
+/* el tema de la actividad va a todo el ancho, sin avatar ni cajas de la cuenta */
+article.ep:has(.mk){display:block!important;margin-bottom:26px;padding:0!important;background:none!important;clip-path:none!important}
+article.ep:has(.mk)::before,article.ep:has(.mk)::after,article.ep:has(.mk)>:not(.ep-de,.ep-cab),article.ep:has(.mk) .ep-cab>:not(.ep-acc),article.ep:has(.mk) .ep-acc>:not(:has([href*="mode=editpost"])){display:none!important}
+article.ep:has(.mk) .ep-de{display:block!important;width:auto!important;margin:0!important;padding:0!important}
+article.ep:has(.mk) .ep-cab{position:absolute!important;z-index:3;top:0;right:0;width:auto!important;height:auto;min-height:0;margin:0!important;padding:0!important;background:none!important}
+article.ep:has(.mk) .ep-msg{width:auto!important;margin:0!important;padding:0 0 14px!important;background:none!important}
+article.ep:has(.mk) .ep-msg>br{display:none}
+.quies .mk *{transition:none!important}
+@media (max-width:1000px){
+.mk{padding-inline:16px}.mk-ta{height:auto;margin-inline:-16px;padding:110px 8px 0;background-size:cover}.mk-ti{position:static;width:auto;margin:0;padding:16px}.mk .mk-ti h2{font-size:44px}
+.mk-es{position:static;grid-template-columns:1fr;height:auto;padding-bottom:20px}.mk-es>li{flex-wrap:wrap;padding:38px 0 14px}.mk-es>li>b{inset:8px 0 auto}.mk .mk-m{margin-bottom:26px}
+.mk-in,.mk-f.on,.mk-cj,.mk-da,.mk-rg,.mk-co,.mk-li,.mk-res{grid-template-columns:1fr}.mk-in,.mk-f.on,.mk-cj{gap:22px 0}.mk-im{width:344px;margin:0 auto}
+.mk-pa,.mk-gr,.mk-nu,.mk-g2,.mk-no{grid-template-columns:1fr 1fr;gap:18px}.mk-t.ci .mk-k{grid-template-columns:96px 1fr}.mk-t.ci .mk-k span:last-child{grid-column:1/-1}}
