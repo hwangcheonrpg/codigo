@@ -11,7 +11,7 @@ function doc(h){return new DOMParser().parseFromString(h,'text/html')}
 function get(u){return fetch(u,{credentials:'same-origin'}).then(function(r){if(!r.ok)throw r.status;return r.text()})}
 function pausa(ms){return new Promise(function(r){setTimeout(r,ms)})}
 function dia(d){return d.getDate()+' '+MES[d.getMonth()]+' '+d.getFullYear()}
-function fecha(t){var n=new Date();if(/hoy/i.test(t))return dia(n);if(/ayer/i.test(t)){n.setDate(n.getDate()-1);return dia(n)}var m=t.match(/(\d{1,2})\s+([a-zé]{3})\w*\s+(\d{4})/i);return m?(m[1]+' '+m[2].toUpperCase()+' '+m[3]):''}
+function fecha(t){var n=chile();if(/hoy/i.test(t))return dia(n);if(/ayer/i.test(t)){n.setDate(n.getDate()-1);return dia(n)}var m=t.match(/(\d{1,2})\s+([a-zé]{3})\w*\s+(\d{4})/i);return m?(m[1]+' '+m[2].toUpperCase()+' '+m[3]):''}
 function txt(e){return e?e.textContent.replace(/\s+/g,' ').trim():''}
 function guardar(c){try{localStorage.setItem(K,JSON.stringify(c))}catch(e){}}
 function cargar(){try{return JSON.parse(localStorage.getItem(K))}catch(e){return null}}
