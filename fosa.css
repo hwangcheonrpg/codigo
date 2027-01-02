@@ -130,6 +130,17 @@ body :is(.fosa,.fo-t) .fo-ch .on{background:var(--rubor);color:var(--cr)}
 .fosa .fo-pr small{display:block;font:700 9px/1.3 Arial,sans-serif;text-transform:uppercase;color:var(--su)}
 .fosa .fo-pr em{display:block;margin-top:2px;color:var(--ro)}
 
+/* el tema del evento y sus inscripciones van a todo el ancho, sin avatar ni cajas de la cuenta */
+article.ep:is(.fo-u,:has(.fosa)){display:block!important;padding:0!important;background:none!important;clip-path:none!important}
+article.ep:has(.fosa){margin-bottom:26px}
+article.ep:is(.fo-u,:has(.fosa))::before,article.ep:is(.fo-u,:has(.fosa))::after,article.ep:is(.fo-u,:has(.fosa))>:not(.ep-de,.ep-cab),article.ep:has(.fosa) .ep-cab>:not(.ep-acc),article.ep:has(.fosa) .ep-acc>:not(:has([href*="mode=editpost"])){display:none!important}
+article.ep:is(.fo-u,:has(.fosa)) :is(.ep-de,.ep-msg){display:block!important;width:auto!important;max-width:none!important;min-height:0!important;margin:0!important;padding:0!important;background:none!important}
+article.ep:has(.fosa) .ep-cab{position:absolute!important;z-index:5;top:8px;right:20px;width:auto!important;height:auto;min-height:0;margin:0!important;padding:0!important;background:none!important}
+article.ep:has(.fosa) .ep-msg>br{display:none}
+.fo-u .ep-cab{margin:0!important;padding:8px 40px 7px!important}
+.fo-u .content{width:auto;max-width:none;margin:0;padding:0}
+.fo-u .ep-gu{width:auto;margin:4px 44px 14px!important}
+
 /* tarjetas de los temas y de las respuestas */
 .fo-t{display:grid;grid-template-columns:1fr;gap:0 24px;align-items:center;width:1040px;max-width:calc(100% - 40px);margin:18px auto;padding:20px 32px}
 .fo-t.tu{grid-template-columns:92px 1fr 224px}.fo-t.ca{grid-template-columns:170px 1fr 224px}
