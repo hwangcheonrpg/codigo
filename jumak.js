@@ -296,7 +296,7 @@ function dibuja(r){
   if(!r.cara&&!r.j.textContent.trim())return;
   if(!r.cara){r.j.classList.add('ya');return}
   t=cuento(r);
-  r.j.innerHTML='<div class="jmk-v '+t.c+'"><div class="jmk-vf"><img src="'+t.i+'" alt="" width="120" height="150"></div><div class="jmk-vt"><p class="jmk-l">'+t.s+'</p><h4>'+t.h+'</h4>'+t.t+(t.p?'<p class="jmk-ef">'+t.p+'</p>':'')+'</div><div class="jmk-vv">'+(t.v?vaso(t.v):t.d?'<img src="'+t.d+'" alt="" width="96" height="96">':'')+'<b>'+(f.o&CERRO?'Barra cerrada':f.o&ATRAPADO?'Atrapado':'Tragos '+f.s+' de '+TRAGOS)+'</b><span>'+ESTADO[f.n]+'</span>'+luces(f.n)+'</div></div>';
+  r.j.innerHTML='<div class="jmk-v jh '+t.c+'"><div class="jmk-vf"><img src="'+t.i+'" alt="" width="120" height="150"></div><div class="jmk-vt"><p class="jmk-l">'+t.s+'</p><h4>'+t.h+'</h4>'+t.t+(t.p?'<p class="jmk-ef">'+t.p+'</p>':'')+'</div><div class="jmk-vv">'+(t.v?vaso(t.v):t.d?'<img src="'+t.d+'" alt="" width="96" height="96">':'')+'<b>'+(f.o&CERRO?'Barra cerrada':f.o&ATRAPADO?'Atrapado':'Tragos '+f.s+' de '+TRAGOS)+'</b><span>'+ESTADO[f.n]+'</span>'+luces(f.n)+'</div></div>';
   r.j.classList.add('ya');
 }
 
@@ -336,7 +336,7 @@ function pinta(){
   q.innerHTML=tx;$('.jmk-fi img',t).src=im;t.classList.toggle('obj',/sala|premio/.test(im));
   $('.jmk-da',t).innerHTML=e.p&&k&&k!=='i'?'<span>'+(k==='u'?'Último taburete':'Trago <b>'+Math.min(TRAGOS,e.s+(k==='t'?1:0))+'</b> de '+TRAGOS)+'</span><span>'+ESTADO[e.n]+luces(e.n)+'</span>'+(e.o&MONEDA?'<span>Tienes una moneda</span>':''):'';
   $('.jmk-ob',t).textContent=k==='t'||k==='u'?$$('.jmk-co li p',caja)[e.n].textContent:'';
-  caja.className=caja.className.replace(/ ?\b(c[0-3]|e[0-6]|con)\b/g,'')+' c'+e.n+(k==='t'||k==='u'?' con e'+e.q:'');
+  caja.className=caja.className.replace(/ ?\b(va[0-3]|e[0-6]|con)\b/g,'')+(e.p?' va'+e.n:'')+(k==='t'||k==='u'?' con e'+e.q:'');
   orden(e,k);
   $('.jmk-ho2',caja).textContent=e.p?(e.o&CERRO?'5:10 AM':HORA[Math.min(5,e.s)]):'2:40 AM';
   $('.jmk-es b',caja).textContent=e.o&CERRO?'Cerrado':'Abierto';
@@ -359,6 +359,9 @@ function mezclador(){
   $('h4',m).textContent=sel[0]>-1&&tapado(0)||sel[1]>-1&&tapado(1)?'Trago sin nombre':sel[0]>-1&&sel[1]>-1?apodo(sel):sel[0]>-1?BA[sel[0]][0]:sel[1]>-1?'Falta la botella':'Vaso vacío';
   if(sel[0]>-1){a.push(BA[sel[0]][1]);o.push(BA[sel[0]][2])}if(sel[1]>-1){a.push(FR[sel[1]][1]);o.push(FR[sel[1]][2])}
   $('.jmk-pf',m).innerHTML=a.length?'<dt>Aspecto</dt><dd>'+a.join(', ')+'.</dd><dt>Olor</dt><dd>'+o.join(', ').replace(/^./,function(c){return c.toUpperCase()})+'.</dd>'+(sel[1]>-1?'<dt>Cuidado</dt><dd>'+FR[sel[1]][3]+'</dd>':'')+(sel[2]>-1?'<dt>Se sirve</dt><dd>'+SI[sel[2]]+'</dd>':''):'<dt>Para empezar</dt><dd>Elige una botella, un frasco y una forma de servir.</dd>';
+  if(etapa(mio())==='b'){ /* el vaso que te preparó el cliente */
+    $('.jmk-va',m).innerHTML=vaso([3,-1,0]);$('h4',m).textContent='El vaso de tu cliente';$('.jmk-pf',m).innerHTML='<dt>Dentro</dt><dd>Lo sabes cuando publicas. En este mensaje no preparas ningún trago.</dd>';lista=false;
+  }
   $('.jmk-rc',m).textContent=lista?receta(sel):'';$('.jmk-cr',m).disabled=!lista;
   codigos(mio());
 }
@@ -412,18 +415,13 @@ function publica(k){
       try{localStorage.removeItem('jumak-rol')}catch(x){}
       t.value='';u=a.getAttribute('href');location.href=u;if(u.split('#')[0]===location.pathname)location.reload();
     });
-  }).catch(function(){pinta();avisa('No se pudo publicar. Tu rol sigue aquí: espera un momento y vuelve a intentarlo, o usa los códigos de Comandas.')});
+  }).catch(function(){pinta();avisa('No se pudo publicar. Tu rol sigue aquí: espera un momento y vuelve a intentarlo, o usa los botones de Comandas.')});
 }
 /* códigos de respaldo, ya llenos con los datos de quien mira */
-function codigos(e){
-  var q='Escribe aquí tu rol, con 50 palabras o más.\n\n',k=etapa(e),c=$('.jmk-c2',caja),listo=k==='b'||(k==='t'||k==='u')&&sel.every(function(x){return x>-1});
-  $('.jmk-c1',caja).value=q+ficha(k==='i'?e:nuevo(),'i');
-  c.value=listo?q+ficha(mio(),k):k==='t'||k==='u'?'Elige tu botella, tu frasco y tu forma de servir en la barra. Aquí sale tu código listo.':'Cuando tengas un cliente, aquí sale tu código listo.';
-  c.nextElementSibling.disabled=!listo;
-}
+var ROL='Escribe aquí tu rol, con 50 palabras o más.\n\n';
+function codigos(e){var k=etapa(e);$('.jmk-c2',caja).disabled=!(k==='b'||(k==='t'||k==='u')&&sel.every(function(x){return x>-1}))}
 function copia(b,v){
-  var t=b.previousElementSibling,o=b.textContent,ok=function(){b.textContent='Copiado';setTimeout(function(){b.textContent=o},1800)},viejo=function(){var x=document.createElement('textarea');x.value=v;document.body.appendChild(x);x.select();document.execCommand('copy');x.remove();ok()};
-  if(v===undefined){v=t.value;t.select()}
+  var o=b.textContent,ok=function(){b.textContent='Copiado';setTimeout(function(){b.textContent=o},1800)},viejo=function(){var x=document.createElement('textarea');x.value=v;document.body.appendChild(x);x.select();document.execCommand('copy');x.remove();ok()};
   if(navigator.clipboard)navigator.clipboard.writeText(v).then(ok,viejo);else viejo();
 }
 function reclama(){
@@ -442,10 +440,8 @@ function empieza(){
   if(!caja){if(pagina())trae('/t'+tema+'-').then(function(d){var a=$('article.ep:has(.jmk)',d),b=$('article.ep');if(a&&b){b.parentNode.insertBefore(document.adoptNode(a),b);empieza()}});return}
   IMG=caja.dataset.img;
   $$('.jmk-re',caja).forEach(function(r){var i=+r.dataset.i;$$('button',r).forEach(function(b,j){nom[i][j]=$('b',b).textContent;b.onclick=function(){sel[i]=sel[i]===j?-1:j;mezclador()}})});
-  $$('.jmk-po button',caja).forEach(function(b,i){b.onclick=function(){
-    $$('.jmk-po button',caja).forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});
-    $$('.jmk-ho>section',caja).forEach(function(s,j){s.classList.toggle('on',i===j)})}});
-  $$('.jmk-cp',caja).forEach(function(b){b.onclick=function(){copia(b)}});
+  $('.jmk-c1',caja).onclick=function(){var e=mio();copia(this,ROL+ficha(etapa(e)==='i'?e:nuevo(),'i'))};
+  $('.jmk-c2',caja).onclick=function(){copia(this,ROL+ficha(mio(),etapa(mio())))};
   $('.jmk-cr',caja).onclick=function(){copia(this,(tapado(0)||tapado(1)?'':apodo(sel)+'\n')+receta(sel))};
   $('.jmk-ac button',caja).onclick=function(){publica(this.dataset.k)};
   revisa(document,pagina()).forEach(function(r){if(r.e)dibuja(r);else if(r.j)r.j.classList.add('ya')});
