@@ -28,10 +28,13 @@
 .jmk li>b:first-child,.jmk .jmk-ej b{display:block;font:700 11px/1.3 Arial,sans-serif;text-transform:uppercase;color:var(--ro)}
 .jmk-do{display:grid;grid-template-columns:1fr 1fr;gap:0 2px}
 .jmk-rg{grid-template-columns:1.56fr 1fr}
-.jmk-do>.jh{font-size:12.5px;line-height:1.4}
+.jmk-do>.jh{display:flex;flex-direction:column;align-items:flex-start;font-size:12.5px;line-height:1.4}
+/* la lista se reparte en todo el alto: no queda hueco abajo */
+.jmk-do>.jh>ul{display:grid;width:100%}
+.jmk-do>.jh>ul:not(.jmk-li){flex:1;align-content:space-evenly}
 .jmk-do h3{margin-bottom:6px!important}
 .jmk-do li+li{margin-top:7px}
-.jmk .x2{display:grid;grid-template-columns:1fr 1fr;gap:7px 18px;align-items:start}
+.jmk .x2{grid-template-columns:1fr 1fr;gap:7px 18px;align-items:start}
 .jmk-do p+ul{margin-top:6px}
 .jmk .x2 li{margin:0}
 .jmk .jmk-ej{margin-top:9px;padding:8px 12px 7px;background:var(--ve)}
@@ -119,11 +122,12 @@
 .jmk-av{font-size:12px;color:var(--su)}
 
 /* ---------- Condena y los vasos de los clientes ---------- */
-.jmk .jmk-cn h3{display:inline;margin-right:10px}
-.jmk-cn>p{display:inline;font-size:12.5px}
-.jmk .jmk-no{display:block;margin-top:7px}
+.jmk-cn{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;align-items:center}
+.jmk-cn>p{padding:10px 15px 9px;background:#793a38;font-size:13.5px;color:var(--cr)}
+.jmk-cn>:is(ul,.jmk-no){grid-column:1/-1}
+.jmk .jmk-no{padding:0;background:none;font-size:12.5px;color:var(--ti)}
 .jmk-no b{color:var(--ro)}
-.jmk-co{display:grid;grid-template-columns:repeat(4,1fr);gap:0 6px;margin-top:6px}
+.jmk-co{display:grid;grid-template-columns:repeat(4,1fr);gap:0 6px}
 .jmk-co li{padding:9px 11px 7px;background:linear-gradient(90deg,#b4493b var(--q,0%),transparent var(--q,0%)) 0 0/100% 4px no-repeat,var(--ve);font-size:11.5px!important;font-weight:700!important;line-height:1.34!important}
 .jmk-co li:nth-child(2){--q:33%}.jmk-co li:nth-child(3){--q:66%}.jmk-co li:nth-child(4){--q:100%}
 .jmk .jmk-co li>b{margin-bottom:2px;font:400 20px/1 Hwangcheon,Georgia,serif}
@@ -201,7 +205,7 @@ article.ep:has(.jmk) .ep-msg>br{display:none}
 .jmk{padding:0 8px 16px}
 .jmk-ca{height:auto;padding:150px 0 0;background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes2@f7bbe2fb21/jumak/barra-izquierda.svg) 50% 8px/210px 144px no-repeat}.jmk-ca .jh{height:auto}.jmk h2{font-size:44px;white-space:normal}
 .jmk .jmk-ps{margin-top:0}.jmk-ps::before{display:none}.jmk-ps ul{margin:0}
-.jmk-gr,.jmk-gr ul,.jmk-pe li,.jmk-ps ul,.jmk-tu,.jmk-do,.jmk-dl,.jmk-rg,.jmk .x2,.jmk-vp ul,.jmk-co,.jmk-pr{grid-template-columns:1fr;gap:10px 0}
+.jmk-gr,.jmk-gr ul,.jmk-pe li,.jmk-ps ul,.jmk-tu,.jmk-do,.jmk-dl,.jmk-rg,.jmk .x2,.jmk-vp ul,.jmk-co,.jmk-cn,.jmk-pr{grid-template-columns:1fr;gap:10px 0}
 .jmk-do,.jmk-tu{gap:0}.jmk-fi{align-items:center}.jmk-da{gap:3px 20px}
 .jmk-re,.jmk-re[data-i]{grid-template-columns:1fr 1fr}.jmk .jmk-re[data-i] h4{grid-area:auto/1/auto/-1;margin-top:6px}.jmk-fi img{flex:none}.jmk-va{flex:none;height:150px}
 .jmk-pr ul{grid-template-columns:1fr 1fr;gap:6px}.jmk-pr li{padding-left:56px!important;background-size:52px}.jmk .jmk-pr :is(.jmk-pg,li[data-r=llave]){grid-column:1/-1}
