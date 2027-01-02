@@ -437,7 +437,9 @@ function reclama(){
 
 /* ---------- arranque ---------- */
 function empieza(){
-  caja=$('.jmk');if(!caja||!tema)return;
+  caja=$('.jmk');if(!tema)return;
+  /* desde la página 2 la barra se trae del primer mensaje */
+  if(!caja){if(pagina())trae('/t'+tema+'-').then(function(d){var a=$('article.ep:has(.jmk)',d),b=$('article.ep');if(a&&b){b.parentNode.insertBefore(document.adoptNode(a),b);empieza()}});return}
   IMG=caja.dataset.img;
   $$('.jmk-re',caja).forEach(function(r){var i=+r.dataset.i;$$('button',r).forEach(function(b,j){nom[i][j]=$('b',b).textContent;b.onclick=function(){sel[i]=sel[i]===j?-1:j;mezclador()}})});
   $$('.jmk-po button',caja).forEach(function(b,i){b.onclick=function(){
