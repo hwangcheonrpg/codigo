@@ -257,6 +257,8 @@ function traba(e){
 function botones(l){$('.asc30-ac',cab).innerHTML=l.map(function(b){return'<button type="button" class="asc30-b '+(b[2]||'')+'" data-k="'+b[0]+'">'+ico(b[3])+b[1]+'</button>'}).join('');$$('.asc30-ac .asc30-b',cab).forEach(function(b){b.onclick=function(){publica(b.dataset.k)}})}
 function escena(src,ab){var i=$('.asc30-es img',cab),s=$('.asc30-es',cab);if(i.getAttribute('src')!==src){s.classList.remove('ab');i.src=src}setTimeout(function(){s.classList.toggle('ab',!!ab)},120)}
 function pon(n){cab.className=cab.className.replace(/ ?\bn[0-4]\b/,'')+' n'+n;led($('.asc30-l2',cab),LUZ[n],'Cabina: '+LUZ[n]);$$('[data-lv]',cab).forEach(function(b){b.classList.toggle('on',+b.dataset.lv===n);b.setAttribute('aria-pressed',+b.dataset.lv===n)});$$('.asc30-lv',cab).forEach(function(p,i){p.classList.toggle('on',i===n)})}
+/* qué pasa si aprieta el botón en esta parada, con sus números */
+function auxilio(e){return'¿Dudas? Sáltate esta parada: bajas al piso '+piso(Math.max(4,e.w-3))+(e.n?' y al nivel '+(e.n-1):'')+'. '+(e.x?'Pierdes a un pasajero':'Ves un detalle menos en la próxima')+'. Solo una vez'}
 var PUERTA=[['s','Dejar subir','','sube'],['c','Cerrar puertas','','cierra']];
 function pinta(){
   var e=mio(),t=$('.asc30-tu',cab),no=traba(e),d,h=$('h3',t),q=$('.asc30-qu',t),a='',F=e.w===4;
@@ -275,7 +277,7 @@ function pinta(){
     if(F)a='<p>La cabina se detuvo sola en el cuarto piso. Está oscuro y solo oyes a quien espera.'+(e.n<4&&!(e.o&ESPERO)?' Puedes esperar para oír más, pero el nivel sube uno.':'')+'</p>';
     q.innerHTML=a+lista(d);escena(foto(d.i),1);
     if(F)botones(PUERTA.concat(e.n<4&&!(e.o&ESPERO)?[['e','Esperar y escuchar','li','oido']]:[]));
-    else botones(PUERTA.concat(e.o&BOTON?[]:[['b','Botón de emergencia','li','alarma']]));
+    else botones(PUERTA.concat(e.o&BOTON?[]:[['b','<span><b>Botón de emergencia</b>'+auxilio(e)+'</span>','em','alarma']]));
   }
   $('.asc30-da',t).innerHTML=e.p&&!(e.o&(SALIO|ATRAPADO|CAE))?'<span>'+ico('piso')+'Piso <b>'+piso(e.w)+'</b></span><span>'+ico('peligro')+'Nivel <b>'+e.n+'</b>'+lampara(e.n)+'</span><span>'+ico('contigo')+'Contigo <b>'+e.x+'</b></span>'+(e.q<3&&!F?'<span class="asc30-ay">'+ico('aviso')+'Tu pasajero '+AYUDA[e.q]+'</span>':''):'';
   $('.asc30-ob',t).innerHTML=e.p&&!(e.o&(SALIO|ATRAPADO))?$('.asc30-ro',$$('.asc30-lv',cab)[e.n]).innerHTML:'';
@@ -284,7 +286,7 @@ function pinta(){
   t.classList.toggle('fin',!$('.asc30-ac .asc30-b',cab));
   avisa(no);
   var g=premia(e);$$('.asc30-pr li',cab).forEach(function(li){li.classList.toggle('on',g.indexOf(li)>-1)});
-  $('.asc30-pide',cab).disabled=!g.length;
+  $('.asc30-pide',cab).disabled=!g.length;$('.asc30-em',cab).classList.toggle('ya',!!(e.o&BOTON));
   bitacora();codigos(e);
 }
 function avisa(s){var n=cuenta($('.asc30-tu textarea',cab).value);$('.asc30-tu .asc30-av',cab).textContent=s||n+' de '+MIN+' palabras'}
