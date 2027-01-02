@@ -296,14 +296,14 @@ function dibuja(r){
   if(!r.cara&&!r.j.textContent.trim())return;
   if(!r.cara){r.j.classList.add('ya');return}
   t=cuento(r);
-  r.j.innerHTML='<div class="jmk-v '+t.c+'"><div class="jmk-vf"><img src="'+t.i+'" alt="" width="144" height="180"></div><div class="jmk-vt"><p class="jmk-l">'+t.s+'</p><h4>'+t.h+'</h4>'+t.t+(t.p?'<p class="jmk-ef">'+t.p+'</p>':'')+'</div><div class="jmk-vv">'+(t.v?vaso(t.v):t.d?'<img src="'+t.d+'" alt="" width="120" height="120">':'')+'<b>'+(f.o&CERRO?'Barra cerrada':f.o&ATRAPADO?'Atrapado':'Tragos '+f.s+' de '+TRAGOS)+'</b><span>'+ESTADO[f.n]+'</span>'+luces(f.n)+'</div></div>';
+  r.j.innerHTML='<div class="jmk-v '+t.c+'"><div class="jmk-vf"><img src="'+t.i+'" alt="" width="120" height="150"></div><div class="jmk-vt"><p class="jmk-l">'+t.s+'</p><h4>'+t.h+'</h4>'+t.t+(t.p?'<p class="jmk-ef">'+t.p+'</p>':'')+'</div><div class="jmk-vv">'+(t.v?vaso(t.v):t.d?'<img src="'+t.d+'" alt="" width="96" height="96">':'')+'<b>'+(f.o&CERRO?'Barra cerrada':f.o&ATRAPADO?'Atrapado':'Tragos '+f.s+' de '+TRAGOS)+'</b><span>'+ESTADO[f.n]+'</span>'+luces(f.n)+'</div></div>';
   r.j.classList.add('ya');
 }
 
 /* ---------- premios ---------- */
 function tipo(e,t){return Math.floor(e.e/Math.pow(7,t))%7}
 function premia(e){
-  var s=e.o&CERRO,g={llave:s,gota:s&&e.x===TRAGOS&&!e.z&&e.o&PROHIBIDO,sorbos:s&&e.z>2,taburete:e.o&PROHIBIDO,duelo:s&&e.o&RITO,planta:e.o&ATRAPADO,
+  var s=e.o&CERRO,g={llave:s,gota:s&&e.x===TRAGOS&&!e.z&&e.o&PROHIBIDO,sorbos:s&&e.z>2,taburete:e.o&PROHIBIDO,duelo:s&&e.o&RITO,planta:e.o&(ATRAPADO|SEGUNDO),
   posavasos:s&&tipo(e,3),botellita:s&&e.i>1,cuchara:s&&e.y>1,moneda:s&&tipo(e,1)>1,hilo:s&&e.o&ULTIMA};
   return $$('.jmk-pr li',caja).filter(function(li){return!!g[li.dataset.r]});
 }
@@ -339,7 +339,8 @@ function pinta(){
   caja.className=caja.className.replace(/ ?\b(c[0-3]|e[0-6]|con)\b/g,'')+' c'+e.n+(k==='t'||k==='u'?' con e'+e.q:'');
   orden(e,k);
   $('.jmk-ho2',caja).textContent=e.p?(e.o&CERRO?'5:10 AM':HORA[Math.min(5,e.s)]):'2:40 AM';
-  $('.jmk-ho3',caja).textContent=!e.p?'Última ronda antes del alba':e.o&CERRO?'Cerrado':e.s>=TRAGOS?'Último cliente':'Te faltan '+(TRAGOS-e.s)+(e.s===TRAGOS-1?' trago':' tragos');
+  $('.jmk-es b',caja).textContent=e.o&CERRO?'Cerrado':'Abierto';
+  $('.jmk-ho3',caja).textContent=!e.p?'Última ronda antes del alba':e.o&CERRO?'Terminaste tu turno':e.s>=TRAGOS?'Último cliente':'Te faltan '+(TRAGOS-e.s)+(e.s===TRAGOS-1?' trago':' tragos');
   b.dataset.k=k;b.textContent={i:'Empezar el turno',t:'Servir el trago',u:'Servir el Trago Prohibido',b:'Beber'}[k]||'';
   $('.jmk-pu',caja).hidden=!k;b.disabled=!!no;$('.jmk-pu textarea',caja).disabled=!+yo.session_logged_in;
   avisa(no);mezclador();
