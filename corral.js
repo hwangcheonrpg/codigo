@@ -23,32 +23,32 @@ PAGA={condecoraciones:2000,hazanas:1000,recuerdos:0};
    trucos [nombre, qué hace], vínculo de menos a más, cómo ataca */
 var E=[
 ['bulgae','Bulgae','e0','Perro de fuego','Viene del Reino de la Oscuridad. Su rey lo manda a robar la luna y siempre vuelve con las patas quemadas.','c0','Carbones tibios','Juguetón. Persigue cualquier luz.','Si se altera, chamusca al que tiene al lado.',
- [['Dar la pata','Te deja una huella de hollín en la mano.'],['Prender el farol','Le sopla a la mecha y se prende.'],['Traerte la luna','Trae un balde con agua. La luna está adentro, aunque esté nublado.']],
- ['Se queda al fondo del corral y quema la paja.','Come de tu mano y te deja los dedos con ceniza.','Se acuesta en tus pies y te seca los zapatos.','Te sigue a tu casa. En la mañana hay huellas quemadas junto a tu cama.'],
+ [['Dar la pata','Te deja una huella de hollín en la mano.'],['Prender el farol','Le sopla a la mecha y se prende.'],['Traerte la luna','Trae un balde con la luna adentro, aunque esté nublado.']],
+ ['Se queda al fondo del corral y quema la paja.','Come de tu mano y te deja los dedos con ceniza.','Se acuesta en tus pies y te seca los zapatos.','Te sigue a tu casa. Hay huellas quemadas junto a tu cama.'],
  'Le tiró brasas encima y le chamuscó el lomo.'],
 ['samjokgu','Samjokgu','e1','Perro de tres patas','En los cuentos, es el único perro que reconoce a un zorro disfrazado de persona.','c1','Arroz frío de funeral','Callado. Mira las esquinas vacías.','No suelta a quien persigue.',
  [['Sentarse y mirar','Mira una esquina vacía hasta que tú también la miras.'],['Buscar','Encuentra a la persona que le nombras, aunque esté muerta.'],['Cuidar la puerta','No deja entrar a quien no tiene sombra.']],
- ['Te mira fijo y no pestañea.','Camina a tu lado sin hacer ruido.','Duerme mirando tu puerta.','Se sienta entre tú y la esquina vacía. No se mueve en toda la noche.'],
+ ['Te mira fijo y no pestañea.','Camina a tu lado sin hacer ruido.','Duerme mirando tu puerta.','Se sienta entre tú y la esquina vacía toda la noche.'],
  'Lo tiró al suelo de una embestida y se le quedó parado encima.'],
-['bulgasari','Bulgasari','e2','Cría que come hierro','Un monje lo hizo con granos de arroz. Se comió las agujas de la casa y empezó a crecer.','c2','Clavos y bisagras oxidadas','Terco y pesado. Se duerme donde estorba.','Si le falta hierro, desarma la reja del vecino.',
+['bulgasari','Bulgasari','e2','Cría que come hierro','Un monje lo hizo con granos de arroz. Se comió las agujas de la casa y empezó a crecer.','c2','Clavos y bisagras oxidadas','Terco. Se duerme donde estorba.','Si le falta hierro, desarma la reja del vecino.',
  [['Devolver el clavo','Te deja en la mano el clavo que se iba a tragar.'],['Hacerse la roca','Se queda quieto y no lo mueves ni con una carreta.'],['Cerrar la reja','Dobla los barrotes con el lomo hasta que no pasa nada.']],
- ['Te da la espalda. Le suena metal en la panza.','Te huele los bolsillos buscando llaves.','Apoya la cabeza en tus rodillas y te deja la marca.','Se comió los clavos de tu ventana. Ahora duerme ahí para taparla.'],
+ ['Te da la espalda. Le suena metal en la panza.','Te huele los bolsillos buscando llaves.','Apoya la cabeza en tus rodillas y te deja la marca.','Se comió los clavos de tu ventana y duerme ahí para taparla.'],
  'Le cayó encima y le rasguñó el costado con los clavos del lomo.'],
 ['imugi','Imugi','e3','Serpiente de pozo','Tiene que vivir mil años en el agua para convertirse en dragón. Este lleva tres.','c3','Agua de pozo','Frío y orgulloso. Odia secarse.','Se enrosca en lo primero que pasa cerca.',
- [['Enroscarse en tu brazo','Se enrosca en tu antebrazo y te cuenta el pulso.'],['Llover','Levanta la cabeza y llueve solo dentro de tu patio.'],['Subir el pozo','Sube el agua del pozo. Arriba flotan cosas que se cayeron hace años.']],
+ [['Enroscarse en tu brazo','Se enrosca en tu antebrazo y te cuenta el pulso.'],['Llover','Levanta la cabeza y llueve solo dentro de tu patio.'],['Subir el pozo','Sube el agua. Arriba flotan cosas que se cayeron hace años.']],
  ['No sale de la tinaja. Solo ves burbujas.','Saca la cabeza del agua cuando dices su nombre.','Se duerme enroscado en tu brazo. Está helado.','Amanece en tu tina, y el pozo queda a una hora de tu casa.'],
  'Se le enroscó en el cuerpo y lo dejó helado.'],
 ['samjoko','Samjoko','e4','Cuervo de tres patas','Vivía en el sol. Se cayó y desde entonces junta cosas que brillan.','c4','Mijo e incienso','Curioso y ladrón. Imita lo que escucha.','Araña con las tres patas a la vez.',
- [['Traer una moneda','Trae una moneda fría que encontró en una sombra.'],['Imitar la campana','Suena como la campana de un funeral. Los vecinos salen a mirar.'],['Decir un nombre','Dice el nombre de una persona viva. Tápale la cabeza antes de que lo repita.']],
- ['Se sube a la reja y no baja si lo miras.','Baja a comer cuando te das vuelta.','Te regala monedas, botones y un anillo que no es tuyo.','Grita tu nombre cuando estás en peligro. Todavía no se equivoca.'],
+ [['Traer una moneda','Trae una moneda fría que encontró en una sombra.'],['Imitar la campana','Suena a funeral. Los vecinos salen a mirar.'],['Decir un nombre','Dice el de una persona viva. Tápale la cabeza.']],
+ ['Se sube a la reja y no baja si lo miras.','Baja a comer cuando te das vuelta.','Te regala monedas, botones y un anillo que no es tuyo.','Grita tu nombre si hay peligro. Todavía no se equivoca.'],
  'Le tiró hollín caliente y le arañó la espalda.'],
-['yeou','Yeou','e5','Zorro de cola partida','Le falta mucho para tener nueve colas. Tiene dos y ya sabe mentir.','c5','Fruta robada de un altar','Mentiroso. Finge que duerme para espiarte.','Te deja sin poder mover tu propia sombra.',
+['yeou','Yeou','e5','Zorro de cola partida','Le falta mucho para tener nueve colas. Tiene dos y ya sabe mentir.','c5','Fruta robada de un altar','Mentiroso. Finge que duerme.','Te deja sin poder mover tu propia sombra.',
  [['Hacerse el muerto','Deja de respirar. Se levanta cuando dejas de mirarlo.'],['Copiar tu cara','Se pone tu cara un rato. Le faltan las cejas.'],['Atender la puerta','Contesta con tu voz cuando no quieres abrir.']],
  ['Finge que duerme. Tiene los ojos abiertos.','Te roba la comida y te deja la mitad.','Duerme con las dos colas sobre tu mano.','Llora con tu voz cuando te vas.'],
  'Le pegó con las dos colas y lo dejó tieso, pegado a su sombra.'],
 ['sapsali','Sapsali','e6','Perro que espanta maldiciones','El pelo le tapa los ojos para que no veas lo que él ve.','c6','Papilla de frijol rojo','Tranquilo. Calma a los demás.','Cuando se asusta, patea el suelo y bota lo que tiene cerca.',
  [['Dormir a los demás','Se echa y todos los animalitos se duermen a su lado.'],['Avisar','Golpea el suelo tres veces cuando hay una maldición cerca.'],['Mostrar los ojos','Se corre el pelo de la cara. Solo tú puedes mirarlo.']],
- ['Tiembla debajo del pelo y no se acerca.','Deja que le saques las hojas del pelo.','Te empuja la mano para que lo sigas peinando.','Se echa encima de ti cuando hay una maldición cerca. No se quita hasta que se va.'],
+ ['Tiembla debajo del pelo y no se acerca.','Deja que le saques las hojas del pelo.','Te empuja la mano para que lo sigas peinando.','Se te echa encima si hay una maldición cerca. No se quita.'],
  'Se asustó, pateó el suelo y lo lanzó contra la reja.'],
 ['jangsan','Jangsanbeom','e7','Cría de niebla','Es la especie secreta. Tiene el pelo blanco, vive en la niebla y llama a las personas con voces que conocen.','c7','Voces. Léele en voz alta','Solitario. Habla cuando no lo ves.','Si te llama desde afuera, no salgas.',
  [['Decir tu nombre','Te llama con la voz de tu mamá.'],['Quedarse en la niebla','Se queda donde lo dejas, aunque no lo veas.'],['Devolver la voz','Deja de usar una voz cuando se lo pides.']],
@@ -60,17 +60,17 @@ ANOM=['El agua de los bebederos está negra.','Todos los animalitos miran la mis
 SUC=['ataque','robo','visita','compania','imitacion','talismanes','perdida','frio','trueque','tranquila','voz'],
 ROT={ataque:'ataque a',robo:'robo a',visita:'visita de',compania:'compañía con',imitacion:'imitación de',talismanes:'talismán caído',perdida:'cría perdida',frio:'frío de umbral',trueque:'trueque con',tranquila:'noche tranquila',voz:'voz de'},
 /* premios: carpeta, nombre, cómo lo ganas, texto */
-W=[['condecoraciones','Huella tibia','Llega a 20 animalitos y enseña 5 trucos','Saliste adelante con tu guardería. La marca del medio no se enfría.'],
-['hazanas','Treinta y cinco platos','Llena tu guardería con 35 animalitos, o ten la más llena cuando cierre el evento','Ya no te quedan platos. Todos comieron.'],
-['hazanas','Solo te hace caso a ti','Enséñale los tres trucos a una especie y llega a Devoto con ella','Silbas una vez y viene corriendo. A los demás ni los mira.'],
-['hazanas','Volvió a dormir contigo','Cura a un animalito que otro atacó, llega a Devoto con él y enséñale dos trucos','Le quedó una cicatriz. Duerme con ese lado apoyado en ti.'],
-['hazanas','El patio sigue en pie','Pasa por cinco líos (ataques, robos o talismanes caídos) y llega a 20 animalitos sin heridos','La reja quedó torcida, pero cierra. Adentro están todos.'],
-['hazanas','Uno de cada uno','Junta un Bulgae, un Samjokgu, un Bulgasari, un Imugi, un Samjoko, un Yeou y un Sapsali','Cada uno te dejó una cosa suya. Las llevas en la misma soga.'],
+W=[['condecoraciones','Huella tibia','Llega a 20 animalitos y enseña 5 trucos'],
+['hazanas','Treinta y cinco platos','Llega a 35, o ten la guardería más llena al cierre'],
+['hazanas','Solo te hace caso a ti','Lleva una especie a Devoto y enséñale sus tres trucos'],
+['hazanas','Volvió a dormir contigo','Cura a uno que otro atacó, llévalo a Devoto y enséñale dos trucos'],
+['hazanas','El patio sigue en pie','Pasa por cinco ataques, robos o talismanes y llega a 20 sin heridos'],
+['hazanas','Uno de cada uno','Junta las siete especies del patio'],
 ['recuerdos','Canasto vacío','Juega tres turnos','Ahí llegó tu primera cría. Todavía está tibio.'],
 ['recuerdos','Correa de cáñamo','Enseña tres trucos','De noche tira sola hacia la reja.'],
 ['recuerdos','Cuenco rasguñado','Da de comer cinco veces','Los rasguños también están por dentro.'],
-['recuerdos','Campanilla abollada','Recibe una visita o una noche de compañía','Suena cuando uno de los tuyos se acerca.'],
-['recuerdos','Placa de tres patas','Llega a Apegado con tu Samjokgu o tu Samjoko','Si la tocas, la madera está caliente.'],
+['recuerdos','Campanilla abollada','Recibe una visita o una compañía','Suena cuando uno de los tuyos se acerca.'],
+['recuerdos','Placa de tres patas','Lleva un Samjokgu o un Samjoko a Apegado','Si la tocas, la madera está caliente.'],
 ['recuerdos','Guante chamuscado','Cura a un animalito','Es de la mano izquierda. Tuviste que botar el otro.']];
 
 /* ---------- ayudantes ---------- */
@@ -171,6 +171,7 @@ function aplica(S,x){var j=S.j[x.u],r={q:x.q,x:x};S.h=Math.max(S.h,x.id);
   if(q==='ensenar'&&(j.t[e]>2||j.t[e]>=j.v[e])){r.nt=1;q='cuidar'}
   r.q=q;r.e=e;r.v0=j.v[e];
   if(q==='cuidar'){quiere(j,e,1);j.al++}
+  r.v1=j.v[e];
   if(q==='ensenar'){j.t[e]++;j.tr=e*3+j.t[e]}
   if(q==='curar'){if(j.hq===1)j.ca|=1<<e;r.hq=j.hq;r.hu=S.j[j.hu]?S.j[j.hu].n:'';j.h=j.hq=j.hu=0;j.cu++;quiere(j,e,1);j.pr=j.k+2}
   /* llegan las crías del canasto */
@@ -207,7 +208,7 @@ function cuenta(q,otro){var a=E[q.e],A='tu '+a[1],z=q.z>-1?E[q.z]:null,Z=z?'el '
   case'voz':return{i:'s10',t:N+' te llama desde el pozo',p:'Es su voz, pero '+N+' está a tu lado. En el fondo hay una cría blanca de pelo largo.',c:['Ganas 1 Jangsanbeom, la especie secreta.'],w:'Escribe cómo lo sacas del pozo.'};
   default:return{i:'s9',t:'Esta noche no pasó nada',p:M+' se durmió encima de tus pies y no te pudiste mover.',c:['Sube 1 nivel el vínculo de '+A+'.'],w:'Escribe qué hiciste mientras dormía.'}}}
 function accion(r){var e=E[r.e],s='';
-  if(r.q==='cuidar')return['a1','Le diste de comer a tu '+e[1],e[6]+'. '+(r.j.v[r.e]>r.v0||r.v0<3?'':'Ya no puede quererte más.')];
+  if(r.q==='cuidar')return['a1','Le diste de comer a tu '+e[1],r.v1>r.v0?'Ahora es '+VIN[r.v1][0]+'. '+e[10][r.v1]:'Ya es Devoto. '+e[10][3]];
   if(r.q==='ensenar'){var t=e[9][Math.floor((r.tr||r.j.tr)-1)%3];return['a2','Le enseñaste a tu '+e[1]+': '+t[0].toLowerCase(),t[1]]}
   return['a3','Curaste a tu '+e[1],r.hq===2?'Lo abrigaste toda la noche y volvió a comer.':'Le limpiaste la ceniza y le vendaste la herida'+(r.hu?' que le hizo el animalito de '+esc(r.hu):'')+'.']}
 function linea(x){return'CORRAL | '+(x.q==='abrir'?'abrir | '+E[x.e][1]+(x.f?' | '+x.f:''):(x.q==='ensenar'?'enseñar':x.q)+' | '+E[x.e][1]+' | canasto '+x.b+(x.s?' | '+ROT[x.s]+(x.a?' '+x.a:'')+(x.d?' | '+(x.d==='quedar'?'quedártelo':x.d):''):''))}
@@ -269,41 +270,30 @@ function tarjeta(r){var x=r.x,j=r.j,av='';
   if(r.lleno)return caja(ic('guarderias')+'<div><h4>Este turno ya no suma</h4>'+(total(j)>=LLENO?'Tu guardería está llena.':'El evento ya cerró.')+' Puedes seguir roleando aquí.</div>','uno');
   if(x.ed)av+='<small>'+ic('editar')+'Este mensaje fue editado.</small>';
   if(r.ojo&&jefe)av+='<small>'+ic('staff')+'Solo lo ves tú: el suceso escrito no es el que tocaba en este turno. Puede ser que otra persona publicara al mismo tiempo.</small>';
-  if(r.q==='abrir')return caja(cria(r.e,132)+'<div><h4>Abriste tu guardería</h4>'+fila('canasto','Tu primera cría es un '+E[r.e][1]+(j.f?': '+esc(j.f):''),E[r.e][10][0])+fila(E[r.e][5],'Qué come',E[r.e][6]+'.')+av+'</div><div class="grd35-tl"><b>1</b><span>de '+LLENO+'</span>'+barra(1)+'</div>');
+  if(r.q==='abrir')return caja(cria(r.e,96)+'<div><h4>Abriste tu guardería</h4><div class="grd35-do">'+fila('canasto','Tu primera cría es un '+E[r.e][1]+(j.f?': '+esc(j.f):''),E[r.e][10][0])+fila(E[r.e][5],'Qué come',E[r.e][6]+'.')+'</div>'+av+'</div><div class="grd35-tl"><span><b>1</b> de '+LLENO+'</span>'+barra(1)+'</div>');
   var a=accion(r),q=cuenta(r.o),h=fila(a[0],a[1],a[2]);
   if(r.nt)h+=fila('v0','Todavía no aprende','Ese truco pide más vínculo. Este turno le diste de comer.');
   h+=fila('canasto',r.n?(r.n>1?'Llegaron ':'Llegó ')+r.n+' '+E[r.z][1]+(r.b===3?' en el canasto tapado':''):'El canasto llegó vacío',(r.rob?'Una cría se fue: te habían robado la comida. ':'')+(r.an>-1?'Una llegó asustada: '+ANOM[r.an].charAt(0).toLowerCase()+ANOM[r.an].slice(1):''));
-  return caja(cria(r.e,132)+'<div><h4>Turno '+j.k+'</h4>'+h+'<div class="grd35-su">'+ic(q.i)+'<div><b>'+q.t+'</b>'+q.p+'<p>'+q.c.join(' ')+'</p></div></div>'+av+'</div><div class="grd35-tl"><b>'+total(j)+'</b><span>de '+LLENO+'</span>'+barra(total(j))+'<span>'+n1(trucos(j),'truco','trucos')+'</span>'+(total(j)>=LLENO?'<em>Guardería llena</em>':j.h?'<em class="mal">'+(j.hq===1?'Herido':'Enfermo')+': '+E[j.h-1][1]+'</em>':'')+'</div>')}
+  return caja(cria(r.e,96)+'<div><div class="grd35-do">'+h+'</div><div class="grd35-su">'+ic(q.i)+'<div><b>'+q.t+'</b>'+q.p+'<p>'+q.c.join(' ')+'</p></div></div>'+av+'</div><div class="grd35-tl"><h4>Turno '+j.k+'</h4><span><b>'+total(j)+'</b> de '+LLENO+'</span>'+barra(total(j))+'<span>'+n1(trucos(j),'truco','trucos')+'</span>'+(total(j)>=LLENO?'<em>Guardería llena</em>':j.h?'<em class="mal">'+(j.hq===1?'Herido':'Enfermo')+': '+E[j.h-1][1]+'</em>':'')+'</div>')}
 function respuestas(R){$$('article.ep').forEach(function(a){var r=R[numero(a)],z=$('.content',a),t;if(!r||!z||$('.grd35-t',z)||!(t=tarjeta(r)))return;z.appendChild(t)})}
 
 /* ---------- la página del evento ---------- */
-var P,S0=nueva(),sel={q:'',e:-1,b:0,d:'',o:0},ver=0,todos=0,txt=0;
-function prende(l,f){l.forEach(function(x){var on=f(x);x.classList.toggle('on',on);if(x.tagName==='BUTTON')x.setAttribute('aria-pressed',on)})}
-function abreP(k,baja){if(P.classList.contains('todo')){$('.grd35-p[data-p="'+k+'"]',P).scrollIntoView({behavior:'smooth',block:'start'});return}
-  prende($$('.grd35-nv [data-p]',P),function(b){return b.dataset.p===k});$$('.grd35-p',P).forEach(function(p){p.classList.toggle('on',p.dataset.p===k)});sitio('corral-p',k);if(baja)$('.grd35-nv',P).scrollIntoView({behavior:'smooth',block:'start'})}
-function bestia(i){var e=E[i];ver=i;prende($$('.grd35-be button',P),function(b){return+b.dataset.e===i});
-  $('.grd35-fi',P).innerHTML='<div class="grd35-fa">'+cria(i,236)+'<h4>'+e[1]+'</h4><b>'+e[3]+'</b></div><div class="grd35-fd"><p class="grd35-cu">'+e[4]+'</p><div class="grd35-g3">'+fila(e[5],'Come',e[6]+'.')+fila('caracter','Carácter',e[7])+fila('ojo','Ten cuidado',e[8])+'</div><div class="grd35-tv"><div><h5>'+ic('a2')+'Trucos</h5><ol>'+e[9].map(function(t){return'<li><b>'+t[0]+'</b>'+t[1]+'</li>'}).join('')+'</ol></div><div><h5>'+ic('vinculo')+'Vínculo</h5><ul>'+e[10].map(function(t,k){return'<li>'+ic(VIN[k][1])+'<div><b>'+VIN[k][0]+'</b>'+t+'</div></li>'}).join('')+'</ul></div></div></div>'}
+var P,S0=nueva(),sel={q:'',e:-1,b:0,d:'',o:0},txt=0;
+function prende(l,f){l.forEach(function(x){var on=!!f(x);x.classList.toggle('on',on);if(x.tagName==='BUTTON')x.setAttribute('aria-pressed',on)})}
 function pagina(){
-  $$('.grd35-nv [data-p]',P).forEach(function(b){b.onclick=function(){abreP(b.dataset.p)}});
-  $$('[data-ir]',P).forEach(function(b){b.onclick=function(){abreP(b.dataset.ir,1)}});
-  var t=$('.grd35-vt',P);function todo(on){P.classList.toggle('todo',on);t.lastChild.nodeValue=on?'Ver por partes':'Ver todo junto';sitio('corral-t',on?'1':null)}
-  t.onclick=function(){todo(!P.classList.contains('todo'))};if(sitio('corral-t'))todo(true);
-  var k=sitio('corral-p');if(k&&$('.grd35-p[data-p="'+k+'"]',P))abreP(k);
-  $('.grd35-be',P).innerHTML=E.map(function(e,i){return'<button type="button" data-e="'+i+'">'+cria(i,76)+'<b>'+ic(e[2])+e[1]+'</b></button>'}).join('');
-  $$('.grd35-be button',P).forEach(function(b){b.onclick=function(){bestia(+b.dataset.e)}});bestia(0);
-  $('.grd35-pr',P).innerHTML=W.map(function(w,i){return'<li data-w="'+i+'"><img src="'+foto(w)+'" alt="" width="80" height="80"><div><small>'+ic({c:'condecoracion',h:'hazana',r:'recuerdo'}[w[0][0]])+{c:'Condecoración, 2.000 wones',h:'Hazaña, 1.000 wones',r:'Recuerdo'}[w[0][0]]+'</small><b>'+w[1]+'</b><p>'+w[2]+'.</p><em>'+w[3]+'</em></div></li>'}).join('');
-  $$('.grd35-cd',P).forEach(function(b){b.onclick=function(){copia($('code',b.parentNode).textContent,$('.grd35-av',b.closest('.grd35-p')),'Copiado. Pégalo al final de tu rol.')}});
+  $('.grd35-be',P).innerHTML=E.map(function(e,i){return'<li>'+cria(i,84)+'<div><h4>'+ic(e[2])+e[1]+'<small>'+e[3]+'</small></h4><p>'+ic(e[5])+'<b>Come</b> '+e[6].charAt(0).toLowerCase()+e[6].slice(1)+'. '+e[7]+'</p><ol>'+e[9].map(function(t){return'<li><b>'+t[0]+'.</b> '+t[1]+'</li>'}).join('')+'</ol><p>'+ic('v3')+'<b>Devoto</b> '+e[10][3]+'</p></div></li>'}).join('');
+  $('.grd35-pr',P).innerHTML=W.map(function(w,i){return'<li data-w="'+i+'"><img src="'+foto(w)+'" alt="" width="76" height="76"><div><small>'+ic({c:'condecoracion',h:'hazana',r:'recuerdo'}[w[0][0]])+{c:'Condecoración, 2.000 wones',h:'Hazaña, 1.000 wones',r:'Recuerdo'}[w[0][0]]+'</small><b>'+w[1]+'</b><p>'+w[2]+'.</p>'+(w[3]?'<em>'+w[3]+'</em>':'')+'</div></li>'}).join('');
+  $$('.grd35-cd',P).forEach(function(b){b.onclick=function(){var o=b.lastChild;copia($('code',b.parentNode).textContent,o,'Copiado');setTimeout(function(){o.nodeValue='Copiar'},2500)}});
   if(!jefe)$$('.grd35-st',P).forEach(function(x){x.remove()})}
 
 /* el registro: las filas de los cuidadores se dibujan aquí y el Oráculo las lee de la lista */
 function guarderias(S){var ul=$('.grd35-gu',P),l=S.o.slice().sort(function(a,b){return(b===yo)-(a===yo)||total(S.j[b])-total(S.j[a])||trucos(S.j[b])-trucos(S.j[a])});
   $$('.au',ul).forEach(function(x){x.remove()});$$('[data-ejemplo]',ul).forEach(function(x){x.hidden=S.o.length>1});
   $$('[data-cuidador]:not(.au)',ul).forEach(function(li){if($('.grd35-ba',li))return;var n=+li.dataset.animales||1,e=Math.max(0,especie(li.dataset.criatura)),g=plano(li.dataset.estado||'sano')!=='sano';
-    li.innerHTML='<div class="n"><b>'+esc(li.dataset.cuidador)+'</b><small>'+(li.hasAttribute('data-ejemplo')?'Ejemplo':'Anotado por el staff')+'</small></div><div class="p">'+barra(n)+'<b>'+n+'</b><small>de '+LLENO+'</small></div><div class="e"><span title="'+E[e][1]+'">'+cria(e,34)+n+'</span></div><div class="d"><span>'+ic('a2')+n1(+li.dataset.trucos||0,'truco','trucos')+'</span><em'+(g?' class="mal">'+ic('her'):'>'+ic('sano'))+esc(li.dataset.estado||'Sano')+'</em></div>'+(li.dataset.link?'<a href="'+esc(li.dataset.link)+'">Ir a su turno</a>':'<i></i>')});
+    li.innerHTML='<div class="n"><b>'+esc(li.dataset.cuidador)+'</b><small>'+(li.hasAttribute('data-ejemplo')?'Ejemplo':'Anotado por el staff')+'</small></div><div class="p">'+barra(n)+'<b>'+n+'</b><small>de '+LLENO+'</small></div><div class="e"><span title="'+E[e][1]+'">'+cria(e,30)+n+'</span></div><div class="d"><span>'+ic('a2')+n1(+li.dataset.trucos||0,'truco','trucos')+'</span><em'+(g?' class="mal">'+ic('her'):'>'+ic('sano'))+esc(li.dataset.estado||'Sano')+'</em></div>'+(li.dataset.link?'<a href="'+esc(li.dataset.link)+'">Ir a su turno</a>':'<i></i>')});
   ul.insertAdjacentHTML('afterbegin',l.map(function(u){var j=S.j[u],n=total(j),g=premios(S,j);
-    return'<li class="au'+(u===yo?' yo':'')+'" data-cuidador="'+esc(j.n)+'" data-u="'+u+'" data-criatura="'+tiene(j).map(function(i){return E[i][1]}).join(', ')+'"><div class="n"><b>'+esc(j.n)+'</b><small>'+(n>=LLENO?'Guardería llena':NIV[nivel(j)-1][0])+', '+n1(j.k,'turno','turnos')+'</small></div><div class="p">'+barra(n)+'<b>'+n+'</b><small>de '+LLENO+'</small></div><div class="e">'+tiene(j).map(function(i){return'<span title="'+E[i][1]+': '+VIN[j.v[i]][0]+', '+n1(j.t[i],'truco','trucos')+'">'+cria(i,34)+j.c[i]+'</span>'}).join('')+'</div><div class="d"><span>'+ic('a2')+n1(trucos(j),'truco','trucos')+'</span>'+estado(S,j)+'</div><a href="/t'+ACT+(j.pg?'p'+j.pg:'')+'-#'+j.pm+'">Ir a su turno</a>'+(jefe&&g.length?'<p>'+ic('premios')+'Ha ganado: '+g.map(function(i){return W[i][1]}).join(', ')+'. Le tocan '+miles(suma(g.map(function(i){return PAGA[W[i][0]]})))+'.</p>':'')+'</li>'}).join(''));
-  $('.grd35-qn',P).textContent=S.o.length;
-  var b=$('.grd35-bu input',P);b.oninput=function(){var q=plano(b.value);$$('li',ul).forEach(function(li){li.hidden=li.hasAttribute('data-ejemplo')&&S.o.length>1||q&&plano(li.dataset.cuidador).indexOf(q)<0})};
+    return'<li class="au'+(u===yo?' yo':'')+'" data-cuidador="'+esc(j.n)+'" data-u="'+u+'" data-criatura="'+tiene(j).map(function(i){return E[i][1]}).join(', ')+'"><div class="n"><b>'+esc(j.n)+'</b><small>'+(n>=LLENO?'Guardería llena':NIV[nivel(j)-1][0])+', '+n1(j.k,'turno','turnos')+'</small></div><div class="p">'+barra(n)+'<b>'+n+'</b><small>de '+LLENO+'</small></div><div class="e">'+tiene(j).map(function(i){return'<span title="'+E[i][1]+': '+VIN[j.v[i]][0]+', '+n1(j.t[i],'truco','trucos')+'">'+cria(i,30)+j.c[i]+'</span>'}).join('')+'</div><div class="d"><span>'+ic('a2')+n1(trucos(j),'truco','trucos')+'</span>'+estado(S,j)+'</div><a href="/t'+ACT+(j.pg?'p'+j.pg:'')+'-#'+j.pm+'">Ir a su turno</a>'+(jefe&&g.length?'<p>'+ic('premios')+'Ha ganado: '+g.map(function(i){return W[i][1]}).join(', ')+'.'+(g[0]<6?' Le tocan '+miles(suma(g.map(function(i){return PAGA[W[i][0]]})))+'.':'')+'</p>':'')+'</li>'}).join(''));
+  var b=$('h3 input',P);b.oninput=function(){var q=plano(b.value);$$('li',ul).forEach(function(li){li.hidden=li.hasAttribute('data-ejemplo')&&S.o.length>1||q&&plano(li.dataset.cuidador).indexOf(q)<0})};
   var h=$('.grd35-an',P);h.hidden=!S.aq||S.fin||!S.j[yo]||S.au===yo||total(S.j[yo])>=LLENO;if(S.aq)$('div',h).innerHTML='<b>Hay un talismán caído</b>'+ANOM[S.ai]+' Si cuentas esto en tu rol, te llega 1 cría de más. Quedan '+S.aq+'.'}
 /* los nombres que puede elegir el Oráculo salen de las filas del registro (data-cuidador). Las de ejemplo solo sirven para probar */
 function filas(){return P?$$('.grd35-gu [data-cuidador]:not(.au)',P):[]}
@@ -327,28 +317,28 @@ function previa(){var S=corrales();return aplica(S,turnoX(S))}
 function manda(){var r,x;if(!mio())return sel.e<0?'':linea({q:'abrir',e:sel.e,f:$('.grd35-nm',P)?$('.grd35-nm',P).value.replace(/[|<>\[\]]/g,'').trim().slice(0,24):''});
   if(!sel.o)return'';r=previa();x={q:sel.q,e:sel.e,b:sel.b,s:r.o.s,a:r.o.y,d:r.o.d};return linea(x)}
 function pinta(){if(!P)return;var j=mio(),no=traba(),T=$('.grd35-tu',P),n=j?total(j):0,h='',en=j&&j.h;
-  $('.grd35-co b',P).textContent=n;$('.grd35-co .grd35-ba',P).style.setProperty('--n',n);$('.grd35-co small',P).textContent=j?'de '+LLENO+' animalitos en tu guardería':'de '+LLENO+'. Todavía no abres tu guardería';
+  $('.grd35-co b',P).textContent=n;$('.grd35-co .grd35-ba',P).style.setProperty('--n',n);
   if(j)prende($$('.grd35-pr li',P),function(l){return premios(S0,j).indexOf(+l.dataset.w)>-1});
   prende($$('.grd35-nl li',P),function(l){return j&&+l.dataset.n===nivel(j)});
   T.className='grd35-tu'+(no?' no':'')+(j?'':' nuevo');
-  if(!j)h='<div class="grd35-pa"><h4><s>1</s>Elige tu primera cría</h4><div class="grd35-es">'+E.slice(0,7).map(function(e,i){return'<button type="button" data-e="'+i+'">'+cria(i,62)+'<b>'+e[1]+'</b><small>'+e[3]+'</small></button>'}).join('')+'</div></div><div class="grd35-pa"><h4><s>2</s>Ponle un nombre</h4><input class="grd35-nm" type="text" maxlength="24" placeholder="Por ejemplo, Carboncito" aria-label="Nombre de tu cría"></div>';
+  if(!j)h='<div class="grd35-pa"><h4><s>1</s>Elige tu primera cría y ponle un nombre</h4><div class="grd35-es">'+E.slice(0,7).map(function(e,i){return'<button type="button" data-e="'+i+'">'+cria(i,62)+'<b>'+e[1]+'</b><small>'+e[3]+'</small></button>'}).join('')+'<input class="grd35-nm" type="text" maxlength="24" placeholder="Su nombre" aria-label="Nombre de tu cría"></div>'+(sel.e>-1?'<p class="grd35-ge"><b>'+E[sel.e][1]+'.</b> '+E[sel.e][4]+' '+E[sel.e][8]+'</p>':'<p class="grd35-ge">Toca un animalito para saber de dónde viene. Abajo, en el bestiario, está lo que come y lo que aprende.</p>')+'</div>';
   else{
     if(en){sel.q='curar';sel.e=j.h-1}else if(sel.q==='curar'){sel.q='';sel.e=-1}
     if(sel.e>-1&&!j.c[sel.e])sel.e=-1;
     var pue=sel.e>-1&&j.t[sel.e]<3&&j.t[sel.e]<j.v[sel.e],tr=sel.e>-1&&j.t[sel.e]<3?E[sel.e][9][j.t[sel.e]]:null;if(sel.q==='ensenar'&&!pue)sel.q='';
-    h='<div class="grd35-pa"><h4><s>1</s>'+(en?'Cura a tu '+E[sel.e][1]:'Elige a quién atiendes')+'</h4>'+(en?'<div class="grd35-he">'+cria(sel.e,92)+'<p>'+(j.hq===1?'Lo atacó un animalito'+(S0.j[j.hu]?' de '+esc(S0.j[j.hu].n):'')+'. Tiene ceniza en la herida.':'Está helado y no quiere comer.')+' Este turno es para él: límpialo, véndalo y cálmalo. Su vínculo sube 1 nivel y te llega 1 cría.</p></div>':'<div class="grd35-es">'+tiene(j).map(function(i){return'<button type="button" data-e="'+i+'">'+cria(i,62)+'<b>'+E[i][1]+' <i class="x">'+j.c[i]+'</i></b><small>'+ic(VIN[j.v[i]][1])+VIN[j.v[i]][0]+', '+n1(j.t[i],'truco','trucos')+'</small></button>'}).join('')+'</div><div class="grd35-aq"><button type="button" data-q="cuidar"'+(sel.e<0?' disabled':'')+'>'+ic('a1')+'<span><b>Darle de comer</b>'+(sel.e<0?'Sube su vínculo':E[sel.e][6]+'. '+(j.v[sel.e]<3?'Sube a '+VIN[j.v[sel.e]+1][0]:'Ya es Devoto'))+'</span></button><button type="button" data-q="ensenar"'+(pue?'':' disabled')+'>'+ic('a2')+'<span><b>Enseñarle un truco</b>'+(sel.e<0?'Hace que lleguen más crías':!tr?'Ya sabe los tres':pue?tr[0]:'Primero tiene que ser '+VIN[j.t[sel.e]+1][0])+'</span></button></div>')+'</div>';
+    h='<div class="grd35-pa"><h4><s>1</s>'+(en?'Cura a tu '+E[sel.e][1]:'Elige a quién atiendes')+'</h4>'+(en?'<div class="grd35-he">'+cria(sel.e,92)+'<p>'+(j.hq===1?'Lo atacó un animalito'+(S0.j[j.hu]?' de '+esc(S0.j[j.hu].n):'')+'. Tiene ceniza en la herida.':'Está helado y no quiere comer.')+' Este turno es para él: límpialo, véndalo y cálmalo. Su vínculo sube 1 nivel y te llega 1 cría.</p></div>':'<div class="grd35-es">'+tiene(j).map(function(i){return'<button type="button" data-e="'+i+'">'+cria(i,62)+'<b>'+E[i][1]+' <i class="x">'+j.c[i]+'</i></b><small>'+ic(VIN[j.v[i]][1])+VIN[j.v[i]][0]+', '+n1(j.t[i],'truco','trucos')+'</small></button>'}).join('')+'</div><div class="grd35-aq"><button type="button" data-q="cuidar"'+(sel.e<0?' disabled':'')+'>'+ic('a1')+'<span><b>Darle de comer</b>'+(sel.e<0?'Sube su vínculo':E[sel.e][6]+'. '+(j.v[sel.e]<3?'Sube a '+VIN[j.v[sel.e]+1][0]:'Ya es Devoto'))+'</span></button><button type="button" data-q="ensenar"'+(pue?'':' disabled')+'>'+ic('a2')+'<span><b>Enseñarle un truco</b>'+(sel.e<0?'Hace que lleguen más crías':!tr?'Ya sabe los tres':pue?tr[0]:'Primero tiene que ser '+VIN[j.t[sel.e]+1][0])+'</span></button></div>'+(sel.e>-1?'<p class="grd35-ge"><b>Así está tu '+E[sel.e][1]+'.</b> '+E[sel.e][10][j.v[sel.e]]+'</p>':''))+'</div>';
     var cs=canastos(j),cu=en?1:0,ni=nivel(j);if(!cu)cu=sel.q==='ensenar'&&trucos(j)+1>=SUBE[1]&&trucos(j)+1<SUBE[2]?2:sel.q==='ensenar'&&trucos(j)+1>=SUBE[2]?3:ni;if(j.r)cu=Math.max(0,cu-1);if(S0.aq&&S0.au!==yo)cu++;cu=Math.min(cu,LLENO-n);
-    h+='<div class="grd35-pa"><h4><s>2</s>Elige un canasto</h4><div class="grd35-ca">'+cs.map(function(c,i){return'<button type="button" data-b="'+(i+1)+'">'+(i<2?cria(c,62):'<img src="'+IMG+'recuerdos/canasto-vacio.webp" alt="" width="62" height="62">')+'<span><b>'+(i<2?E[c][1]:'Tapado')+'</b>'+(i<2?'Viene'+(cu===1?' ':'n ')+cu:'No se ve qué hay. Puede venir la especie secreta.')+'</span></button>'}).join('')+'</div>'+(j.r?'<small class="grd35-no">Te robaron la comida: este turno llega 1 cría menos.</small>':'')+'</div>';
+    h+='<div class="grd35-pa"><h4><s>2</s>Elige un canasto</h4><div class="grd35-ca">'+cs.map(function(c,i){return'<button type="button" data-b="'+(i+1)+'">'+(i<2?cria(c,62):'<img src="'+IMG+'recuerdos/canasto-vacio.webp" alt="" width="62" height="62">')+'<span><b>'+(i<2?E[c][1]:'Tapado')+'</b>'+(i<2?'Viene'+(cu===1?' ':'n ')+cu:'Puede venir la especie secreta')+'</span></button>'}).join('')+'</div>'+(j.r?'<small class="grd35-no">Te robaron la comida: este turno llega 1 cría menos.</small>':'')+'</div>';
     var lis=sel.q&&sel.e>-1&&sel.b;if(!lis)sel.o=0;
-    h+='<div class="grd35-pa or"><h4><s>3</s>Pregúntale al Oráculo</h4>'+(sel.o?oraculo():'<div class="grd35-or0">'+ic('oraculo')+'<div><p>'+(lis?'Toca el botón para saber qué hicieron tus animalitos esta noche.':'Primero termina los pasos 1 y 2.')+' El Oráculo elige a otro cuidador que esté jugando en el tema. Tocar otra vez no cambia el resultado.</p><button type="button" class="grd35-bo" data-or'+(lis&&!no?'':' disabled')+'>'+ic('s5')+'Consultar el Oráculo</button></div></div>')+'</div>'}
+    h+='<div class="grd35-pa or"><h4><s>3</s>Pregúntale al Oráculo del Corral</h4>'+(sel.o?oraculo():'<div class="grd35-or0">'+ic('oraculo')+'<div><p>'+(lis?'Toca el botón para saber qué hicieron tus animalitos esta noche.':'Primero termina los pasos 1 y 2.')+' El Oráculo elige a otro cuidador que esté jugando en el tema. Tocar otra vez no cambia el resultado.</p><button type="button" class="grd35-bo" data-or'+(lis&&!no?'':' disabled')+'>'+ic('s5')+'Consultar el Oráculo</button></div></div>')+'</div>'}
   T.innerHTML=h;
-  var va=!j?sel.e>-1:sel.o;$('.grd35-pu h4',P).innerHTML='<s>'+(j?4:3)+'</s>'+(j?'Escribe tu rol':'Cuenta cómo llegas al patio');
+  var va=!j?sel.e>-1:sel.o;$('.grd35-pu h4',P).innerHTML='<s>'+(j?4:2)+'</s>'+(j?'Escribe tu rol':'Cuenta cómo llegas al patio');
   $('.grd35-pb',P).lastChild.nodeValue=j?'Publicar mi turno':'Abrir mi guardería';$('.grd35-pb',P).disabled=!!no||!va;$('.grd35-cr',P).disabled=!va;
   $('.grd35-cr',P).lastChild.nodeValue=j?'Copiar resultado para mi post':'Copiar mi código';
   $('.grd35-li',P).textContent=va?manda():'Aquí sale tu código cuando termines los pasos.';
   avisa(no);enlaza(T)}
 function oraculo(){var r=previa(),q=cuenta(r.o),j=mio(),ej=r.o.x&&filas().some(function(li){return li.hasAttribute('data-ejemplo')&&li.dataset.cuidador===r.o.y});
-  return'<div class="grd35-su g">'+ic(q.i)+'<div><b>'+q.t+'</b>'+q.p+'</div></div>'+(r.o.s==='ataque'?'<div class="grd35-de"><button type="button" data-d="contener">'+ic('contener')+'<span><b>Encerrarlo</b>Tu '+E[r.o.e][1]+' baja 1 nivel de vínculo</span></button><button type="button" data-d="compensar">'+ic('trato')+'<span><b>Compensar</b>Le regalas 1 '+E[r.o.e][1]+' a '+esc(r.o.y)+'</span></button></div>':r.o.s==='visita'?'<div class="grd35-de"><button type="button" data-d="devolver">'+ic('s3')+'<span><b>Devolverlo</b>Sube el vínculo de los dos</span></button><button type="button" data-d="quedar">'+ic('robar')+'<span><b>Quedártelo</b>Ganas 1 cría y '+esc(r.o.y)+' la pierde</span></button></div>':'')+'<ul class="grd35-qc">'+q.c.map(function(c){return'<li>'+c+'</li>'}).join('')+'<li><b>'+q.w+'</b></li></ul>'+(ej?'<small class="grd35-no">'+esc(r.o.y)+' es un ejemplo para probar. Cuando jueguen más cuidadores, salen ellos.</small>':'')}
+  return'<div class="grd35-rs"><div><div class="grd35-su g">'+ic(q.i)+'<div><b>'+q.t+'</b>'+q.p+'</div></div>'+(r.o.s==='ataque'?'<div class="grd35-de"><button type="button" data-d="contener">'+ic('contener')+'<span><b>Encerrarlo</b>Tu '+E[r.o.e][1]+' baja 1 nivel de vínculo</span></button><button type="button" data-d="compensar">'+ic('trato')+'<span><b>Compensar</b>Le regalas 1 '+E[r.o.e][1]+' a '+esc(r.o.y)+'</span></button></div>':r.o.s==='visita'?'<div class="grd35-de"><button type="button" data-d="devolver">'+ic('s3')+'<span><b>Devolverlo</b>Sube el vínculo de los dos</span></button><button type="button" data-d="quedar">'+ic('robar')+'<span><b>Quedártelo</b>Ganas 1 cría y '+esc(r.o.y)+' la pierde</span></button></div>':'')+'</div><ul class="grd35-qc">'+q.c.map(function(c){return'<li>'+c+'</li>'}).join('')+'<li><b>'+q.w+'</b></li></ul></div>'+(ej?'<small class="grd35-no">'+esc(r.o.y)+' es un ejemplo para probar. Cuando jueguen más cuidadores, salen ellos.</small>':'')}
 function enlaza(T){
   $$('.grd35-es button',T).forEach(function(b){b.onclick=function(){sel.e=+b.dataset.e;if(mio()){if(!sel.q)sel.q='cuidar'}var v=$('.grd35-nm',P);v=v?v.value:'';pinta();v&&($('.grd35-nm',P).value=v);v&&dice()}});
   $$('[data-q]',T).forEach(function(b){b.onclick=function(){sel.q=b.dataset.q;pinta()}});
