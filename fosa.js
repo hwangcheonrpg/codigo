@@ -7,7 +7,7 @@ if(window.fosaYa)return;window.fosaYa=1;
 var F=window.FOSA||{},
 ACT=F.act||150, /* número del tema del evento (150 es la plantilla) */
 IMG=F.img||'https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes2@0844408f15/',
-CSS=F.css||'https://cdn.jsdelivr.net/gh/hwangcheonrpg/codigo@026721e35c/fosa.css',
+CSS=F.css||'https://cdn.jsdelivr.net/gh/hwangcheonrpg/codigo@876332851a/fosa.css',
 METAS=[20,45,80],
 AVISOS=[['Casas nuevas en Hwaro','La capataz terminó ocho casas en Hwaro. Las familias dicen que duermen bien y que el piso está tibio, también de noche.'],
 ['Se hundió una calle en Daldong','Cuatro casas amanecieron un metro más abajo. Las nuevas siguen en su lugar. La capataz pidió que no se acerquen a los cimientos.'],
@@ -343,7 +343,7 @@ function pagina(c){
     else{var l=piezas(d.p[4]);i='entrega';h=cuantas(l.length)+' de '+z[1]+': '+esc(junta(l.map(dijo)))+'. Cobras '+suma(l)+' wones, y tu pareja lo mismo.<br><em>«'+(l.length<3?'Esto sirve para una esquina.':l.length<5?'Con esto levanto un muro. No preguntes cuál.':'Hoy no se me mueve ninguna casa.')+'»</em><div class="fo-gn" data-e="'+esc(d.k||'')+'">'+(d.p[5]||'').split(',').filter(function(x){return!/manos de|tres hoyos/i.test(x)}).map(function(x){return premio(x.trim())}).join('')+'</div>'}
     return caja(ic(i)+'<div><h4>'+y+'</h4>'+h+'</div>'+(numero(d.u)?'<a class="fo-b" href="'+esc(d.u)+'">Ver el tema</a>':''),'re')}
   var L=libro();
-  $$('article.ep').forEach(function(p){var k=$('.content',p),hay=0;if(!k||$('.fosa',p))return;var l=lineas(k).map(function(d){var x=linea(d),t;if(x){x.k=p.id;t=tarjeta(x)}if(t)hay=1;return t||d});if(!hay)return;k.innerHTML='';l.forEach(function(d){if(d.className||d.textContent.trim()||$('img',d))k.appendChild(d)})});
+  $$('article.ep').forEach(function(p){var k=$('.content',p),hay=0;if(!k||$('.fosa',p))return;var rol=0,l=lineas(k).map(function(d){var x=linea(d),t;if(x){x.k=p.id;t=tarjeta(x)}if(t)hay=1;else if(d.textContent.trim()||$('img',d))rol=1;return t||d});if(!hay)return;if(!rol)p.classList.add('fo-u');k.innerHTML='';l.forEach(function(d){if(d.className||d.textContent.trim()||$('img',d))k.appendChild(d)})});
   /* registro */
   var une=[];
   function registro(){
@@ -373,6 +373,10 @@ function pagina(c){
     $('button',st).onclick=function(){if(une.length<2)$('.fo-ms2',st).textContent='Toca primero a dos personajes.';else escribe('UNIDOS | '+une[0].dataset.n+' + '+une[1].dataset.n,$('.fo-ms2',st))}}
   registro();if(ACT)L.sigue(registro)}
 
-function empieza(){var c=$('.fosa');if(c){ACT=F.act||numero(location.pathname);guarda('fosa-n',ACT);pagina(c)}else if(tag){ACT=F.act||+guarda('fosa-n')||ACT;tema()}}
+function empieza(){var c=$('.fosa');if(c){ACT=F.act||numero(location.pathname);guarda('fosa-n',ACT);pagina(c)}
+  else if(/^\/t\d+p\d+-.*de-la-tierra-para-abajo/.test(location.pathname))fetch('/t'+numero(location.pathname)+'-').then(function(r){return r.text()}).then(function(t){
+    /* desde la página 2 se trae el primer mensaje */
+    var a=$('.fosa',new DOMParser().parseFromString(t,'text/html')),b=$('article.ep');a=a&&a.closest('article.ep');if(a&&b){b.parentNode.insertBefore(document.adoptNode(a),b);empieza()}});
+  else if(tag){ACT=F.act||+guarda('fosa-n')||ACT;tema()}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',empieza);else empieza();
 })();
