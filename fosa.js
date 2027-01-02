@@ -7,7 +7,7 @@ if(window.fosaYa)return;window.fosaYa=1;
 var F=window.FOSA||{},
 ACT=F.act||150, /* número del tema del evento (150 es la plantilla) */
 IMG=F.img||'https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes2@0844408f15/',
-CSS=F.css||'https://cdn.jsdelivr.net/gh/hwangcheonrpg/codigo@876332851a/fosa.css',
+CSS=F.css||'https://cdn.jsdelivr.net/gh/hwangcheonrpg/codigo@8a77689fab/fosa.css',
 METAS=[20,45,80],
 AVISOS=[['Casas nuevas en Hwaro','La capataz terminó ocho casas en Hwaro. Las familias dicen que duermen bien y que el piso está tibio, también de noche.'],
 ['Se hundió una calle en Daldong','Cuatro casas amanecieron un metro más abajo. Las nuevas siguen en su lugar. La capataz pidió que no se acerquen a los cimientos.'],
@@ -15,16 +15,16 @@ AVISOS=[['Casas nuevas en Hwaro','La capataz terminó ocho casas en Hwaro. Las f
 /* ---------- premios: carpeta, nombre, cómo lo ganas, texto ---------- */
 W=[['condecoraciones','Manos de tierra','Entrega tres piezas'],
 ['hazanas','Salió entera','Saca una vasija de la Capa sellada sin romperla'],
-['hazanas','Tu nombre completo','Sal de una posesión, o saca a tu pareja, al primer intento'],
-['hazanas','Tres hoyos','Entrega piezas de tres zonas'],
+['hazanas','Tu nombre completo','Salva a tu pareja de una posesión al primer intento, o que te salve a ti'],
+['hazanas','Tres hoyos','Entrega piezas de tres lugares distintos'],
 ['hazanas','Lo dejaste donde estaba','Gasta el último turno en volver a enterrar restos'],
-['hazanas','Fiebre de tierra','Vete con 4 de dongti y cuatro piezas o más'],
+['hazanas','Fiebre de tierra','Termina con 4 de dongti y cuatro piezas o más'],
 ['recuerdos','Estaca con tierra roja','Saca una estaca de la Capa sellada','La lavaste tres veces. La tierra sigue ahí.'],
-['recuerdos','Espejo de bronce ciego','Aguanta cuatro síntomas y vete','Refleja la pared que tienes detrás. A ti, no.'],
+['recuerdos','Espejo de bronce ciego','Ten cuatro síntomas y sal del hoyo','Refleja la pared que tienes detrás. A ti, no.'],
 ['recuerdos','Guante de lona','Cava siempre con manos y tela, cuatro turnos o más','Encontraste uno solo. Es de tu talla.'],
 ['recuerdos','Sello de cera partido','Rompe una vasija con la pala','Tú guardas una mitad y tu pareja guarda la otra.'],
-['recuerdos','Piedra de doltap','Vete con la lona llena','La pusiste a secar hace una semana. Sigue mojada.'],
-['recuerdos','Campanilla sin badajo','Pasa dos mensajes sin mandar sobre tu cuerpo y vuelve','Suena cuando cierras el cajón.']];
+['recuerdos','Piedra de doltap','Termina con seis piezas','La pusiste a secar hace una semana. Sigue mojada.'],
+['recuerdos','Campanilla sin badajo','Que te posean durante dos mensajes y vuelvas','Suena cuando cierras el cajón.']];
 
 /* ---------- las catorce zonas ----------
    foro, nombre, zona, suelo, peligro, textura, lo que más sale (piezas), restos que más salen, rumor, señal de cada capa */
@@ -189,7 +189,9 @@ function premios(E,u){var g=[],l=E.lona;if(!E.fin)return g;
 var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))},
 ETQ=/^\/t\d+(p\d+)?-((18|libre|privado|grupal|autoconclusivo|flashback|informativo|munecas)-)*fosa-/,
 tag=F.tema||ETQ.test(location.pathname)&&/\[[^\]]*Fosa/.test(document.title||'[Fosa'),
-ACC={cavar:'Cavar aquí',bajar:'Bajar',enterrar:'Volver a enterrar',tapar:'Tapar e irte'},MET={pala:'Pala',manos:'Manos y tela',sal:'Sal y talismán'},IC={sondeo:'a',excavar:'b',reglas:'c',registro:'d',premios:'e',c1:'f',c2:'g',c3:'h',cavar:'i',bajar:'j',enterrar:'k',tapar:'l',pala:'m',manos:'n',sal:'o',nombre:'p',cuerda:'q',tela:'r',pieza:'s',restos:'t',sintoma:'u',posesion:'v',h:'w',p:'x',r:'y',f:'z',t:'A',cu:'B',pl:'C',ca:'D',am:'E',es:'F',et:'G',va:'H',ve:'I',dongti:'J',marca:'K',pareja:'L',solo:'M',turno:'N',tope:'O',no:'P',muerte:'Q',editar:'R',entrega:'S',otro:'T',wones:'U',suelo:'V',peligro:'W',rumor:'X',lugar:'Y',aviso:'Z',doltap:'0',notocar:'1',activas:'2',espera:'3',lona:'4'};
+ACC={cavar:'Cavar aquí',bajar:'Bajar',enterrar:'Volver a enterrar',tapar:'Tapar e irte'},MET={pala:'Pala',manos:'Manos y tela',sal:'Sal y talismán'},
+/* la ayuda que sale debajo de cada botón */
+AYU={cavar:'Sigues cavando a la misma profundidad.',bajar:'Cavas más hondo: hay más piezas y más peligro. Después no puedes volver a subir.',enterrar:'Devuelves los últimos restos que salieron y el dongti baja 1.',tapar:'Se termina el tema y te llevas las piezas.',pala:'Sacas dos cosas juntas, pero lo delicado se rompe.',manos:'No rompes nada. Si tocas restos, el dongti sube 1.',sal:'En este turno el dongti no sube, salvo si te poseen. En el mensaje que sigue, tu pareja ve cosas que no están.',nombre:'Sirve si habla de otra vida.',cuerda:'Sirve si quiere bajar más.',tela:'Sirve si no suelta la pieza.'},IC={sondeo:'a',excavar:'b',reglas:'c',registro:'d',premios:'e',c1:'f',c2:'g',c3:'h',cavar:'i',bajar:'j',enterrar:'k',tapar:'l',pala:'m',manos:'n',sal:'o',nombre:'p',cuerda:'q',tela:'r',pieza:'s',restos:'t',sintoma:'u',posesion:'v',h:'w',p:'x',r:'y',f:'z',t:'A',cu:'B',pl:'C',ca:'D',am:'E',es:'F',et:'G',va:'H',ve:'I',dongti:'J',marca:'K',pareja:'L',solo:'M',turno:'N',tope:'O',no:'P',muerte:'Q',editar:'R',entrega:'S',otro:'T',wones:'U',suelo:'V',peligro:'W',rumor:'X',lugar:'Y',aviso:'Z',doltap:'0',notocar:'1',activas:'2',espera:'3',lona:'4'};
 if(tag)window.mokN=1; /* apaga búsquedas, cazas y hallazgos: lo lee el módulo de las apariciones */
 if(CSS!=='no'){if(document.readyState==='loading')document.write('<link rel="stylesheet" href="'+CSS+'">');else document.head.insertAdjacentHTML('beforeend','<link rel="stylesheet" href="'+CSS+'">')}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -229,7 +231,7 @@ function tema(){
   if(!arts[0])return;
   function antes(x,a){a.parentNode.insertBefore(x,a)}
   function despues(x,a){a.parentNode.insertBefore(x,a.nextSibling)}
-  if(!z)return antes(caja(fila('lugar','Esta no es una zona abandonada','Pide que muevan tu tema a una de las catorce zonas del evento.')),arts[0]);
+  if(!z)return antes(caja(fila('lugar','Esta no es una zona abandonada','Este evento solo funciona en catorce lugares. Pide que muevan tu tema a uno de ellos.')),arts[0]);
   arts.forEach(function(a){var e=$('.ep-nom a[href^="/u"]',a),u=e&&+(e.getAttribute('href').match(/\d+/)||[])[0],x=lee(a),k=ge.map(function(g){return g.u}).indexOf(u);
     if(!u||k<0&&ge.length>1)return;
     if(k<0){ge.push({u:u,n:e.textContent.trim()});k=ge.length-1}
@@ -237,47 +239,48 @@ function tema(){
     ult=k;if(/Última edición por/.test(a.textContent))ed++;
     ts.push(ts.length?{u:k,a:x.a,m:x.m}:{u:k,a:'cavar',m:'manos'});ar.push([a,ts.length])});
   var E=juega(id,z,ts),soy=ge.map(function(g){return g.u}).indexOf(yo),N=[ge[0]?ge[0].n:'',ge[1]?ge[1].n:'Tu pareja'],lo=[],ultima=arts[arts.length-1];
-  function medida(d,l){for(var s='',i=0;i<LONA;i++)s+='<s'+(l[i]?' title="'+esc(dijo(l[i]))+'">'+ic(l[i].t):'>')+'</s>';return'<div class="fo-gt"><b class="h">Dongti '+d+' de 5</b>'+marcas(d,5)+'<b class="h">Lona, '+cuantas(l.length)+'</b><div class="fo-ln">'+s+'</div></div>'}
+  function medida(d,l){for(var s='',i=0;i<LONA;i++)s+='<s'+(l[i]?' title="'+esc(dijo(l[i]))+'">'+ic(l[i].t):'>')+'</s>';return'<div class="fo-gt"><b class="h">Dongti '+d+' de 5</b>'+marcas(d,5)+'<b class="h">Piezas guardadas, '+l.length+' de '+LONA+'</b><div class="fo-ln">'+s+'</div></div>'}
   ar.forEach(function(q){var o=q[1]&&E.t[q[1]-1],h='',x=function(i,t,p,c){h+=fila(i,t,p,c)};
-    if(!q[1]&&!E.fin&&ts.length<TOPE)despues(caja(fila('turno','Este mensaje no cuenta como turno','Le toca a tu pareja.')),q[0]);
+    if(!q[1]&&!E.fin&&ts.length<TOPE)despues(caja(fila('turno','Este mensaje no cuenta como turno','Publicaste dos veces seguidas. Ahora le toca a tu pareja.')),q[0]);
     if(!o)return;
     if(o.senal)x('c'+(o.capa+1),CAPA[o.capa],o.senal);
     o.sale.forEach(function(s){
       if(s.q==='pieza'){if(lo.length<LONA)lo.push(s.p);x(s.p.t,P[s.p.t][0]+(s.p.r?', rot'+fin(s.p.t):''),s.p.x+(s.p.r?' Se partió con la pala.':'')+' Vale '+vale(s.p)+' wones.')}
-      else if(s.q==='restos')x(s.h[0],s.h[1],s.h[2]+(o.m==='manos'&&o.capa?' Los tocaste: sube 1.':''));
-      else if(s.q==='sintoma')x('sintoma',s.s[0],s.s[1]+(o.m==='sal'?' La sal evita que suba el dongti.':' Sube 1.'));
-      else x('posesion','Te poseyeron',s.x[1]+' Sube 1. En su mensaje, tu pareja elige cómo sacarte.','g')});
-    if(o.llena)x('lona','La lona está llena','La última pieza se queda en el hoyo.');
-    if(o.mueve)x('peligro','La tierra se movió','Se cerró un poco alrededor de ti. Sube 1.');
-    if(o.a==='tomado')x('posesion','Sigues así',o.pos,'g');
-    if(o.a==='soltar'){var v=VIA[o.libre||o.m];x(o.libre||(v?o.m:'espera'),v?v[0]:'No elegiste cómo sacarle',o.libre?v[1]+(o.d>o.d0?' Costó dos intentos. Sube 1.':' Lo lograste al primer intento.'):'No funcionó. Tu pareja sigue así un mensaje más.','g')}
-    if(o.entierra)x('enterrar','Volviste a enterrar','Devolviste esto: '+o.entierra[1].toLowerCase()+'. '+(o.d<o.d0?'Baja 1.':'El dongti ya estaba en 0.'));
-    if(o.alu)x('sal',o.alu[0],o.alu[1]+' Es por la sal de tu pareja. No sube.');
+      else if(s.q==='restos')x(s.h[0],s.h[1],s.h[2]+(o.m==='manos'&&o.capa?' Los tocaste con las manos y el dongti sube 1.':''));
+      else if(s.q==='sintoma')x('sintoma',s.s[0],s.s[1]+(o.m==='sal'?' Por la sal, el dongti no sube.':' El dongti sube 1.'));
+      else x('posesion','Te poseyeron',s.x[1]+' El dongti sube 1. En su mensaje, tu pareja elige cómo salvarte.','g')});
+    if(o.llena)x('lona','Ya no caben más piezas','La última se queda en el hoyo.');
+    if(o.mueve)x('peligro','La tierra se movió','Se cerró un poco alrededor de ti y el dongti sube 1.');
+    if(o.a==='tomado')x('posesion','Te siguen poseyendo',o.pos,'g');
+    if(o.a==='soltar'){var v=VIA[o.libre||o.m];x(o.libre||(v?o.m:'espera'),v?v[0]:'No elegiste cómo salvarle',o.libre?v[1]+(o.d>o.d0?' Costó dos intentos y el dongti sube 1.':' Lo lograste al primer intento.'):'No funcionó. Tu pareja sigue así un mensaje más.','g')}
+    if(o.entierra)x('enterrar','Volviste a enterrar','Devolviste esto: '+o.entierra[1].toLowerCase()+'. '+(o.d<o.d0?'El dongti baja 1.':'El dongti ya estaba en 0.'));
+    if(o.alu)x('sal',o.alu[0],o.alu[1]+' Lo ves por la sal que usó tu pareja. El dongti no sube.');
     if(o.sinsal)x('sal','Se acabó la sal','Ya se usó dos veces. Este turno fue con manos y tela.');
-    if(o.cierra){lo=E.lona;x('dongti','La tierra se cerró','Sales con la mitad de las piezas. Tú y tu pareja bajan 10 % de Cordura.','g')}
-    if(o.fin)x('tapar','Tapaste el hoyo','Te fuiste con '+cuantas(lo.length)+'.');
-    if(o.ve&&soy>-1)x('ve',soy===o.u?'Tu pareja vio un detalle':'Solo lo ves tú',soy===o.u?'Lo tiene en su pantalla. Pregúntale.':o.ve+' Decide si se lo cuentas.','g');
-    despues(ultima=caja('<div class="fo-tn"><b class="h">Turno</b><s class="fo-nu">'+o.k+'</s>'+ic('c'+(o.capa+1))+'<b class="h">'+CAPA[o.capa]+'</b></div><div><h4>'+esc(N[o.u])+'<small>'+(o.a==='soltar'?'Saca a su pareja':ACC[o.a]?ACC[o.a]+(MET[o.m]&&(o.a==='cavar'||o.a==='bajar')?', '+MET[o.m].toLowerCase():''):'')+'</small></h4>'+h+'</div>'+medida(o.d,lo.slice()),'tu'),q[0])});
+    if(o.cierra){lo=E.lona;x('dongti','La tierra se cerró','El dongti llegó a 5 y se acabó el tema. Sales con la mitad de las piezas, y tú y tu pareja bajan 10 % de Cordura.','g')}
+    if(o.fin)x('tapar','Tapaste el hoyo','Se terminó el tema. Te llevas '+cuantas(lo.length)+'.');
+    if(o.ve&&soy>-1)x('ve',soy===o.u?'Tu pareja leyó un detalle':'Solo lo lees tú',soy===o.u?'Le salió en su pantalla. Pregúntale en el rol qué vio.':o.ve+' Decide si se lo cuentas.','g');
+    despues(ultima=caja('<div class="fo-tn"><b class="h">Turno</b><s class="fo-nu">'+o.k+'</s>'+ic('c'+(o.capa+1))+'<b class="h">'+CAPA[o.capa]+'</b></div><div><h4>'+esc(N[o.u])+'<small>'+(o.a==='soltar'?'Salva a su pareja':ACC[o.a]?ACC[o.a]+(MET[o.m]&&(o.a==='cavar'||o.a==='bajar')?', '+MET[o.m].toLowerCase():''):'')+'</small></h4>'+h+'</div>'+medida(o.d,lo.slice()),'tu'),q[0])});
   antes(caja('<div class="fo-su2" style="--k:'+z[5]+'"></div><div><h3>'+z[1]+'</h3>'+z[2]+', peligro '+z[4]+' de 5. '+z[3]+'.<br>'+(E.fin?'La excavación terminó.':'Turno '+E.ult+' de '+TOPE+'. '+(E.pos?'Poseyeron a '+esc(N[E.pos.u])+'.':'Si cavas tú, tu pareja sujeta la cuerda.'))+'</div>'+medida(E.d,E.lona),'tu ca'),arts[0]);
   if(E.fin)return final();
   /* la caja para elegir, encima de la respuesta rápida */
   var e=editor(),mio=soy<0?1:soy,A='cavar',M='manos',c,s=!!E.pos;
   if(!yo||!e||soy<0&&ge.length>1)return;
-  if(ult===mio)c=caja(fila('espera','Le toca a tu pareja','Tu próximo turno empieza cuando publique.'));
-  else if(s&&E.pos.u===mio)c=caja(fila('posesion','Sigues sin mandar sobre tu cuerpo',E.pos.x[1]+' Roléalo. En este turno no eliges nada.'));
+  if(ult===mio)c=caja(fila('espera','Le toca a tu pareja','Espera a que publique. Después te toca a ti.'));
+  else if(s&&E.pos.u===mio)c=caja(fila('posesion','Te poseyeron',E.pos.x[1]+' Escríbelo en tu rol. En este turno no eliges nada: tu pareja tiene que salvarte.'));
   else{
     var bo=function(g,l,on){return'<div class="fo-ch" data-g="'+g+'">'+l.map(function(o){return'<button type="button" data-v="'+o[0]+'"'+(o[0]===on?' class="on"':'')+'>'+ic(o[0])+o[1]+'</button>'}).join('')+'</div>'},quedan=TOPE-ts.length;
     if(s){A='soltar';M='nombre'}
-    c=caja('<div><h3>'+(s?'Saca a tu pareja de ahí':'Tu turno')+'</h3>'+(s?'«'+E.pos.x[1]+'» Elige una forma y roléala.':(quedan===1?'Es el último turno. ':'Quedan '+quedan+' turnos. ')+'Elige, escribe tu rol y envía.')+(s?bo('m',Object.keys(VIA).map(function(k){return[k,VIA[k][0]]}),M):bo('a',Object.keys(ACC).filter(function(k){return(k!=='bajar'||E.capa<2)&&(k!=='enterrar'||E.hue)}).map(function(k){return[k,k==='bajar'?'Bajar a '+CAPA[E.capa+1]:ACC[k]]}),A)+bo('m',Object.keys(MET).filter(function(k){return k!=='sal'||E.sal[0]+E.sal[1]<2}).map(function(k){return[k,MET[k]]}),M))+'<p class="fo-ms2"></p></div>');
-    var pon=function(){e.pon(e.lee().replace(/\s*TURNO \|[^\n\[<]*\s*$/,'')+'\n\nTURNO | '+A+(/enterrar|tapar/.test(A)?'':' | '+M));$('.fo-ms2',c).textContent='Tu elección ya está al final de tu respuesta. Escribe tu rol encima de esa línea.'};
-    $$('button',c).forEach(function(b){b.onclick=function(){prende($$('button',b.parentNode),b);if(b.parentNode.dataset.g==='m')M=b.dataset.v;else{A=b.dataset.v;$('[data-g=m]',c).hidden=/enterrar|tapar/.test(A)}pon()}});
+    c=caja('<div><h3>'+(s?'Salva a tu pareja':'Tu turno')+'</h3>'+(s?'A tu pareja le pasa esto: «'+E.pos.x[1]+'» Elige una de estas tres formas y escríbela en tu rol.':(quedan===1?'Es el último turno. ':'Quedan '+quedan+' turnos. ')+'Primero elige, después escribe tu rol y envíalo.')+(s?bo('m',Object.keys(VIA).map(function(k){return[k,VIA[k][0]]}),M):bo('a',Object.keys(ACC).filter(function(k){return(k!=='bajar'||E.capa<2)&&(k!=='enterrar'||E.hue)}).map(function(k){return[k,k==='bajar'?'Bajar a '+CAPA[E.capa+1]:ACC[k]]}),A)+bo('m',Object.keys(MET).filter(function(k){return k!=='sal'||E.sal[0]+E.sal[1]<2}).map(function(k){return[k,MET[k]]}),M))+'<p class="fo-ay"></p><p class="fo-ms2"></p></div>');
+    var ayuda=function(){$('.fo-ay',c).textContent=AYU[A]?AYU[A]+(/enterrar|tapar/.test(A)?'':' '+AYU[M]):AYU[M]};ayuda();
+    var pon=function(){e.pon(e.lee().replace(/\s*TURNO \|[^\n\[<]*\s*$/,'')+'\n\nTURNO | '+A+(/enterrar|tapar/.test(A)?'':' | '+M));$('.fo-ms2',c).textContent='Listo: tu elección ya está al final de tu respuesta. Escribe tu rol encima de esa línea.'};
+    $$('button',c).forEach(function(b){b.onclick=function(){prende($$('button',b.parentNode),b);if(b.parentNode.dataset.g==='m')M=b.dataset.v;else{A=b.dataset.v;$('[data-g=m]',c).hidden=/enterrar|tapar/.test(A)}ayuda();pon()}});
     if(e.a.form)e.a.form.addEventListener('submit',function(){if(!/TURNO \|/.test(e.lee()))pon()},true)}
   antes(c,e.a.closest('#quickreply')||e.a.closest('form'));
   function final(){
     var g=[premios(E,0),premios(E,1)],l=E.lona,los=function(a,b,n){return a.filter(function(x){return b.indexOf(x)<0}).map(function(x){return x+' ('+n+')'})},
     todos=g[0].filter(function(x){return g[1].indexOf(x)>-1}).concat(los(g[0],g[1],N[0]),los(g[1],g[0],N[1])),
     lin='ENTREGA | '+N[0]+' + '+N[1]+' | '+z[1]+' | '+location.origin+location.pathname.replace(/^(\/t\d+-).*/,'$1')+' | '+junta(l.map(dijo))+' | '+(todos.join(', ')||'sin premios'),
-    t=caja(ic('entrega')+'<div><h3>'+(l.length?'Cobras '+E.wones+' wones':'Te fuiste con la lona vacía')+'</h3>'+(l.length?junta(l.map(dijo))+'. Tu pareja cobra lo mismo.':'La capataz solo paga por piezas.')+'<div class="fo-gn">'+(soy>-1?g[soy]:todos).map(function(x){return premio(x)}).join('')+'</div>'+(l.length?'<div class="fo-bo"><a class="fo-b" href="/t'+ACT+'-">Llevar las piezas a la capataz</a><button type="button" class="fo-b s">Copiar la entrega</button></div><p class="fo-ms2">Lo publicas tú o tu pareja, una sola vez.</p>':'')+(+ud.user_level>0?'<small>Solo lo ve el staff: '+(ed?ed+' mensajes editados, revisa si cambiaron su turno.':'ningún mensaje editado.')+(E.fin==='cierra'?' Falta bajar 10 % de Cordura a los dos.':'')+'</small>':'')+'</div>','fi');
+    t=caja(ic('entrega')+'<div><h3>'+(l.length?'Cobras '+E.wones+' wones':'No sacaste piezas')+'</h3>'+(l.length?junta(l.map(dijo))+'. Tu pareja cobra lo mismo.':'Esta vez no cobras: la capataz solo paga por piezas.')+'<div class="fo-gn">'+(soy>-1?g[soy]:todos).map(function(x){return premio(x)}).join('')+'</div>'+(l.length?'<div class="fo-bo"><a class="fo-b" href="/t'+ACT+'-">Llevar las piezas a la capataz</a><button type="button" class="fo-b s">Copiar la entrega</button></div><p class="fo-ms2">Toca el botón rojo y envía lo que sale escrito. Lo hace uno solo de los dos.</p>':'')+(+ud.user_level>0?'<small>Solo lo ve el staff: '+(ed?ed+' mensajes editados, revisa si cambiaron su turno.':'ningún mensaje editado.')+(E.fin==='cierra'?' Falta bajar 10 % de Cordura a los dos.':'')+'</small>':'')+'</div>','fi');
     despues(t,ultima);if(!l.length)return;
     $('a.fo-b',t).onclick=function(){guarda('fosa-e',lin)};$('button',t).onclick=function(){copia(lin,$('.fo-ms2',t))}}
 }
@@ -295,17 +298,16 @@ function libro(){var k='fosa-r'+ACT,g={},paso=0,ult=0,aqui=+(location.pathname.m
     (function otra(){if(!c.length)return;var n=c.shift();fetch('/t'+ACT+(n?'p'+n:'')+'-').then(function(r){return r.text()}).then(function(t){var d=new DOMParser().parseFromString(t,'text/html');if($('article.ep',d))mira(d,n);f();setTimeout(otra,1500)}).catch(f)})()}}}
 function pagina(c){
   var ud=window._userdata||{},jefe=+ud.user_level>0,zi=8,ca=0,me='manos',zl=$('.fo-zl',c),ct=$('.fo-ct',c),mr=$('.fo-mr',c),
-  QUE={pala:'Haces ruido y sacas dos cosas por turno.',manos:'Vas lento y todo sale entero.',sal:'La tierra se queda quieta. Tu pareja alucina después.'},
-  AVI=['Poco riesgo. Pocas piezas.','Ya salen piezas. También huesos y síntomas.','Las piezas valen el doble. Aquí te pueden poseer.'];
+  AVI=['Hay poco peligro y salen pocas piezas.','Salen más piezas, pero también síntomas.','Las piezas valen el doble. Aquí te pueden poseer.'];
   /* Mesa de Sondeo */
   zl.innerHTML=Z.map(function(z,i){return'<button type="button" data-v="'+i+'"><b>'+z[1]+'</b><small>'+z[2]+'</small>'+marcas(z[4],5)+'</button>'}).join('');
   ct.innerHTML=CAPA.map(function(n,i){return'<button type="button" data-v="'+i+'"><span>'+ic('c'+(i+1))+n+'</span></button>'}).join('')+'<i></i>';
-  mr.innerHTML='<div></div><div class="fo-ch">'+Object.keys(MET).map(function(k){return'<button type="button" data-v="'+k+'">'+ic(k)+MET[k]+'</button>'}).join('')+'</div><p></p><div class="fo-bo"><button type="button" class="fo-b">Inscribirme aquí</button><a class="fo-b s">Rolea aquí</a></div>';
+  mr.innerHTML='<div></div><div class="fo-ch">'+Object.keys(MET).map(function(k){return'<button type="button" data-v="'+k+'">'+ic(k)+MET[k]+'</button>'}).join('')+'</div><p></p><div class="fo-bo"><button type="button" class="fo-b">Inscribirme en este lugar</button><a class="fo-b s">Rolea aquí</a></div>';
   function mesa(){var z=Z[zi],s=SALE[ca],pi=s[0]+(ca&&z[4]>3?8:0),si=s[2]-(ca>1?z[4]*4-2+(z[4]>3?4:0):0),B=[['pieza','Piezas',pi],['restos','Restos',s[1]],['sintoma','Síntomas',si],['posesion','Posesión',100-pi-s[1]-si]].filter(function(b){return b[2]});
     c.style.setProperty('--k',z[5]);ct.style.setProperty('--c',ca);
     prende($$('button',zl),$('[data-v="'+zi+'"]',zl));prende($$('button',ct),$('[data-v="'+ca+'"]',ct));prende($$('.fo-ch button',mr),$('[data-v='+me+']',mr));
     mr.firstChild.innerHTML='<h4>'+z[1]+marcas(z[4],5)+'</h4><div class="fo-g2">'+fila('suelo','Suelo',z[3])+fila(z[6].split(' ')[0],'Sale más',z[6].split(' ').map(function(t){return P[t][0]}).join(', '))+'</div>'+fila('rumor','Rumor',z[8])+fila('c'+(ca+1),CAPA[ca],z[9][ca]+' '+AVI[ca],'g')+'<div class="fo-ba">'+B.map(function(b){return'<div style="flex:'+b[2]+'" class="'+b[0]+'">'+ic(b[0])+'<s>'+b[2]+' %</s>'+b[1]+'</div>'}).join('')+'</div>';
-    $('p',mr).textContent=QUE[me];$('a',mr).href='/f'+z[0]+'-'+llano(z[1]).replace(/ /g,'-');$('.fo-zn',c).textContent=z[1]+', '+z[2];codigo()}
+    $('p',mr).textContent=AYU[me];$('a',mr).href='/f'+z[0]+'-'+llano(z[1]).replace(/ /g,'-');$('.fo-zn',c).textContent=z[1]+', '+z[2];codigo()}
   $$('button',zl).forEach(function(b){b.onclick=function(){zi=+b.dataset.v;mesa()}});
   $$('button',ct).forEach(function(b){b.onclick=function(){ca=+b.dataset.v;mesa()}});
   $$('.fo-ch button',mr).forEach(function(b){b.onclick=function(){me=b.dataset.v;mesa()}});
@@ -318,8 +320,8 @@ function pagina(c){
   function falta(){var u=v('u');if(!v('a'))return'Falta el nombre de tu personaje.';
     if(q==='SOLO')return R.solo.some(function(y){return mismo(y.p[1],v('a'))})?'Ya estás en la lista de espera.':'';
     if(!v('b')||mismo(v('a'),v('b')))return'Falta el nombre de tu pareja.';
-    if(!numero(u)||u.indexOf('//'+location.host+'/')<0)return'Pega el enlace completo de tu tema en este foro.';
-    if(q==='ENTREGA')return piezas(v('p')).length?'':'Escribe las piezas como salen en tu última tarjeta.';
+    if(!numero(u)||u.indexOf('//'+location.host+'/')<0)return'Falta el enlace de tu tema. Ábrelo, copia la dirección completa y pégala aquí.';
+    if(q==='ENTREGA')return piezas(v('p')).length?'':'Faltan las piezas. Cópialas de la última tarjeta de tu tema.';
     if(!ETQ.test(u.replace(/^https?:\/\/[^\/]+/,'')))return'Ese enlace no tiene la etiqueta «Fosa». Edita el primer mensaje de tu tema, márcala y copia el enlace otra vez.';
     return R.par.some(function(y){return numero(y.u)===numero(u)})?'Ese tema ya está inscrito.':''}
   function modo(b){q=b.dataset.v;prende($$('.fo-ch button',f),b);$$('[data-q]',f).forEach(function(x){x.hidden=x.dataset.q.indexOf(q)<0});codigo()}
@@ -331,16 +333,16 @@ function pagina(c){
   modo($('.fo-ch button',f));mesa();
   /* entrega que viene de un tema */
   var lleva=guarda('fosa-e');
-  if(/^ENTREGA \| /.test(lleva)){var w=caja(fila('entrega','Traes una entrega lista',esc(lleva.split(' | ')[4]))+'<div class="fo-bo"><button type="button" class="fo-b">Escribir la entrega</button><button type="button" class="fo-b s">Descartar</button></div><p class="fo-ms2"></p>','ll');
+  if(/^ENTREGA \| /.test(lleva)){var w=caja(fila('entrega','Tu entrega ya está lista. Toca el botón rojo y envíala',esc(lleva.split(' | ')[4]))+'<div class="fo-bo"><button type="button" class="fo-b">Escribir la entrega</button><button type="button" class="fo-b s">Descartar</button></div><p class="fo-ms2"></p>','ll');
     $$('button',w)[0].onclick=function(){escribe(lleva,$('.fo-ms2',w));guarda('fosa-e','')};$$('button',w)[1].onclick=function(){w.remove();guarda('fosa-e','')};f.parentNode.parentNode.insertBefore(w,f.parentNode)}
   /* las respuestas se convierten en tarjetas */
   function tarjeta(d){var x=nombres(d.p[1]),z=zona(d.p[2]),y=esc(x[0])+(x[1]?' y '+esc(x[1]):''),h='',i;
-    if(d.q==='SOLO'){i='solo';h='Buscas pareja para '+esc(d.p[2]||'cualquier zona')+'. A la semana, la administración te avisa aquí mismo.'}
+    if(d.q==='SOLO'){i='solo';h='Esperas pareja para ir a '+esc(d.p[2]||'cualquier lugar')+'. En una semana, la administración te dice aquí con quién vas.'}
     else if(!x[1])return null;
-    else if(d.q==='UNIDOS'){i='cuerda';h='Ya tienes pareja. Elige una zona, abre el tema con la etiqueta «Fosa» e inscríbete.'}
+    else if(d.q==='UNIDOS'){i='cuerda';h='Ya tienes pareja. Elige un lugar con ella, abre el tema ahí con la etiqueta «Fosa» e inscríbelo aquí.'}
     else if(!z)return null;
-    else if(d.q==='PAREJA'){i='pareja';h='Zona: '+z[1]+', '+z[2]+'. Peligro '+z[4]+' de 5.'}
-    else{var l=piezas(d.p[4]);i='entrega';h=cuantas(l.length)+' de '+z[1]+': '+esc(junta(l.map(dijo)))+'. Cobras '+suma(l)+' wones, y tu pareja lo mismo.<br><em>«'+(l.length<3?'Esto sirve para una esquina.':l.length<5?'Con esto levanto un muro. No preguntes cuál.':'Hoy no se me mueve ninguna casa.')+'»</em><div class="fo-gn" data-e="'+esc(d.k||'')+'">'+(d.p[5]||'').split(',').filter(function(x){return!/manos de|tres hoyos/i.test(x)}).map(function(x){return premio(x.trim())}).join('')+'</div>'}
+    else if(d.q==='PAREJA'){i='pareja';h='Tema inscrito en '+z[1]+', '+z[2]+'. Peligro '+z[4]+' de 5.'}
+    else{var l=piezas(d.p[4]);i='entrega';h='Entregaste '+cuantas(l.length)+' de '+z[1]+': '+esc(junta(l.map(dijo)))+'. Cobras '+suma(l)+' wones, y tu pareja lo mismo.<br><em>«'+(l.length<3?'Esto sirve para una esquina.':l.length<5?'Con esto levanto un muro. No preguntes cuál.':'Hoy no se me mueve ninguna casa.')+'»</em><div class="fo-gn" data-e="'+esc(d.k||'')+'">'+(d.p[5]||'').split(',').filter(function(x){return!/manos de|tres hoyos/i.test(x)}).map(function(x){return premio(x.trim())}).join('')+'</div>'}
     return caja(ic(i)+'<div><h4>'+y+'</h4>'+h+'</div>'+(numero(d.u)?'<a class="fo-b" href="'+esc(d.u)+'">Ver el tema</a>':''),'re')}
   var L=libro();
   $$('article.ep').forEach(function(p){var k=$('.content',p),hay=0;if(!k||$('.fosa',p))return;var rol=0,l=lineas(k).map(function(d){var x=linea(d),t;if(x){x.k=p.id;t=tarjeta(x)}if(t)hay=1;else if(d.textContent.trim()||$('img',d))rol=1;return t||d});if(!hay)return;if(!rol)p.classList.add('fo-u');k.innerHTML='';l.forEach(function(d){if(d.className||d.textContent.trim()||$('img',d))k.appendChild(d)})});
@@ -357,20 +359,21 @@ function pagina(c){
       /* la condecoración y Tres hoyos dependen de todas tus entregas */
       n.forEach(function(w){var q=por[llano(w)]=por[llano(w)]||{n:0,z:{}},a=q.n,b=Object.keys(q.z).length;q.n+=x.l.length;if(x.l.length)q.z[x.p[2]]=1;
         [a<3&&q.n>2&&'Manos de tierra',b<3&&Object.keys(q.z).length>2&&'Tres hoyos'].forEach(function(y){if(y)$$('.fo-gn[data-e="'+x.k+'"]').forEach(function(g){var id=llano(y+w);if(!$('[data-g="'+id+'"]',g))g.insertAdjacentHTML('afterbegin',premio(y+' ('+w+')',id))})})})});
-    R={par:par,solo:solo};var hay=par.length+solo.length+uni.length+ent.length;
+    R={par:par,solo:solo};var hay=par.length+solo.length+uni.length+ent.length,tem=par.concat(ent.filter(function(x){return!par.some(function(y){return numero(y.u)===numero(x.u)})}));
     $$('.au',c).forEach(function(x){x.remove()});$$('.ej',c).forEach(function(x){x.hidden=!!hay});
     function pon(s,l,f,no){if(hay)$(s,c).insertAdjacentHTML('afterbegin',l.map(f).join('')||'<li class="au">'+no+'</li>')}
     function y2(x){return esc(nombres(x.p[1]).join(' y '))}
-    pon('.fo-ac',uni.concat(par.slice().reverse()),function(x){var e=ent.filter(function(y){return numero(y.u)===numero(x.u)})[0];return'<li class="au"><b>'+y2(x)+'</b>'+(x.q==='UNIDOS'?'Pareja asignada, sin zona':esc(x.p[2])+', '+(e?cuantas(e.l.length):'cavando')+' <a href="'+esc(x.u)+'">Ver el tema</a>')+'</li>'},'Todavía no hay parejas inscritas.');
-    pon('.fo-sl',solo,function(x){return'<li class="au" data-n="'+esc(x.p[1])+'"><b>'+esc(x.p[1])+'</b>'+(zona(x.p[2])?'Prefiere '+esc(x.p[2]):'Cualquier zona')+'</li>'},'No hay personajes esperando.');
-    pon('.fo-ar',ent.slice().reverse(),function(x){return'<li class="au"><b>'+esc(junta(x.l.map(dijo))||'Lona vacía')+'</b>'+y2(x)+', '+esc(x.p[2])+'</li>'},'Todavía no hay entregas.');
-    if(!hay)tot=4;$('.fo-nu',c).textContent=tot;c.style.setProperty('--lleva',Math.min(1,tot/METAS[2]));
-    $('.fo-av',c).innerHTML=METAS.map(function(m,i){var si=tot>=m;return'<li'+(si?' class="on"':'')+'>'+ic('aviso')+'<b>'+(si||jefe?AVISOS[i][0]:'Aviso para la isla')+'</b>'+(si||jefe?AVISOS[i][1]:'Sale al juntar '+m+' piezas entre todos.')+(jefe?'<button type="button" class="fo-b s">Copiar para publicar a las '+m+'</button><small class="fo-ms2"></small>':'')+'</li>'}).join('');
+    pon('.fo-ac',tem.reverse(),function(x){var e=ent.filter(function(y){return numero(y.u)===numero(x.u)})[0];return'<li class="au"><b>'+y2(x)+'</b><span>'+esc(x.p[2])+'</span><em'+(e?' class="on">Entregó '+cuantas(e.l.length):'>Cavando')+'</em><a class="fo-b s" href="'+esc(x.u)+'">Ver el tema</a></li>'},'Todavía no hay temas inscritos.');
+    pon('.fo-sl',solo,function(x){return'<li class="au" data-n="'+esc(x.p[1])+'"><b>'+esc(x.p[1])+'</b><span>'+(x.p[2]&&!/cualquier/i.test(x.p[2])?'Quiere ir a '+esc(x.p[2]):'Va a cualquier lugar')+'</span></li>'},'Ahora no hay personajes esperando.');
+    $('.fo-un',c).hidden=!uni.length;pon('.fo-un ul',uni,function(x){return'<li class="au"><b>'+y2(x)+'</b></li>'},'');
+    $$('.fo-ca h4 s',c).forEach(function(x,i){x.textContent=[tem,solo][i].length});
+    $('.fo-nu',c).textContent=tot;c.style.setProperty('--lleva',tot?Math.min(1,.1+tot/METAS[2]):0);
+    $('.fo-av',c).innerHTML=METAS.map(function(m,i){var si=tot>=m;return'<li'+(si?' class="on"':'')+'>'+ic('aviso')+'<b>'+(si||jefe?AVISOS[i][0]:'Aviso para la isla')+'</b>'+(si||jefe?AVISOS[i][1]:'Se publica al juntar '+m+' piezas.')+(jefe?'<button type="button" class="fo-b s">Copiar aviso de las '+m+'</button><small class="fo-ms2"></small>':'')+'</li>'}).join('');
     $$('.fo-av button',c).forEach(function(b,i){b.onclick=function(){copia(AVISOS[i].join('\n\n'),b.nextSibling)}});
     if(!jefe)return;
-    var st=$('.fo-st',c);une=[];st.innerHTML='<small>Solo lo ve el staff: toca a dos personajes y únelos. Para borrar una inscripción, borra su respuesta.</small><button type="button" class="fo-b s">Unir a estos dos</button><small class="fo-ms2"></small>';
+    var st=$('.fo-st',c);une=[];st.innerHTML='<b class="h">Solo para el staff</b><small>Toca dos nombres de la lista y después el botón. Se escribe un mensaje que los une: envíalo. Para borrar una inscripción, borra su respuesta.</small><button type="button" class="fo-b">Unir a estos dos</button><small class="fo-ms2"></small>';
     $$('.fo-sl [data-n]',c).forEach(function(l){l.onclick=function(){var i=une.indexOf(l);if(i>-1)une.splice(i,1);else une=une.slice(-1).concat(l);$$('.fo-sl li',c).forEach(function(x){x.classList.toggle('on',une.indexOf(x)>-1)})}});
-    $('button',st).onclick=function(){if(une.length<2)$('.fo-ms2',st).textContent='Toca primero a dos personajes.';else escribe('UNIDOS | '+une[0].dataset.n+' + '+une[1].dataset.n,$('.fo-ms2',st))}}
+    $('button',st).onclick=function(){if(une.length<2)$('.fo-ms2',st).textContent='Primero toca dos nombres de la lista.';else escribe('UNIDOS | '+une[0].dataset.n+' + '+une[1].dataset.n,$('.fo-ms2',st))}}
   registro();if(ACT)L.sigue(registro)}
 
 function empieza(){var c=$('.fosa');if(c){ACT=F.act||numero(location.pathname);guarda('fosa-n',ACT);pagina(c)}
