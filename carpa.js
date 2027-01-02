@@ -6,7 +6,7 @@
 if(window.carpaYa)return;window.carpaYa=1;
 /* ---------- lo que se cambia al publicar ---------- */
 var F=window.CARPA||{},
-ACT=F.act||0, /* número del tema del evento */
+ACT=F.act||153, /* número del tema del evento (153 es la plantilla) */
 ZONA=F.zona||33, /* foro donde se abren los temas: Observatorio Byeolbit */
 IMG=F.img||'https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes2@076db3b14b/',
 CSS=F.css||(document.currentScript?document.currentScript.src.replace('carpa.js','carpa.css'):'no'), /* la hoja va al lado de este archivo */

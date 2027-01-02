@@ -137,7 +137,8 @@ body :is(.carpa,.cm-t) .cm-ch .on{background:var(--rubor);color:var(--cr)}
 .carpa label{display:block;font:700 10px/1.3 Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--su)}
 .carpa input[type=text]{display:block;width:100%;height:32px;margin:3px 0 0;padding:0 10px;border:0;border-radius:0;background:var(--ve);font:13px/32px Arial,sans-serif;letter-spacing:0;text-transform:none;color:var(--littera);outline-offset:0}
 .carpa input::placeholder{color:var(--su);opacity:.85}
-.cm-cd,.carpa code{background:#1b1918;font:12px/1.5 Consolas,Menlo,monospace;color:#e4e1de;user-select:all}
+.cm-cd,.carpa code{background:color-mix(in srgb,var(--littera) 14%,transparent);font:12px/1.5 Consolas,Menlo,monospace;color:var(--littera);user-select:all}
+.abyssus :is(.cm-cd,.carpa code){background:#1b1918}
 .cm-cd{margin-top:4px;padding:9px 12px;overflow-wrap:anywhere}
 .carpa code{padding:4px 9px}
 .cm-bo{display:flex;flex-wrap:wrap;gap:8px}
