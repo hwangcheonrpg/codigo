@@ -121,7 +121,8 @@ if(F.ver)return F.ver({noche:noche,premios:premios,suceso:suceso,SU:SU,FR:FR,ACC
 /* ---------- ayudantes ---------- */
 var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))},
 ETQ=/^\/t\d+(p\d+)?-((18|libre|privado|grupal|autoconclusivo|flashback|informativo|munecas|fosa)-)*carpa-/,
-tag=F.tema||ETQ.test(location.pathname),
+/* la etiqueta se lee de og:title: un tema que solo se llame «Carpa» no cuenta */
+tag=F.tema||ETQ.test(location.pathname)&&/\[[^\]]*Carpa/.test(($('meta[property="og:title"]')||{content:'[Carpa'}).content),
 ud=window._userdata||{},entro=Date.now(),quieto=guarda('carpa-v')==='1',
 /* íconos de la fuente carpa (game-icons.net) */
 IC={callar:'h',farol:'i',mano:'j',h0:'k',h1:'l',h2:'m',h3:'n',h4:'o',c:'p',f:'q',m:'r',cordura:'s',pareja:'t',solo:'u',dosis:'v',malo:'w',vista:'x',aviso:'y',niebla:'N',bien:'H',mal:'I',espera:'G',mochila:'c',lugar:'K',registro:'f',premios:'g',gana:'C'};
