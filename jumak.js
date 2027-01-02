@@ -9,7 +9,7 @@ if(window.jumak)return;window.jumak=1;
 var TOPE=3,   /* mensajes al día por personaje */
     MIN=50,   /* palabras por mensaje */
     TRAGOS=5, /* tragos para que llegue la última clienta */
-    SUELDO=10000, MEDIAS=500, MAL=2000; /* wones: sueldo de la noche, lo que cuesta un trago a medias y lo que cuesta una ofensa */
+    SUELDO=10000, MAL=1000; /* wones: sueldo de la noche y lo que cuesta cada ofensa. Un trago a medias no quita nada */
 
 /* ---------- clientes ----------
    nombre, cómo se ve, [versión A], [versión B]
@@ -181,7 +181,7 @@ function foto(c,n){return IMG+c+'-'+n+'.svg'}
 function dos(n){return(n<10?'0':'')+n}
 function miles(n){return String(n).replace(/\B(?=(\d{3})+$)/g,'.')+' wones'}
 /* lo que te queda del sueldo */
-function sueldo(e){return e.o&ATRAPADO?0:Math.max(0,SUELDO-MEDIAS*(e.y+(e.o&DEUDA?1:0))-MAL*(e.z+(e.o&RODILLAS?1:0)))}
+function sueldo(e){return Math.max(0,SUELDO-MAL*(e.z+(e.o&RODILLAS||e.o&ATRAPADO&&e.s>=TRAGOS?1:0)))}
 
 /* ---------- lo que se guarda de cada personaje ----------
    k qué hizo (i inicia, t sirve, b bebe lo del cliente, u último trago) p minuto v cliente (-1 si no hay, 40 a 42 el último)
@@ -312,17 +312,17 @@ function cuento(r){
   t.t='<p class="jmk-q">'+formula(m)+'</p><p>';
   if(c.f){
     t.t+=j.t===2?'Se lo toma todo, se saca la llave del cuello y te la da. Ya es de día y la puerta está abierta.':j.t?'Te equivocaste en '+FALLA[j.m]+'. Se toma la mitad y te abre la puerta de mala gana.':f.o&RODILLAS?'Te equivocaste y te hace tomarte el trago entero. Sales gateando, pero sales.':'Te equivocaste y te hace tomarte el trago entero. Te desmayas y, cuando despiertas, la puerta está cerrada por fuera.';
-    t.p=(j.t===2?'':j.t?'Pierdes '+miles(MEDIAS)+'. ':f.o&RODILLAS?'Pierdes '+miles(MAL)+'. ':'')+(f.o&ATRAPADO?'Te quedas dentro del bar y no cobras.':'Terminaste tu turno y cobras '+miles(sueldo(f))+'.');
+    t.p=(j.t?'':'Pierdes '+miles(MAL)+'. ')+(f.o&ATRAPADO?'Te quedas dentro del bar.':'Terminaste tu turno y cobras '+miles(sueldo(f))+'.');
   }else if(j.t===2){
     it=Math.floor((r.cara-1)/3)%3;if(it===1&&!e.n)it=0;
     t.t+='<b>'+QUE[j.q].replace('@',/^La /.test(c.n)?'a':'o')+'.</b> Se lo toma todo y te cuenta su historia. '+c.d[6];
     t.p=PROPINA[f.q===5?0:f.o&MONEDA&&it===2?2:1]+(f.r%2===0&&baja?' También se te pasa por hacer dos tragos perfectos seguidos.':'');
   }else if(j.t){
     t.t+='Te equivocaste en '+FALLA[j.m]+'. '+(f.q?EXIGE[f.q]:'Le das tu moneda de la suerte y se va tranquilo.');
-    t.p='Pierdes '+miles(MEDIAS)+'. '+(f.q?EFECTO[f.q]:'');
+    t.p='No pierdes wones. '+(f.q?EFECTO[f.q]:'');
   }else{
     t.t+=OFENSA[j.c]+' Te obliga a tomarte el trago que le hiciste mal.';
-    t.p=f.o&ATRAPADO?'Te caes detrás de la barra y el bar cierra contigo adentro. Te quedas sin sueldo.':'Pierdes '+miles(MAL)+' y te emborrachas: ahora '+(f.n>2?'estás a punto de caer':'tienes '+ESTADO[f.n].toLowerCase())+'. Este trago no cuenta.';
+    t.p=f.o&ATRAPADO?'Pierdes '+miles(MAL)+', te caes detrás de la barra y el bar cierra contigo adentro.':'Pierdes '+miles(MAL)+' y te emborrachas: ahora '+(f.n>2?'estás a punto de caer':'tienes '+ESTADO[f.n].toLowerCase())+'. Este trago no cuenta.';
   }
   t.t+='</p>';if(f.j)t.p+=' Antes de irse te prepara un vaso.';
   return t;
@@ -361,12 +361,12 @@ function pinta(){
   if(k==='i'){
     im=foto('sala','delantal');
     if(e.p){h.textContent='Te quedaste dentro del bar';tx='<p>Despiertas detrás de la barra y el bar vuelve a abrir. Tienes un segundo turno, y es el último. Empiezas de cero: sin mareo y con '+miles(SUELDO)+' de sueldo.</p><p><b>Qué escribir:</b> cómo despiertas y cómo te pones a trabajar otra vez.</p>'}
-    else{h.textContent='Tu turno empieza';tx='<p>Hoy tu personaje trabaja en el bar. Le pagan '+miles(SUELDO)+' por la noche y no le explicaron nada más.</p><p><b>Qué escribir:</b> cómo llegó al bar y cómo se pone detrás de la barra. Tú eliges el motivo: necesita dinero, le hace un favor a un amigo o se equivocó de puerta.</p>'}
+    else{h.textContent='Tu turno empieza';tx='<p>Hoy tu personaje trabaja en el bar. Le pagan '+miles(SUELDO)+' por la noche y no le explicaron nada más.</p><p><b>Qué escribir:</b> cómo llegó al bar y cómo se pone detrás de la barra. Tú eliges el motivo: necesita dinero, le hace un favor a un amigo o se equivocó de puerta.</p><p>Todavía no eliges nada de la estantería. Cuando publiques, llega tu primer cliente con sus tres pistas.</p>'}
   }else if(k==='b'){
     d=cliente(e.v);im=foto('gente',d.i);b0=d.i;h.textContent=d.n;tx='<p class="jmk-di">'+OBLIGA[d.d[0]][azar(e,21,2)]+'</p><p><b>Qué escribir:</b> cómo te lo tomas. No eliges nada de la estantería. Cuando publicas, el dado dice qué tenía el vaso y qué te pasa.</p>';
   }else if(k){
     d=detalles(e);im=foto('gente',d.c.i);b0=d.c.i;h.textContent=d.c.n;
-    tx='<p>'+d.c.l+'</p><ul>'+(d.c.f?pista('Qué te pide','Elige la botella y el frasco','«'+limpia(d.pide)+'»'):pista('Cómo se siente','Elige la botella','«'+limpia(d.siente)+'»')+pista('Qué te pide','Elige el frasco','«'+limpia(d.pide)+'»'))+pista('Qué ves en '+(/^La /.test(d.c.n)?'ella':'él'),'Elige cómo servir',d.ve.map(function(x){return'<p>'+limpia(x)+'</p>'}).join(''))+'</ul>';
+    tx='<p>'+d.c.l+'</p><p class="jmk-ad">Adivina qué trago necesita. Lee sus pistas y busca en la estantería la respuesta de cada una.</p><ul>'+(d.c.f?pista('Qué te pide','Elige la botella y el frasco','«'+limpia(d.pide)+'»'):pista('Cómo se siente','Elige la botella','«'+limpia(d.siente)+'»')+pista('Qué te pide','Elige el frasco','«'+limpia(d.pide)+'»'))+pista('Qué ves en '+(/^La /.test(d.c.n)?'ella':'él'),'Elige cómo servir',d.ve.map(function(x){return'<p>'+limpia(x)+'</p>'}).join(''))+'</ul>';
     a=[];
     if(d.c.f)a.push('Busca en tus mensajes qué usaste en cada trago. Cuentan los perfectos y los que salieron a medias.');
     if(d.falsos)a.push((d.falsos>2?'Tres de las cosas que ves son mentira':d.falsos>1?'Dos de las cosas que ves son mentira':'Una de las cosas que ves es mentira')+', por el mareo. La mentira siempre habla de una sombra o de un reflejo.');
@@ -374,7 +374,7 @@ function pinta(){
     if(e.q===5)a.push('El papel de la propina dice: «'+QUE[d.c.d[0]].replace('@',/^La /.test(d.c.n)?'a':'o')+'».');
     if(a.length)tx+='<p class="jmk-oj">'+a.join(' ')+'</p>';
   }else if(e.o&CERRO){im=foto('premio','llave-del-ogyeong');h.textContent='Terminaste tu turno';tx='<p>Sales del bar con la llave en la mano. Ya es de día.</p><p>Te quedaron <b>'+miles(sueldo(e))+'</b> de sueldo.</p>'}
-  else if(e.o&ATRAPADO){im=foto('premio','personal-de-planta');h.textContent='Te quedaste dentro del bar';tx='<p>La puerta ya no se abre para ti y no cobras el sueldo.</p>'}
+  else if(e.o&ATRAPADO){im=foto('premio','personal-de-planta');h.textContent='Te quedaste dentro del bar';tx='<p>La puerta ya no se abre para ti y el evento termina aquí.</p><p>Te quedaron <b>'+miles(sueldo(e))+'</b> de sueldo.</p>'}
   else{im=foto('sala','delantal');h.textContent='El dado no salió';tx='<p>Tu último mensaje se publicó sin dado. Avísale a la administración para que lo arregle.</p>'}
   q.innerHTML=tx;$('.jmk-fi img',t).src=im;$('.jmk-fi img',t).style.backgroundImage='url('+foto('fondo',b0)+')';t.classList.toggle('obj',/sala|premio/.test(im));
   $('.jmk-da',t).innerHTML=e.p&&k&&k!=='i'?'<span>'+(k==='u'?'Último cliente':'Trago <b>'+Math.min(TRAGOS,e.s+(k==='t'?1:0))+'</b> de '+TRAGOS)+'</span><span>'+miles(sueldo(e))+'</span><span>'+ESTADO[e.n]+luces(e.n)+'</span>'+(e.o&MONEDA?'<span>Moneda de la suerte</span>':''):'';
@@ -388,7 +388,7 @@ function pinta(){
   $('.jmk-pu',caja).hidden=!k;b.disabled=!!no;$('.jmk-pu textarea',caja).disabled=!+yo.session_logged_in;
   avisa(no);mezclador();
   var g=premia(e);$$('.jmk-pr li',caja).forEach(function(li){li.classList.toggle('on',g.indexOf(li)>-1)});
-  $('.jmk-pide',caja).disabled=!g.length&&!(e.o&CERRO);bitacora();
+  $('.jmk-pide',caja).disabled=!(e.o&CERRO)&&!(e.o&ATRAPADO&&e.o&SEGUNDO);bitacora();
 }
 /* las botellas cambian de lugar */
 function orden(e,k){var l=$$('.jmk-re[data-i="0"] button',caja),m=(k==='t'||k==='u')&&e.q===2;l.forEach(function(b,i){b.style.order=m?(i*3+1+azar(e,31,10))%10:''})}
@@ -416,7 +416,7 @@ function fila(id){
   return'<li class="'+(e.o&CERRO?'sa':e.o&ATRAPADO?'at':'')+'"><b>'+esc(g.n)+'</b><span>Trago '+e.s+' de '+TRAGOS+'</span><span>'+miles(sueldo(e))+'</span><span>'+ESTADO[e.n]+luces(e.n)+'</span><em>'+situa(e)+'</em>'+(g.m?'<a href="/t'+tema+(g.g?'p'+g.g:'')+'-#'+g.m+'">Último trago</a>':'<a></a>')+(p.length?'<small>Ganó: '+esc(p.join(', '))+'</small>':'')+'</li>';
 }
 function bitacora(){
-  var u=$('.jmk-au',caja),ids=Object.keys(gente),todos=u.classList.contains('todos'),mano=$$('.jmk-li:not(.jmk-au) li:not(.ej) b',caja).map(function(b){return b.textContent.trim().toUpperCase()});
+  var u=$('.jmk-au',caja),ids=Object.keys(gente),todos=u.classList.contains('todos'),mano=$$('.jmk-li:not(.jmk-au) li b',caja).map(function(b){return b.textContent.trim().toUpperCase()});
   ids=ids.filter(function(x){return mano.indexOf(gente[x].n.toUpperCase())<0}).sort(function(a,b){return gente[b].e.s-gente[a].e.s});
   if(!todos)ids=ids.filter(function(x){return x===String(yo.user_id)});
   u.innerHTML=ids.length?ids.map(fila).join(''):'<li class="va">'+(todos?'Todavía no empieza ningún turno.':'Todavía no empiezas tu turno.')+'</li>';

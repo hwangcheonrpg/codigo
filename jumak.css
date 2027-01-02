@@ -25,7 +25,7 @@
 .jmk li[class^=ji-]{position:relative;padding-left:42px;min-height:32px;align-content:center}
 .jmk li[class^=ji-]::before{position:absolute;left:0;top:1px;font:400 31px/1 ogyeong;color:var(--ro)}
 .ji-entra::before{content:"\e900"}.ji-lee::before{content:"\e901"}.ji-prepara::before{content:"\e902"}.ji-comanda::before{content:"\e903"}.ji-tres::before{content:"\e904"}.ji-sal::before{content:"\e905"}.ji-mirar::before{content:"\e906"}.ji-mancha::before{content:"\e907"}.ji-nombre::before{content:"\e908"}.ji-duele::before{content:"\e909"}.ji-pide::before{content:"\e90a"}.ji-es::before{content:"\e90b"}.ji-vivo::before{content:"\e90c"}.ji-muerto::before{content:"\e90d"}.ji-entidad::before{content:"\e90e"}.ji-otro::before{content:"\e90f"}.ji-exacto::before{content:"\e910"}.ji-turbio::before{content:"\e911"}.ji-ofensa::before{content:"\e912"}.ji-vaso::before{content:"\e913"}.ji-tema::before{content:"\e914"}.ji-palabras::before{content:"\e915"}.ji-cinco::before{content:"\e916"}.ji-dia::before{content:"\e917"}.ji-turno::before{content:"\e918"}.ji-segundo::before{content:"\e919"}.ji-bebe::before{content:"\e91a"}.ji-caza::before{content:"\e91b"}.ji-pared::before{content:"\e91c"}.ji-editar::before{content:"\e91d"}.ji-parar::before{content:"\e91e"}.ji-crudo::before{content:"\e91f"}
-.jmk li>b:first-child,.jmk p.jmk-ej b{display:block;font:700 11px/1.3 Arial,sans-serif;text-transform:uppercase;color:var(--ro)}
+.jmk li>b:first-child,.jmk .jmk-ej b{display:block;font:700 11px/1.3 Arial,sans-serif;text-transform:uppercase;color:var(--ro)}
 .jmk-do{display:grid;grid-template-columns:1fr 1fr;gap:0 2px}
 .jmk-rg{grid-template-columns:1.56fr 1fr}
 .jmk-do>.jh{font-size:12.5px;line-height:1.4}
@@ -34,11 +34,8 @@
 .jmk .x2{display:grid;grid-template-columns:1fr 1fr;gap:7px 18px;align-items:start}
 .jmk-do p+ul{margin-top:6px}
 .jmk .x2 li{margin:0}
-.jmk .jmk-ej{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;padding:8px 12px 7px;background:var(--ve)}
-.jmk p.jmk-ej{display:block;margin-top:9px}
-.jmk .jmk-ej dt{font-weight:700!important;color:var(--ro)}
-.jmk-do ul+h3{margin-top:10px}
-.jmk p.jmk-ej b{display:inline;margin-right:3px}
+.jmk .jmk-ej{margin-top:9px;padding:8px 12px 7px;background:var(--ve)}
+.jmk .jmk-ej b{display:inline;margin-right:3px}
 
 /* ---------- el letrero, la barra con los clientes y la soga ---------- */
 .jmk-ca{position:relative;height:212px;padding:6px 284px 0;background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes2@f7bbe2fb21/jumak/barra-izquierda.svg) 0 6px/296px 203px no-repeat,url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes2@f7bbe2fb21/jumak/barra-derecha.svg) 100% 6px/296px 203px no-repeat}
@@ -49,7 +46,19 @@
 .jmk-ca .jmk-es{display:flex;justify-content:center;gap:22px;font:700 10px/1.4 Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--su)}
 .jmk .jmk-ps{margin-top:22px}
 .jmk-ps::before{content:"";position:absolute;z-index:1;left:0;right:0;top:200px;height:78px;background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes2@f7bbe2fb21/jumak/soga.svg) 50% 0/1120px 96px no-repeat;pointer-events:none}
-.jmk-ps ul{display:grid;grid-template-columns:repeat(5,1fr);gap:0 14px;align-items:start;margin-top:28px;font-size:12px!important;line-height:1.36!important}
+.jmk-ps ul{display:grid;grid-template-columns:repeat(4,1fr);gap:0 18px;align-items:start;margin-top:28px;font-size:12px!important;line-height:1.36!important}
+
+/* ---------- la adivinanza, en grande ---------- */
+.jmk-gr{display:grid;grid-template-columns:316px 1fr;gap:0 22px;align-items:center;border-image-source:var(--h3);font-size:14.5px;line-height:1.42;color:var(--cr)}
+.jmk .jmk-gr h3{margin-bottom:9px;font-size:56px;line-height:.84;color:var(--cr)}
+.jmk-gr p+p{margin-top:7px}
+.jmk-gr ul{display:grid;grid-template-columns:repeat(3,1fr);gap:0 6px}
+.jmk-gr li{display:flex;flex-direction:column;padding:12px 14px 11px;background:rgba(255,255,255,.1)}
+.jmk .jmk-gr li>b{color:var(--cr)}
+.jmk-gr li p{flex:1;margin:5px 0 9px;font:700 16px/1.32 Arial,sans-serif}
+.jmk-gr li div{display:grid;grid-template-columns:58px 1fr;gap:0 9px;align-items:center;font-size:12.5px;line-height:1.3}
+.jmk-gr img{width:58px;height:58px}
+.jmk-gr span b{display:block;margin-bottom:1px;font:700 11px/1.25 Arial,sans-serif;text-transform:uppercase}
 
 /* ---------- tu cliente, su pedido y tu vaso ---------- */
 .jmk-tu{display:grid;grid-template-columns:276px 1fr 270px;gap:0 2px}
@@ -69,7 +78,8 @@
 .jmk-pe p+p{margin-top:8px}
 .jmk .jmk-di{margin:8px 0;font:700 17px/1.34 Arial,sans-serif;color:var(--ro)}
 .jmk-pe ul{margin-top:8px}
-.jmk-pe li{display:grid;grid-template-columns:112px 1fr;gap:0 12px;align-items:center;margin-bottom:4px;padding:8px 12px 7px;background:var(--ve)}
+.jmk .jmk-ad{margin-top:5px;font-weight:700;color:var(--ro)}
+.jmk-pe li{display:grid;grid-template-columns:112px 1fr;gap:0 12px;align-items:center;margin-bottom:4px;padding:9px 12px 8px;background:var(--ve);font-size:15px!important;line-height:1.36!important}
 .jmk .jmk-pe li>b small{display:block;margin-top:2px;font:400 10px/1.25 Arial,sans-serif;text-transform:none;color:var(--su)}
 .jmk-pe li p+p{margin-top:4px}
 .jmk .jmk-oj{margin-top:6px;padding:7px 12px 6px;background:#793a38;font-size:12px;line-height:1.38;color:var(--cr)}
@@ -120,11 +130,11 @@
 .jmk .jmk-co p{margin-top:3px;font-weight:400}
 .jmk.va0 .jmk-co li:nth-child(1),.jmk.va1 .jmk-co li:nth-child(2),.jmk.va2 .jmk-co li:nth-child(3),.jmk.va3 .jmk-co li:nth-child(4){background-color:#793a38;color:var(--cr)}
 :is(.jmk.va0 .jmk-co li:nth-child(1),.jmk.va1 .jmk-co li:nth-child(2),.jmk.va2 .jmk-co li:nth-child(3),.jmk.va3 .jmk-co li:nth-child(4))>b{color:var(--cr)}
-.jmk-vp{border-image-source:var(--h3)}
-.jmk-vp ul{display:grid;grid-template-columns:1.1fr 1fr;gap:0 24px;font-size:12.5px!important;line-height:1.42!important;color:var(--cr)}
+
+.jmk-vp ul{display:grid;grid-template-columns:1.1fr 1fr;gap:0 24px;font-size:12.5px!important;line-height:1.42!important}
 .jmk .jmk-vp li{padding-left:72px}
-.jmk .jmk-vp li::before{top:4px;font-size:58px;color:var(--cr)}
-.jmk .jmk-vp h3{margin-bottom:5px;color:var(--cr)}
+.jmk .jmk-vp li::before{top:4px;font-size:58px}
+.jmk .jmk-vp h3{margin-bottom:5px}
 
 /* ---------- premios ---------- */
 .jmk-pr{display:grid;grid-template-columns:118px 1fr;gap:3px 5px;align-items:center;border-image-source:var(--h1)}
@@ -191,7 +201,7 @@ article.ep:has(.jmk) .ep-msg>br{display:none}
 .jmk{padding:0 8px 16px}
 .jmk-ca{height:auto;padding:150px 0 0;background:url(https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes2@f7bbe2fb21/jumak/barra-izquierda.svg) 50% 8px/210px 144px no-repeat}.jmk-ca .jh{height:auto}.jmk h2{font-size:44px;white-space:normal}
 .jmk .jmk-ps{margin-top:0}.jmk-ps::before{display:none}.jmk-ps ul{margin:0}
-.jmk-pe li,.jmk-ps ul,.jmk-tu,.jmk-do,.jmk-dl,.jmk-rg,.jmk .x2,.jmk-vp ul,.jmk-co,.jmk-pr{grid-template-columns:1fr;gap:10px 0}
+.jmk-gr,.jmk-gr ul,.jmk-pe li,.jmk-ps ul,.jmk-tu,.jmk-do,.jmk-dl,.jmk-rg,.jmk .x2,.jmk-vp ul,.jmk-co,.jmk-pr{grid-template-columns:1fr;gap:10px 0}
 .jmk-do,.jmk-tu{gap:0}.jmk-fi{align-items:center}.jmk-da{gap:3px 20px}
 .jmk-re,.jmk-re[data-i]{grid-template-columns:1fr 1fr}.jmk .jmk-re[data-i] h4{grid-area:auto/1/auto/-1;margin-top:6px}.jmk-fi img{flex:none}.jmk-va{flex:none;height:150px}
 .jmk-pr ul{grid-template-columns:1fr 1fr;gap:6px}.jmk-pr li{padding-left:56px!important;background-size:52px}.jmk .jmk-pr :is(.jmk-pg,li[data-r=llave]){grid-column:1/-1}
