@@ -1,6 +1,6 @@
 /* Cierra las puertas: el ascensor del Gran Hotel Noeul.
-   Solo trabaja dentro de su tema, donde existe la cabina (.cp).
-   Cada mensaje guarda el estado de quien juega en su propia ficha (cp-e-...),
+   Solo trabaja dentro de su tema, donde existe la cabina (.asc30).
+   Cada mensaje guarda el estado de quien juega en su propia ficha (asc30-e-...),
    el dado «Ascensor» (120 caras) decide quién espera en la próxima parada y cuántos pisos bajas. */
 (function(){
 if(window.ascensor)return;window.ascensor=1;
@@ -172,25 +172,25 @@ function detalles(e){
   if(e.n>1)l.splice(azar(e,7,l.length+1),0,{t:X[azar(e,11,X.length)]});
   return{n:g[0],i:(e.v>>1)+1,uno:g[1],l:l,falta:quita};
 }
-function lista(d){return(d.uno?'<p>'+d.uno+'</p>':'')+'<ul class="cp-de">'+d.l.map(function(x){return'<li'+(x.ok?' class="ok"':'')+'>'+x.t.replace(/\u0001/g,'<s>').replace(/\u0002/g,'</s>')+(x.ok?' <em>Tu pasajero dice que eso tiene explicación</em>':'')+'</li>'}).join('')+(d.falta?'<li class="no">'+(d.falta>1?'La luz se corta y te pierdes dos detalles':'La luz se corta y te pierdes un detalle')+'</li>':'')+'</ul>'}
+function lista(d){return(d.uno?'<p>'+d.uno+'</p>':'')+'<ul class="asc30-de">'+d.l.map(function(x){return'<li'+(x.ok?' class="ok"':'')+'>'+x.t.replace(/\u0001/g,'<s>').replace(/\u0002/g,'</s>')+(x.ok?' <em>Tu pasajero dice que eso tiene explicación</em>':'')+'</li>'}).join('')+(d.falta?'<li class="no">'+(d.falta>1?'La luz se corta y te pierdes dos detalles':'La luz se corta y te pierdes un detalle')+'</li>':'')+'</ul>'}
 
 /* ---------- leer los mensajes ---------- */
 function cifra(s){return encodeURIComponent(s).replace(/[^A-Za-z0-9%]/g,function(c){return'%'+c.charCodeAt(0).toString(16)}).replace(/%/g,'_')}
 function descifra(s){try{return decodeURIComponent(s.replace(/_/g,'%'))}catch(x){return s}}
 function anota(id,n,e,g,m){if(!gente[id]||gente[id].e.p<=e.p)gente[id]={n:n,e:e,g:+g||0,m:+m||0}}
 function lee(a,pg){
-  var n=$('.ep-nom a[href^="/u"]',a),j=$('.cp-j',a),r={id:n?n.getAttribute('href').replace(/\D/g,''):'',n:n?n.textContent.trim():'',j:j},m=(a.id.match(/\d+/)||[0])[0],d;
+  var n=$('.ep-nom a[href^="/u"]',a),j=$('.asc30-j',a),r={id:n?n.getAttribute('href').replace(/\D/g,''):'',n:n?n.textContent.trim():'',j:j},m=(a.id.match(/\d+/)||[0])[0],d;
   if(!j)return r;
   (j.getAttribute('class')||'').split(/\s+/).forEach(function(x){
-    if(x.indexOf('cp-e-')===0)r.e=abre(x.slice(5));
-    if(x.indexOf('cp-u-')===0){var v=x.slice(5).split('-'),e=abre(v.slice(4).join('-'));if(e)anota(v[0],descifra(v[1]),e,v[2],v[3])}
+    if(x.indexOf('asc30-e-')===0)r.e=abre(x.slice(8));
+    if(x.indexOf('asc30-u-')===0){var v=x.slice(8).split('-'),e=abre(v.slice(4).join('-'));if(e)anota(v[0],descifra(v[1]),e,v[2],v[3])}
   });
   d=$('dd',j);r.cara=d?parseInt(d.textContent,10)||0:0;
   if(r.e){r.f=sigue(r.e,r.cara);anota(r.id,r.n,r.f,pg,m)}
   return r;
 }
 function revisa(doc,pg){
-  var l=$$('article.ep',doc).filter(function(a){return!$('.cp',a)}).map(function(a){return lee(a,pg)}),i;
+  var l=$$('article.ep',doc).filter(function(a){return!$('.asc30',a)}).map(function(a){return lee(a,pg)}),i;
   for(i=l.length-1;i>-1;i--)if(l[i].id&&(!l[i].j||l[i].e)){ult=l[i];break}
   return l;
 }
@@ -198,9 +198,9 @@ function revisa(doc,pg){
 /* ---------- letrero de luces ---------- */
 var F7={'0':[14,17,19,21,25,17,14],'1':[4,12,4,4,4,4,14],'2':[14,17,1,2,4,8,31],'3':[31,2,4,2,1,17,14],'4':[2,6,10,18,31,2,2],'5':[31,16,30,1,1,17,14],'6':[6,8,16,30,17,17,14],'7':[31,1,2,4,8,8,8],'8':[14,17,17,14,17,17,14],'9':[14,17,17,15,1,2,12],A:[14,17,17,31,17,17,17],E:[31,16,16,30,16,16,31],F:[31,16,16,30,16,16,16],I:[14,4,4,4,4,4,14],K:[17,18,20,24,20,18,17],L:[16,16,16,16,16,16,31],O:[14,17,17,17,17,17,14],R:[30,17,17,30,20,18,17],S:[15,16,16,14,1,1,30],V:[17,17,17,17,17,10,4],' ':[0,0,0,0,0,0,0],v:[0,0,31,14,4,0,0],u:[0,0,4,14,31,0,0]};
 function luces(t,ancho){var d='',x0=(ancho-(t.length*6-1))/2|0;t.split('').forEach(function(c,i){(F7[c]||F7[' ']).forEach(function(f,y){for(var x=0;x<5;x++)if(f>>(4-x)&1)d+='M'+((x0+i*6+x)*4+2)+' '+(y*4+2)+'h0'})});return d}
-function led(el,t){var a=+el.dataset.a;el.innerHTML='<svg viewBox="0 0 '+a*4+' 28" aria-hidden="true"><path d="'+luces(t,a)+'"/><path class="cp-sa" d="'+luces(a>20?'44':'F',a)+'"/></svg>';el.setAttribute('aria-label',t)}
+function led(el,t){var a=+el.dataset.a;el.innerHTML='<svg viewBox="0 0 '+a*4+' 28" aria-hidden="true"><path d="'+luces(t,a)+'"/><path class="asc30-sa" d="'+luces(a>20?'44':'F',a)+'"/></svg>';el.setAttribute('aria-label',t)}
 function dos(n){return n===4?' F':(n<10?' ':'')+n}
-function lampara(n){return'<span class="cp-la" title="Nivel '+n+'">'+[1,2,3,4].map(function(i){return'<i'+(i<=n?' class="on"':'')+'></i>'}).join('')+'</span>'}
+function lampara(n){return'<span class="asc30-la" title="Nivel '+n+'">'+[1,2,3,4].map(function(i){return'<i'+(i<=n?' class="on"':'')+'></i>'}).join('')+'</span>'}
 function piso(n){return n===4?'F':n}
 
 /* ---------- la ficha de cada mensaje ---------- */
@@ -230,15 +230,15 @@ function dibuja(r){
   else if(f.w<e.w)fin='Bajas del '+piso(e.w)+' al '+piso(f.w);
   else if(f.w>e.w)fin='Subes del '+piso(e.w)+' al '+piso(f.w);
   else fin='Sigues en el piso '+piso(f.w);
-  s='<div class="cp-v n'+f.n+(c.b===0?' mal':c.b?' bien':'')+'"><div class="cp-vf">'+(c.i?'<img src="'+foto(c.i)+'" alt="'+esc(c.q||c.h)+'" loading="lazy">':'<i class="cp-pu"></i><i class="cp-pu"></i>')+'</div><div class="cp-vt"><p class="cp-l">'+(c.b===undefined||c.v===undefined?'Ascensor de servicio':c.b?'Acertaste':'Te equivocaste')+'</p><h4>'+c.h+'</h4>'+(c.q?'<p class="cp-vq">'+c.q+'</p>':'')+'<p>'+(c.v?'<b>'+c.v+'.</b> ':'')+c.t+'</p></div><div class="cp-vp"><div class="cp-led" data-a="13"></div><b>'+fin+'</b>'+lampara(f.n)+'<span>Nivel '+f.n+'</span></div></div>';
+  s='<div class="asc30-v n'+f.n+(c.b===0?' mal':c.b?' bien':'')+'"><div class="asc30-vf">'+(c.i?'<img src="'+foto(c.i)+'" alt="'+esc(c.q||c.h)+'" loading="lazy">':'<i class="asc30-pu"></i><i class="asc30-pu"></i>')+'</div><div class="asc30-vt"><p class="asc30-l">'+(c.b===undefined||c.v===undefined?'Ascensor de servicio':c.b?'Acertaste':'Te equivocaste')+'</p><h4>'+c.h+'</h4>'+(c.q?'<p class="asc30-vq">'+c.q+'</p>':'')+'<p>'+(c.v?'<b>'+c.v+'.</b> ':'')+c.t+'</p></div><div class="asc30-vp"><div class="asc30-led" data-a="13"></div><b>'+fin+'</b>'+lampara(f.n)+'<span>Nivel '+f.n+'</span></div></div>';
   r.j.innerHTML=s;r.j.classList.add('ya');
-  led($('.cp-led',r.j),f.o&SALIO?' 1':f.o&ATRAPADO?' F':dos(f.w));
+  led($('.asc30-led',r.j),f.o&SALIO?' 1':f.o&ATRAPADO?' F':dos(f.w));
 }
 
 /* ---------- premios ---------- */
 function premia(e){
   var s=e.o&SALIO,g={planta:s,limpia:s&&!e.m&&!(e.o&BOTON),llena:s&&e.x>4&&!e.z,cable:s&&e.o&N4,veinte:s&&e.o&OTRAVEZ,huesped:e.o&ATRAPADO&&e.o&BAJO15,botonf:s&&e.o&ALAPRIMERA,llave:s&&e.o&BOTON,espejo:s&&e.o&N2,talisman:s&&e.y>7,placa:s&&e.x>7};
-  return $$('.cp-pr li',cab).filter(function(li){return!!g[li.dataset.r]});
+  return $$('.asc30-pr li',cab).filter(function(li){return!!g[li.dataset.r]});
 }
 
 /* ---------- tu turno ---------- */
@@ -251,13 +251,13 @@ function traba(e){
   if(e.d===hoy()&&e.h>=TOPE)return'Ya publicaste '+TOPE+' veces hoy. Puedes volver mañana.';
   return'';
 }
-function botones(l){$('.cp-ac',cab).innerHTML=l.map(function(b){return'<button type="button" class="cp-b '+(b[2]||'')+'" data-k="'+b[0]+'">'+b[1]+'</button>'}).join('');$$('.cp-ac .cp-b',cab).forEach(function(b){b.onclick=function(){publica(b.dataset.k)}})}
-function escena(src,ab){var i=$('.cp-es img',cab),s=$('.cp-es',cab);var n=('  '+piso(+$('.cp-l1',cab).dataset.p||30)).slice(-2).split('');$$('.cp-es .cp-pu',cab).forEach(function(p,j){p.dataset.n=n[j].trim()});if(i.getAttribute('src')!==src){s.classList.remove('ab');i.src=src}setTimeout(function(){s.classList.toggle('ab',!!ab)},120)}
-function pon(n){cab.className=cab.className.replace(/ ?\bn[0-4]\b/,'')+' n'+n;led($('.cp-l2',cab),LUZ[n]);$$('[data-lv]',cab).forEach(function(b){b.classList.toggle('on',+b.dataset.lv===n);b.setAttribute('aria-pressed',+b.dataset.lv===n)});$$('.cp-lv',cab).forEach(function(p,i){p.classList.toggle('on',i===n)})}
+function botones(l){$('.asc30-ac',cab).innerHTML=l.map(function(b){return'<button type="button" class="asc30-b '+(b[2]||'')+'" data-k="'+b[0]+'">'+b[1]+'</button>'}).join('');$$('.asc30-ac .asc30-b',cab).forEach(function(b){b.onclick=function(){publica(b.dataset.k)}})}
+function escena(src,ab){var i=$('.asc30-es img',cab),s=$('.asc30-es',cab);var n=('  '+piso(+$('.asc30-l1',cab).dataset.p||30)).slice(-2).split('');$$('.asc30-es .asc30-pu',cab).forEach(function(p,j){p.dataset.n=n[j].trim()});if(i.getAttribute('src')!==src){s.classList.remove('ab');i.src=src}setTimeout(function(){s.classList.toggle('ab',!!ab)},120)}
+function pon(n){cab.className=cab.className.replace(/ ?\bn[0-4]\b/,'')+' n'+n;led($('.asc30-l2',cab),LUZ[n]);$$('[data-lv]',cab).forEach(function(b){b.classList.toggle('on',+b.dataset.lv===n);b.setAttribute('aria-pressed',+b.dataset.lv===n)});$$('.asc30-lv',cab).forEach(function(p,i){p.classList.toggle('on',i===n)})}
 function pinta(){
-  var e=mio(),t=$('.cp-tu',cab),no=traba(e),d,h=$('h3',t),q=$('.cp-qu',t),a='',F=e.w===4;
-  $('.cp-l1',cab).dataset.p=e.o&SALIO?1:e.w;
-  led($('.cp-l1',cab),(e.o&SALIO?' 1':dos(e.w))+(e.o&(SALIO|ATRAPADO)?' ':e.r||!e.p?'v':e.m?'u':'v'));
+  var e=mio(),t=$('.asc30-tu',cab),no=traba(e),d,h=$('h3',t),q=$('.asc30-qu',t),a='',F=e.w===4;
+  $('.asc30-l1',cab).dataset.p=e.o&SALIO?1:e.w;
+  led($('.asc30-l1',cab),(e.o&SALIO?' 1':dos(e.w))+(e.o&(SALIO|ATRAPADO)?' ':e.r||!e.p?'v':e.m?'u':'v'));
   if(prueba<0)pon(e.n);
   if(!e.p||e.o&ATRAPADO&&!(e.o&SEGUNDO)){
     if(e.p){h.textContent='Te quedaste en el cuarto piso';q.innerHTML='<p>Puedes volver a subir una sola vez. Rolea cómo sales del F y vuelves a entrar a la cabina. Empiezas otra vez en el 30, sin pasajeros y sin daños.</p>';escena(foto(21),1)}
@@ -274,30 +274,30 @@ function pinta(){
     if(F)botones([['s','Dejar subir'],['c','Cerrar puertas']].concat(e.n<4&&!(e.o&ESPERO)?[['e','Esperar y escuchar','li']]:[]));
     else botones([['s','Dejar subir'],['c','Cerrar puertas']].concat(e.o&BOTON?[]:[['b','Botón de emergencia','ro']]));
   }
-  $('.cp-da',t).innerHTML=e.p&&!(e.o&(SALIO|ATRAPADO|CAE))?'<span>Piso <b>'+piso(e.w)+'</b></span><span>Nivel <b>'+e.n+'</b>'+lampara(e.n)+'</span><span>Contigo <b>'+e.x+'</b></span>'+(e.q<3&&!F?'<span class="cp-ay">Tu pasajero '+AYUDA[e.q]+'</span>':''):'';
-  $('.cp-ob',t).innerHTML=e.p&&!(e.o&(SALIO|ATRAPADO))?$('.cp-ro',$$('.cp-lv',cab)[e.n]).innerHTML:'';
-  $$('.cp-ac .cp-b',cab).forEach(function(b){b.disabled=!!no});
-  $('.cp-tu textarea',cab).disabled=!+yo.session_logged_in||!$('.cp-ac .cp-b',cab);
-  t.classList.toggle('fin',!$('.cp-ac .cp-b',cab));
+  $('.asc30-da',t).innerHTML=e.p&&!(e.o&(SALIO|ATRAPADO|CAE))?'<span>Piso <b>'+piso(e.w)+'</b></span><span>Nivel <b>'+e.n+'</b>'+lampara(e.n)+'</span><span>Contigo <b>'+e.x+'</b></span>'+(e.q<3&&!F?'<span class="asc30-ay">Tu pasajero '+AYUDA[e.q]+'</span>':''):'';
+  $('.asc30-ob',t).innerHTML=e.p&&!(e.o&(SALIO|ATRAPADO))?$('.asc30-ro',$$('.asc30-lv',cab)[e.n]).innerHTML:'';
+  $$('.asc30-ac .asc30-b',cab).forEach(function(b){b.disabled=!!no});
+  $('.asc30-tu textarea',cab).disabled=!+yo.session_logged_in||!$('.asc30-ac .asc30-b',cab);
+  t.classList.toggle('fin',!$('.asc30-ac .asc30-b',cab));
   avisa(no);
-  var g=premia(e);$$('.cp-pr li',cab).forEach(function(li){li.classList.toggle('on',g.indexOf(li)>-1)});
-  $('.cp-pide',cab).disabled=!g.length;
+  var g=premia(e);$$('.asc30-pr li',cab).forEach(function(li){li.classList.toggle('on',g.indexOf(li)>-1)});
+  $('.asc30-pide',cab).disabled=!g.length;
   bitacora();codigos(e);
 }
-function avisa(s){var n=cuenta($('.cp-tu textarea',cab).value);$('.cp-tu .cp-av',cab).textContent=s||n+' de '+MIN+' palabras'}
+function avisa(s){var n=cuenta($('.asc30-tu textarea',cab).value);$('.asc30-tu .asc30-av',cab).textContent=s||n+' de '+MIN+' palabras'}
 
 /* ---------- bitácora ---------- */
 function estado(e){return e.o&SALIO?'Escapó':e.o&ATRAPADO?'Atrapado':e.o&CAE?'Cayendo':'En descenso'}
 function fila(id){
   var g=gente[id],e=g.e,w=e.o&SALIO?1:e.w,p=+yo.user_level>0?premia(e).map(function(li){return $('b',li).textContent}):[];
-  return'<li class="'+(e.o&SALIO?'sa':e.o&ATRAPADO?'at':'')+'"><b>'+esc(g.n)+'</b><i class="cp-hu" style="--w:'+w+'"></i><span>Piso '+piso(w)+'</span>'+lampara(e.n)+'<em>'+estado(e)+'</em>'+(g.m?'<a href="/t'+tema+(g.g?'p'+g.g:'')+'-#'+g.m+'">Último turno</a>':'<a></a>')+(p.length?'<small>Ganó: '+esc(p.join(', '))+'</small>':'')+'</li>';
+  return'<li class="'+(e.o&SALIO?'sa':e.o&ATRAPADO?'at':'')+'"><b>'+esc(g.n)+'</b><i class="asc30-hu" style="--w:'+w+'"></i><span>Piso '+piso(w)+'</span>'+lampara(e.n)+'<em>'+estado(e)+'</em>'+(g.m?'<a href="/t'+tema+(g.g?'p'+g.g:'')+'-#'+g.m+'">Último turno</a>':'<a></a>')+(p.length?'<small>Ganó: '+esc(p.join(', '))+'</small>':'')+'</li>';
 }
 function bitacora(){
-  var u=$('.cp-au',cab),ids=Object.keys(gente),todos=u.classList.contains('todos'),mano=$$('.cp-bi:not(.cp-au) li:not(.ej) b',cab).map(function(b){return b.textContent.trim().toUpperCase()});
+  var u=$('.asc30-au',cab),ids=Object.keys(gente),todos=u.classList.contains('todos'),mano=$$('.asc30-bi:not(.asc30-au) li:not(.ej) b',cab).map(function(b){return b.textContent.trim().toUpperCase()});
   ids=ids.filter(function(x){return mano.indexOf(gente[x].n.toUpperCase())<0}).sort(function(a,b){return(gente[a].e.o&SALIO?1:gente[a].e.w)-(gente[b].e.o&SALIO?1:gente[b].e.w)});
   if(!todos)ids=ids.filter(function(x){return x===String(yo.user_id)});
   u.innerHTML=ids.length?ids.map(fila).join(''):'<li class="va">'+(todos?'Todavía no entra ningún personaje.':'Todavía no entras al ascensor.')+'</li>';
-  $('.cp-todos',cab).textContent=todos?'Ver solo el mío':'Ver a todos ('+Object.keys(gente).length+')';
+  $('.asc30-todos',cab).textContent=todos?'Ver solo el mío':'Ver a todos ('+Object.keys(gente).length+')';
 }
 
 /* ---------- publicar ---------- */
@@ -305,7 +305,7 @@ function ficha(e,k){
   var d=hoy(),n={i:'Entra al ascensor',s:'Deja subir',c:'Cierra las puertas',b:'Botón de emergencia',e:'Espera',f:'Tira del freno'};
   if(k==='i'){var seg=e.o&ATRAPADO?SEGUNDO:0,dd=e.d,hh=e.h;e=nuevo();e.o=seg;e.d=dd;e.h=hh}
   e.h=e.d===d?e.h+1:1;e.d=d;e.p=ahora();e.k=k;
-  return'<div class="cp-j cp-e-'+guarda(e)+Object.keys(gente).filter(function(x){return x!==String(yo.user_id)}).map(function(x){return' cp-u-'+x+'-'+cifra(gente[x].n)+'-'+gente[x].g+'-'+gente[x].m+'-'+guarda(gente[x].e)}).join('')+'"><b>Piso '+piso(e.w)+'</b> <b>Nivel '+e.n+'</b> <b>'+n[k]+'</b> [roll="Ascensor"]1[/roll]</div>';
+  return'<div class="asc30-j asc30-e-'+guarda(e)+Object.keys(gente).filter(function(x){return x!==String(yo.user_id)}).map(function(x){return' asc30-u-'+x+'-'+cifra(gente[x].n)+'-'+gente[x].g+'-'+gente[x].m+'-'+guarda(gente[x].e)}).join('')+'"><b>Piso '+piso(e.w)+'</b> <b>Nivel '+e.n+'</b> <b>'+n[k]+'</b> [roll="Ascensor"]1[/roll]</div>';
 }
 function trae(u,o){return fetch(u,o).then(function(r){return r.text()}).then(function(t){return new DOMParser().parseFromString(t,'text/html')})}
 function paginas(doc){return $$('a[href^="/t'+tema+'p"]',doc).map(function(a){return+(a.getAttribute('href').match(/^\/t\d+p(\d+)/)||[0,0])[1]})}
@@ -316,10 +316,10 @@ function ultima(nueva){
   return trae('/t'+tema+(max?'p'+max:'')+'-').then(function(d){var m=Math.max.apply(0,[max].concat(paginas(d)));if(m===max)return d;max=m;return trae('/t'+tema+'p'+m+'-')}).then(function(d){ult=null;revisa(d,max)});
 }
 function publica(k){
-  var t=$('.cp-tu textarea',cab),rol=t.value.trim(),antes=guarda(mio());
+  var t=$('.asc30-tu textarea',cab),rol=t.value.trim(),antes=guarda(mio());
   if(cuenta(rol)<MIN){avisa('Te faltan '+(MIN-cuenta(rol))+' palabras.');t.focus();return}
-  envia=1;$$('.cp-ac .cp-b',cab).forEach(function(b){b.disabled=true});avisa('Publicando…');
-  if(k==='c'||k==='s')$('.cp-es',cab).classList.toggle('ab',k==='s');
+  envia=1;$$('.asc30-ac .asc30-b',cab).forEach(function(b){b.disabled=true});avisa('Publicando…');
+  if(k==='c'||k==='s')$('.asc30-es',cab).classList.toggle('ab',k==='s');
   ultima(true).then(function(){
     var e=mio(),no=traba(e);
     if(no||guarda(e)!==antes){envia=0;pinta();if(!no)avisa('Tu parada cambió. Revísala antes de decidir.');return}
@@ -338,13 +338,13 @@ function publica(k){
 /* códigos de respaldo, ya llenos con los datos de quien mira */
 function codigos(e){
   var q='Escribe aquí tu rol, con 50 palabras o más.\n\n',l=e.o&CAE?[['f','Tirar del freno']]:!e.p||e.o&ATRAPADO&&!(e.o&SEGUNDO)?[]:e.o&(SALIO|ATRAPADO)||e.v<0?[]:[['s','Dejar subir'],['c','Cerrar puertas']];
-  $('.cp-c1',cab).value=q+ficha(nuevo(),'i');
-  var b=$('.cp-cq',cab),k=b.dataset.k;
+  $('.asc30-c1',cab).value=q+ficha(nuevo(),'i');
+  var b=$('.asc30-cq',cab),k=b.dataset.k;
   if(!l.some(function(x){return x[0]===k}))k=b.dataset.k=l.length?l[0][0]:'';
-  b.innerHTML=l.map(function(x){return'<button type="button" class="cp-b li'+(x[0]===k?' on':'')+'" data-q="'+x[0]+'">'+x[1]+'</button>'}).join('');
+  b.innerHTML=l.map(function(x){return'<button type="button" class="asc30-b li'+(x[0]===k?' on':'')+'" data-q="'+x[0]+'">'+x[1]+'</button>'}).join('');
   $$('button',b).forEach(function(z){z.onclick=function(){b.dataset.k=z.dataset.q;codigos(mio())}});
-  $('.cp-c2',cab).value=k?q+ficha(mio(),k):'Cuando estés en una parada, aquí sale tu código de turno.';
-  $('.cp-c2+button',cab).disabled=!k;
+  $('.asc30-c2',cab).value=k?q+ficha(mio(),k):'Cuando estés en una parada, aquí sale tu código de turno.';
+  $('.asc30-c2+button',cab).disabled=!k;
 }
 function copia(b){
   var t=b.previousElementSibling,ok=function(){b.textContent='Copiado';setTimeout(function(){b.textContent='Copiar código'},1800)};
@@ -352,31 +352,31 @@ function copia(b){
 }
 function pide(){
   var e=mio(),l=premia(e).map(function(li){return $('b',li).textContent}),q=$('#quickreply textarea[name=message]')||$('form textarea[name=message]'),i=null,
-  txt='<div class="cp-fin"><b>Pido mis premios</b> '+l.join(', ')+'<br><b>Cómo terminó</b> '+estado(e)+', con '+e.x+(e.x===1?' persona viva':' personas vivas')+'</div>';
+  txt='<div class="asc30-fin"><b>Pido mis premios</b> '+l.join(', ')+'<br><b>Cómo terminó</b> '+estado(e)+', con '+e.x+(e.x===1?' persona viva':' personas vivas')+'</div>';
   if(!q)return;try{i=jQuery(q).sceditor('instance')}catch(x){}
   if(i&&i.val)i.val(txt);else q.value=txt;
   (q.closest('form')||q).scrollIntoView({behavior:'smooth',block:'center'});
-  $('.cp-pav',cab).textContent='Ya está escrito en tu respuesta, más abajo. Revísalo y envíalo.';
+  $('.asc30-pav',cab).textContent='Ya está escrito en tu respuesta, más abajo. Revísalo y envíalo.';
 }
 
 /* ---------- arranque ---------- */
 function empieza(){
-  cab=$('.cp');
+  cab=$('.asc30');
   if(!cab||!tema){return}
   IMG=cab.dataset.img;
-  $$('.cp-bo button',cab).forEach(function(b,i){b.onclick=function(){
-    $$('.cp-bo button',cab).forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});
-    $$('.cp-ho>section',cab).forEach(function(s,j){s.classList.toggle('on',i===j)});
+  $$('.asc30-bo button',cab).forEach(function(b,i){b.onclick=function(){
+    $$('.asc30-bo button',cab).forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});
+    $$('.asc30-ho>section',cab).forEach(function(s,j){s.classList.toggle('on',i===j)});
     if(i!==3&&prueba>-1){prueba=-1;pon(mio().n)}
   }});
   $$('[data-lv]',cab).forEach(function(b){b.onclick=function(){prueba=+b.dataset.lv;pon(prueba)}});
-  $$('.cp-cp',cab).forEach(function(b){b.onclick=function(){copia(b)}});
+  $$('.asc30-cp',cab).forEach(function(b){b.onclick=function(){copia(b)}});
   revisa(document,pagina()).forEach(function(r){if(r.e)dibuja(r);else if(r.j)r.j.classList.add('ya')});
-  var t=$('.cp-tu textarea',cab);
+  var t=$('.asc30-tu textarea',cab);
   try{t.value=localStorage.getItem('ascensor-rol')||''}catch(x){}
   t.oninput=function(){avisa(traba(mio()));try{localStorage.setItem('ascensor-rol',t.value)}catch(x){}};
-  $('.cp-pide',cab).onclick=pide;
-  $('.cp-todos',cab).onclick=function(){$('.cp-au',cab).classList.toggle('todos');bitacora()};
+  $('.asc30-pide',cab).onclick=pide;
+  $('.asc30-todos',cab).onclick=function(){$('.asc30-au',cab).classList.toggle('todos');bitacora()};
   pinta();ultima().then(pinta,function(){});
 }
 window.ascensorPrueba={sigue:sigue,nuevo:nuevo,viva:viva,detalles:detalles,lista:lista,G:G,V:V,X:X,abre:abre,guarda:guarda};
