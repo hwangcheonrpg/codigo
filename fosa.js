@@ -7,23 +7,23 @@ if(window.fosaYa)return;window.fosaYa=1;
 var F=window.FOSA||{},
 ACT=F.act||150, /* número del tema del evento (150 es la plantilla) */
 IMG=F.img||'https://cdn.jsdelivr.net/gh/hwangcheonrpg/imagenes2@6f45e65226/',
-CSS=F.css||'https://cdn.jsdelivr.net/gh/hwangcheonrpg/codigo@12571d8db7/fosa.css',
-METAS=[20,45,80],
+CSS=F.css||'https://cdn.jsdelivr.net/gh/hwangcheonrpg/codigo@c6c66432d8/fosa.css',
+METAS=[10,20,35],
 AVISOS=[['Casas nuevas en Hwaro','La capataz terminó ocho casas en Hwaro. Las familias dicen que duermen bien y que el piso está tibio, también de noche.'],
 ['Se hundió una calle en Daldong','Cuatro casas amanecieron un metro más abajo. Las nuevas siguen en su lugar. La capataz pidió que no se acerquen a los cimientos.'],
 ['Los catorce hoyos están abiertos','Amanecieron abiertos. Tú dejaste tapado el tuyo. En las casas nuevas se oye respirar debajo del piso, y la capataz no está en su cobertizo.']],
 /* ---------- premios: carpeta, nombre, cómo lo ganas, texto ---------- */
-W=[['condecoraciones','Manos de tierra','Entrega tres piezas'],
+W=[['condecoraciones','Manos de tierra','Entrega dos piezas'],
 ['hazanas','Salió entera','Saca una vasija de la Capa sellada sin romperla'],
 ['hazanas','Tu nombre completo','Salva a tu pareja de una posesión al primer intento, o que te salve a ti'],
 ['hazanas','Tres hoyos','Entrega piezas de tres lugares distintos'],
 ['hazanas','Lo dejaste donde estaba','Gasta el último turno en volver a enterrar restos'],
-['hazanas','Fiebre de tierra','Termina con 4 de dongti y cuatro piezas o más'],
+['hazanas','Fiebre de tierra','Termina con 4 de dongti y dos piezas o más'],
 ['recuerdos','Estaca con tierra roja','Saca una estaca de la Capa sellada','La lavaste tres veces. La tierra sigue ahí.'],
-['recuerdos','Espejo de bronce ciego','Ten cuatro síntomas y sal del hoyo','Refleja la pared que tienes detrás. A ti, no.'],
+['recuerdos','Espejo de bronce ciego','Ten tres síntomas y sal del hoyo','Refleja la pared que tienes detrás. A ti, no.'],
 ['recuerdos','Guante de lona','Cava siempre con manos y tela, cuatro turnos o más','Encontraste uno solo. Es de tu talla.'],
 ['recuerdos','Sello de cera partido','Rompe una vasija con la pala','Tú guardas una mitad y tu pareja guarda la otra.'],
-['recuerdos','Piedra de doltap','Termina con seis piezas','La pusiste a secar hace una semana. Sigue mojada.'],
+['recuerdos','Piedra de doltap','Termina con tres piezas','La pusiste a secar hace una semana. Sigue mojada.'],
 ['recuerdos','Campanilla sin badajo','Que te posean durante dos mensajes y vuelvas','Suena cuando cierras el cajón.']];
 
 /* ---------- las catorce zonas ----------
@@ -95,6 +95,20 @@ V=[
 'Hay dos linternas encendidas en el hoyo. Bajaron con una.',
 'La sombra de tu pareja no tiene la forma de su cuerpo.',
 'Tu pareja tararea mientras cava. Le preguntas y dice que está en silencio.'],
+/* ---------- turnos en que no sale nada ---------- */
+VACIO=[
+'Sale tierra, piedras y una raíz gruesa.',
+'Cavas un buen rato y el hoyo solo se hace más ancho.',
+'Das con una piedra grande y tienes que cavar por el lado.',
+'Sacas un pedazo de plástico. No sirve.',
+'Una pared del hoyo se cae y pierdes lo que avanzaste.',
+'Hay lombrices y barro. Te ensucias hasta los codos.',
+'La tierra está dura. En todo el turno avanzas un palmo.',
+'Encuentras una lata oxidada. Está vacía.',
+'Entra agua al hoyo y la sacas con un balde.',
+'Crees que diste con madera. Es una raíz.',
+'Te sale una ampolla en la mano y tienes que parar un rato.',
+'Salen conchas rotas y arena.'],
 /* ---------- posesiones: cómo se rompe, qué te pasa ---------- */
 O=[
 ['nombre','Cuentas una infancia en esta isla, antes de 1953. Dices que te llamas de otra manera.'],
@@ -108,9 +122,10 @@ O=[
 ['tela','Le hablas a la pieza en voz baja y esperas a que conteste.']],
 VIA={nombre:['Decir su nombre completo','Tu pareja escuchó su nombre completo y volvió.'],cuerda:['Tirar de la cuerda','Sacaste a tu pareja del hoyo de un tirón y volvió.'],tela:['Tapar la pieza con tela','Tu pareja dejó de ver la pieza, soltó los brazos y volvió.']},
 CAPA=['Tierra removida','Suelo húmedo','Capa sellada'],
-TOPE=10,LONA=6,
-/* de cada 100: pieza, restos, síntoma. Lo que falta para 100 es posesión */
-SALE=[[18,52,30],[40,32,28],[44,18,28]];
+TOPE=10,LONA=3,
+/* de cada 100 veces que cavas en cada capa: pieza, restos, síntoma. La posesión solo sale en la capa 3. En lo que falta para 100 no sale nada */
+SALE=[[5,22,18],[12,20,20],[15,15,20]];
+function posee(c,p){return c===2?4+p*2:0}
 
 /* un número fijo para cada tema y turno: borrar y publicar otra vez da lo mismo */
 function suerte(t){var h=2166136261;for(var k=0;k<t.length;k++){h^=t.charCodeAt(k);h=Math.imul(h,16777619)}h^=h>>>15;h=Math.imul(h,2246822507);h^=h>>>13;return h>>>0}
@@ -122,9 +137,9 @@ function juega(id,z,ts){
   function dado(k,n,q){return suerte(id+'#'+z[0]+'#'+k+'#'+q)%n}
   function de(l,k,q){var n=dado(k,l.length,q),x=0;while(E.nombres[q+l[(n+x)%l.length]]&&x<l.length)x++;var y=l[(n+x)%l.length];E.nombres[q+y]=1;return y}
   function que(k,q){ /* qué sale en esta capa */
-    var s=SALE[E.capa],n=dado(k,100,q),pi=s[0]+(E.capa&&peli>3?8:0),re=s[1],sn=s[2];
-    if(E.capa===2)sn-=peli*4-2+(peli>3?4:0);
-    return n<pi?'pieza':n<pi+re?'restos':E.capa<2||n<pi+re+sn?'sintoma':'posesion'}
+    var s=SALE[E.capa],n=dado(k,100,q),i=0;
+    if(q==='a'&&k>7&&!E.lona.length)return'pieza'; /* quien aguanta ocho turnos sin nada, encuentra una */
+    return['pieza','restos','sintoma','posesion'].filter(function(x,j){var d=i;i+=j>2?posee(E.capa,peli):s[j]+(j?0:E.capa&&peli>3?4:0);return n>=d&&n<i})[0]||'nada'}
   function pieza(k,q,pala){
     var op=E.capa===0?['cu','pl','ca','am']:E.capa===1?['cu','cu','pl','pl','ca','ca','am','am','es','et']:['es','es','et','et','va','am','pl','cu'];
     fav.forEach(function(f){if(op.indexOf(f)>-1)op=op.concat([f,f])});
@@ -151,8 +166,9 @@ function juega(id,z,ts){
       if(o.m==='sal')E.sal[t.u]++;
       E.cavo[t.u]++;if(o.m!=='manos')E.solo[t.u]=0;
       var s=que(k,'a'),l=[s],ix=0;
-      if(o.m==='pala'){var b=que(k,'b');l.push(b==='pieza'&&dado(k,2,'c')?'pieza':'restos')}
-      l.forEach(function(w,j){var q='ab'[j];
+      if(o.m==='pala'){var b=que(k,'b');if(b==='pieza'&&dado(k,2,'c'))b='nada';if(b==='pieza'||b==='restos'){l.push(b);if(s==='nada')l[0]=''}}
+      l.forEach(function(w,j){var q='ab'[j];if(!w)return;
+        if(w==='nada')return o.sale.push({q:'nada',x:de(VACIO,k,'n')});
         if(w==='pieza'){var p=pieza(k,q,o.m==='pala');guarda(p,o);o.sale.push({q:'pieza',p:p})}
         else if(w==='restos'){var h=restos(k,q);E.hue=h;o.sale.push({q:'restos',h:h});if(o.m==='manos'&&E.capa)sube=1}
         else if(w==='sintoma'){E.si++;o.sale.push({q:'sintoma',s:de(S,k,'s')});o.ve=de(V,k,'v');if(o.m!=='sal')sube=1}
@@ -163,7 +179,7 @@ function juega(id,z,ts){
     if(o.m==='sal'&&(o.a==='cavar'||o.a==='bajar'))E.cae=1-t.u;
     if(sube)E.d++;
     o.d=E.d;o.capa=E.capa;o.n=E.lona.length;
-    if(E.d>=5){E.fin='cierra';E.pierde=Math.floor(E.lona.length/2);
+    if(E.d>=5){E.fin='cierra';E.pierde=E.lona.length?1:0;
       /* se queda con lo que más vale */
       E.lona=E.lona.slice().sort(function(a,b){return vale(b)-vale(a)}).slice(0,E.lona.length-E.pierde);o.cierra=1}
     else if(!E.fin&&k===TOPE)E.fin='tope';
@@ -175,9 +191,9 @@ function premios(E,u){var g=[],l=E.lona;if(!E.fin)return g;
   if(l.some(function(p){return p.t==='va'&&p.c>1&&!p.r}))g.push('Salió entera');
   if(E.pri)g.push('Tu nombre completo');
   if(E.honra)g.push('Lo dejaste donde estaba');
-  if(E.d===4&&l.length>3)g.push('Fiebre de tierra');
+  if(E.d===4&&l.length>1)g.push('Fiebre de tierra');
   if(l.some(function(p){return p.t==='et'&&p.c>1}))g.push('Estaca con tierra roja');
-  if(E.si>3&&E.fin!=='cierra')g.push('Espejo de bronce ciego');
+  if(E.si>2&&E.fin!=='cierra')g.push('Espejo de bronce ciego');
   if(E.cavo[u]>3&&E.solo[u])g.push('Guante de lona');
   if(E.t.some(function(o){return o.sale.some(function(s){return s.p&&s.p.t==='va'&&s.p.r})}))g.push('Sello de cera partido');
   if(l.length>=LONA)g.push('Piedra de doltap');
@@ -191,11 +207,11 @@ ETQ=/^\/t\d+(p\d+)?-((18|libre|privado|grupal|autoconclusivo|flashback|informati
 tag=F.tema||ETQ.test(location.pathname)&&/\[[^\]]*Fosa/.test(document.title||'[Fosa'),
 ACC={cavar:'Cavar aquí',bajar:'Bajar',enterrar:'Volver a enterrar',tapar:'Tapar e irte'},MET={pala:'Pala',manos:'Manos y tela',sal:'Sal y talismán'},
 /* la ayuda que sale debajo de cada botón */
-AYU={cavar:'Sigues cavando a la misma profundidad.',bajar:'Cavas más hondo: hay más piezas y más peligro. Después no puedes volver a subir.',enterrar:'Devuelves los últimos restos que salieron y el dongti baja 1.',tapar:'Se termina el tema y te llevas las piezas.',pala:'Sacas dos cosas juntas, pero lo delicado se rompe.',manos:'No rompes nada. Si tocas restos, el dongti sube 1.',sal:'En este turno el dongti no sube, salvo si te poseen. En el mensaje que sigue, tu pareja ve cosas que no están.',nombre:'Sirve si habla de otra vida.',cuerda:'Sirve si quiere bajar más.',tela:'Sirve si no suelta la pieza.'},
+AYU={cavar:'Sigues cavando a la misma profundidad.',bajar:'Cavas más hondo: es más fácil encontrar piezas, y también más peligroso. Después no puedes volver a subir.',enterrar:'Devuelves los últimos restos que salieron y el dongti baja 1.',tapar:'Se termina el tema y te llevas las piezas.',pala:'Buscas dos veces en el mismo turno, pero lo delicado se rompe.',manos:'Buscas una vez y no rompes nada. Si tocas restos, el dongti sube 1.',sal:'En este turno el dongti no sube, salvo si te poseen. En el mensaje que sigue, tu pareja ve cosas que no están.',nombre:'Sirve si habla de otra vida.',cuerda:'Sirve si quiere bajar más.',tela:'Sirve si no suelta la pieza.'},
 RES={h:['Huesos','Costillas, un fémur o una mano cerrada.'],p:['Pelo','Un mechón largo o una trenza.'],r:['Ropa','Un abrigo o un par de zapatos, mojados.'],f:['Frascos','Con sangre pegada o con un hilo rojo adentro.'],t:['Tierra','Tierra que late o barro con una mano marcada.']},
 /* dónde sale cada pieza */
 DON={cu:'Sale en todas las capas.',pl:'Sale en todas las capas.',ca:'Sale en la capa 1 y en la 2.',am:'Sale en todas las capas.',es:'Sale en la capa 2 y en la 3.',et:'Sale en la capa 2 y en la 3.',va:'Solo sale en la capa 3.'},
-IC={sondeo:'a',excavar:'b',reglas:'c',registro:'d',premios:'e',c1:'f',c2:'g',c3:'h',cavar:'i',bajar:'j',enterrar:'k',tapar:'l',pala:'m',manos:'n',sal:'o',nombre:'p',cuerda:'q',tela:'r',pieza:'s',restos:'t',sintoma:'u',posesion:'v',ve:'w',dongti:'x',marca:'y',pareja:'z',solo:'A',turno:'B',tope:'C',no:'D',muerte:'E',editar:'F',entrega:'G',otro:'H',wones:'I',suelo:'J',peligro:'K',rumor:'L',lugar:'M',aviso:'N',doltap:'O',notocar:'P',activas:'Q',espera:'R',lona:'S'};
+IC={sondeo:'a',excavar:'b',reglas:'c',registro:'d',premios:'e',c1:'f',c2:'g',c3:'h',cavar:'i',bajar:'j',enterrar:'k',tapar:'l',pala:'m',manos:'n',sal:'o',nombre:'p',cuerda:'q',tela:'r',pieza:'s',restos:'t',sintoma:'u',posesion:'v',ve:'w',dongti:'x',marca:'y',pareja:'z',solo:'A',turno:'B',tope:'C',no:'D',muerte:'E',editar:'F',entrega:'G',otro:'H',wones:'I',suelo:'J',peligro:'K',rumor:'L',lugar:'M',aviso:'N',doltap:'O',notocar:'P',activas:'Q',espera:'R',lona:'S',nada:'T'};
 if(tag)window.mokN=1; /* apaga búsquedas, cazas y hallazgos: lo lee el módulo de las apariciones */
 if(CSS!=='no'){if(document.readyState==='loading')document.write('<link rel="stylesheet" href="'+CSS+'">');else document.head.insertAdjacentHTML('beforeend','<link rel="stylesheet" href="'+CSS+'">')}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -264,6 +280,7 @@ function turnos(id,arts,prim){
     o.sale.forEach(function(s){
       if(s.q==='pieza'){if(lo.length<LONA)lo.push(s.p);h+=cosa(s.p.t,'Encontraste una pieza',P[s.p.t][0]+(s.p.r?', rot'+fin(s.p.t):''),s.p.x+(s.p.r?' Se rompió con la pala.':'')+' <em>Vale '+vale(s.p)+' wones.</em>')}
       else if(s.q==='restos')h+=cosa(s.h[0],'Encontraste restos, no se venden',s.h[1],s.h[2]+(o.m==='manos'&&o.capa?' <em>Los tocaste con las manos: el dongti sube 1.</em>':''));
+      else if(s.q==='nada')x('nada','No encontraste nada',s.x);
       else if(s.q==='sintoma')x('sintoma',s.s[0],s.s[1]+(o.m==='sal'?' <em>Por la sal, el dongti no sube.</em>':' <em>El dongti sube 1.</em>'));
       else x('posesion','Te poseyeron',s.x[1]+' <em>El dongti sube 1. En el mensaje que sigue, tu pareja te tiene que salvar.</em>','g')});
     if(o.llena)x('lona','Ya no caben más piezas','La última se queda en el hoyo.');
@@ -273,7 +290,7 @@ function turnos(id,arts,prim){
     if(o.entierra)x('enterrar','Volviste a enterrar','Devolviste esto: '+o.entierra[1].toLowerCase()+'. '+(o.d<o.d0?'<em>El dongti baja 1.</em>':'El dongti ya estaba en 0.'));
     if(o.alu)x('sal',o.alu[0],o.alu[1]+' Lo ves por la sal que usó tu pareja. El dongti no sube.');
     if(o.sinsal)x('sal','Se acabó la sal','Ya se usó dos veces. Este turno fue con manos y tela.');
-    if(o.cierra){lo=E.lona;x('dongti','La tierra se cerró','El dongti llegó a 5 y se acabó el tema. Sales con la mitad de las piezas, y tú y tu pareja bajan 10 % de Cordura.','g')}
+    if(o.cierra){lo=E.lona;x('dongti','La tierra se cerró','El dongti llegó a 5 y se acabó el tema. '+(E.pierde?'Pierdes una pieza, y tú':'Tú')+' y tu pareja bajan 10 % de Cordura.','g')}
     if(o.fin)x('tapar','Tapaste el hoyo','Se terminó el tema. Te llevas '+cuantas(lo.length)+'.');
     if(o.ve&&soy>-1)x('ve',soy===o.u?'Tu pareja leyó un detalle':'Solo lo lees tú',soy===o.u?'Le salió en su pantalla. Pregúntale en el rol qué vio.':o.ve+' Decide si se lo cuentas.','g');
     despues(ultima=ficha(o.k,o.capa,N[o.u],o.a==='soltar'?'Salva a su pareja':ACC[o.a]?ACC[o.a]+(MET[o.m]&&(o.a==='cavar'||o.a==='bajar')?', '+MET[o.m].toLowerCase():''):'',h,o.d,lo.slice()),q[0])});
@@ -316,12 +333,12 @@ function libro(){var k='fosa-r'+ACT,jefe=+(window._userdata||{}).user_level>0,g=
     (function otra(){var n=pg.filter(function(s){return!vi[s]&&(jefe||!g[s]||!g[s].ll||Date.now()-g[s].t>6e5)}).sort(function(a,b){return a-b})[0];if(n===undefined)return;vi[n]=1;trae(ACT,n,function(d){if(d&&$('article.ep',d))mira(d,n);f();setTimeout(otra,1500)})})()}}}
 function pagina(c){
   var ud=window._userdata||{},jefe=+ud.user_level>0,zi=8,ca=0,me='manos',zl=$('.fo-zl',c),ct=$('.fo-ct',c),mr=$('.fo-mr',c),
-  AVI=['Hay poco peligro. Salen pocas piezas.','Salen más piezas. Si tocas restos, te enfermas más.','Las piezas valen el doble. Aquí te pueden poseer.'];
+  AVI=['Hay poco peligro, pero aquí casi no salen piezas.','Salen algunas piezas. Si tocas restos, te enfermas más.','Es donde salen más piezas, y valen el doble. Aquí te pueden poseer.'];
   /* Mesa de Sondeo */
   zl.innerHTML=Z.map(function(z,i){return'<button type="button" data-v="'+i+'"><b>'+z[1]+'</b><small>'+z[2]+'</small>'+marcas(z[4],5)+'</button>'}).join('');
   ct.innerHTML=CAPA.map(function(n,i){return'<button type="button" data-v="'+i+'"><span>'+ic('c'+(i+1))+(i+1)+'. '+n+'</span></button>'}).join('')+'<i></i>';
   mr.innerHTML='<div></div><div class="fo-ch">'+Object.keys(MET).map(function(k){return'<button type="button" data-v="'+k+'">'+ic(k)+MET[k]+'</button>'}).join('')+'</div><p></p><div class="fo-bo"><button type="button" class="fo-b">Inscribirme en este lugar</button><a class="fo-b s">Rolea aquí</a></div>';
-  function mesa(){var z=Z[zi],s=SALE[ca],pi=s[0]+(ca&&z[4]>3?8:0),si=s[2]-(ca>1?z[4]*4-2+(z[4]>3?4:0):0),B=[['pieza','Piezas',pi],['restos','Restos',s[1]],['sintoma','Síntomas',si],['posesion','Posesión',100-pi-s[1]-si]].filter(function(b){return b[2]});
+  function mesa(){var z=Z[zi],s=SALE[ca],pi=s[0]+(ca&&z[4]>3?4:0),po=posee(ca,z[4]),B=[['pieza','Piezas',pi],['restos','Restos',s[1]],['sintoma','Síntomas',s[2]],['posesion','Posesión',po],['nada','Nada',100-pi-s[1]-s[2]-po]].filter(function(b){return b[2]});
     c.style.setProperty('--k',z[5]);ct.style.setProperty('--c',ca);
     prende($$('button',zl),$('[data-v="'+zi+'"]',zl));prende($$('button',ct),$('[data-v="'+ca+'"]',ct));prende($$('.fo-ch button',mr),$('[data-v='+me+']',mr));
     mr.firstChild.innerHTML='<h4>'+z[1]+marcas(z[4],5)+'</h4><div class="fo-g2">'+fila('suelo','Suelo',z[3])+fila(z[6].split(' ')[0],'Sale más',z[6].split(' ').map(function(t){return P[t][0]}).join(', '))+'</div>'+fila('rumor','Rumor',z[8])+fila('c'+(ca+1),CAPA[ca],z[9][ca]+' '+AVI[ca],'g')+'<div class="fo-ba">'+B.map(function(b){return'<div style="flex:'+b[2]+'" class="'+b[0]+'">'+ic(b[0])+'<s>'+b[2]+' %</s>'+b[1]+'</div>'}).join('')+'</div>';
@@ -332,7 +349,7 @@ function pagina(c){
   /* lo que se puede encontrar, y un turno de ejemplo */
   $('.fo-co',c).innerHTML=Object.keys(P).map(function(t){return'<li>'+ic(t)+'<div><b>'+P[t][0]+'</b>'+DON[t]+(P[t][1]?' <em>Con la pala se rompe.</em>':'')+'</div></li>'}).join('')+$('.fo-co',c).innerHTML;
   $('.fo-rs',c).innerHTML=Object.keys(RES).map(function(t){return'<li>'+ic(t)+'<div><b>'+RES[t][0]+'</b>'+RES[t][1]+'</div></li>'}).join('');
-  $('.fo-ej',c).appendChild(ficha(4,1,'Kim Da Hye','Cavar aquí, pala',cosa('ca','Encontraste una pieza',P.ca[0],P.ca[2][0]+' <em>Vale 100 wones.</em>')+cosa('h','Encontraste restos, no se venden',H[0][1],H[0][2]),1,[{t:'cu'},{t:'ca'}]));
+  $('.fo-ej',c).appendChild(ficha(6,1,'Kim Da Hye','Cavar aquí, pala',cosa('ca','Encontraste una pieza',P.ca[0],P.ca[2][0]+' <em>Vale 100 wones.</em>')+cosa('h','Encontraste restos, no se venden',H[0][1],H[0][2]),1,[{t:'ca'}]));
   /* premios */
   $('.fo-pr',c).innerHTML=W.map(function(w){return'<li><img src="'+foto(w)+'" alt="" width="80" height="80"><div><small>'+{c:'Condecoración',h:'Hazaña',r:'Recuerdo'}[w[0][0]]+'</small><b>'+w[1]+'</b>'+w[2]+(w[3]?'<em>'+w[3]+'</em>':'')+'</div></li>'}).join('');
   /* inscripción y entrega: un solo formulario */
@@ -364,7 +381,7 @@ function pagina(c){
     else if(d.q==='UNIDOS'){i='cuerda';h='Ya tienes pareja. Elige un lugar con ella, abre el tema ahí con la etiqueta «Fosa» e inscríbelo aquí.'}
     else if(!z)return null;
     else if(d.q==='PAREJA'){i='pareja';h='Tema inscrito en '+z[1]+', '+z[2]+'. Peligro '+z[4]+' de 5.'}
-    else{var l=piezas(d.p[4]);i='entrega';h='Entregaste '+cuantas(l.length)+' de '+z[1]+': '+esc(junta(l.map(dijo)))+'. Cobras '+suma(l)+' wones, y tu pareja lo mismo.<br><em>«'+(l.length<3?'Esto sirve para una esquina.':l.length<5?'Con esto levanto un muro. No preguntes cuál.':'Hoy no se me mueve ninguna casa.')+'»</em><div class="fo-gn" data-e="'+esc(d.k||'')+'">'+(d.p[5]||'').split(',').filter(function(x){return!/manos de|tres hoyos/i.test(x)}).map(function(x){return premio(x.trim())}).join('')+'</div>'}
+    else{var l=piezas(d.p[4]);i='entrega';h='Entregaste '+cuantas(l.length)+' de '+z[1]+': '+esc(junta(l.map(dijo)))+'. Cobras '+suma(l)+' wones, y tu pareja lo mismo.<br><em>«'+(l.length<2?'Esto sirve para una esquina.':l.length<3?'Con esto levanto un muro. No preguntes cuál.':'Hoy no se me mueve ninguna casa.')+'»</em><div class="fo-gn" data-e="'+esc(d.k||'')+'">'+(d.p[5]||'').split(',').filter(function(x){return!/manos de|tres hoyos/i.test(x)}).map(function(x){return premio(x.trim())}).join('')+'</div>'}
     return caja(ic(i)+'<div><h4>'+y+'</h4>'+h+'</div>'+(numero(d.u)?'<a class="fo-b" href="'+esc(d.u)+'">Ver el tema</a>':''),'re')}
   var L=libro();
   $$('article.ep').forEach(function(p){var k=$('.content',p),hay=0;if(!k||$('.fosa',p))return;var rol=0,l=lineas(k).map(function(d){var x=linea(d),t;if(x){x.k=p.id;t=tarjeta(x)}if(t)hay=1;else if(d.textContent.trim()||$('img',d))rol=1;return t||d});if(!hay)return;if(!rol)p.classList.add('fo-u');k.innerHTML='';l.forEach(function(d){if(d.className||d.textContent.trim()||$('img',d))k.appendChild(d)})});
@@ -380,7 +397,7 @@ function pagina(c){
       if(ent.some(igual))return;ent.push(x);x.l=piezas(x.p[4]);tot+=x.l.length;
       /* la condecoración y Tres hoyos dependen de todas tus entregas */
       n.forEach(function(w){var q=por[llano(w)]=por[llano(w)]||{n:0,z:{}},a=q.n,b=Object.keys(q.z).length;q.n+=x.l.length;if(x.l.length)q.z[x.p[2]]=1;
-        [a<3&&q.n>2&&'Manos de tierra',b<3&&Object.keys(q.z).length>2&&'Tres hoyos'].forEach(function(y){if(y)$$('.fo-gn[data-e="'+x.k+'"]').forEach(function(g){var id=llano(y+w);if(!$('[data-g="'+id+'"]',g))g.insertAdjacentHTML('afterbegin',premio(y+' ('+w+')',id))})})})});
+        [a<2&&q.n>1&&'Manos de tierra',b<3&&Object.keys(q.z).length>2&&'Tres hoyos'].forEach(function(y){if(y)$$('.fo-gn[data-e="'+x.k+'"]').forEach(function(g){var id=llano(y+w);if(!$('[data-g="'+id+'"]',g))g.insertAdjacentHTML('afterbegin',premio(y+' ('+w+')',id))})})})});
     R={par:par,solo:solo};var hay=par.length+solo.length+uni.length+ent.length,tem=par.concat(ent.filter(function(x){return!par.some(function(y){return numero(y.u)===numero(x.u)})}));
     $$('.au',c).forEach(function(x){x.remove()});$$('.ej',c).forEach(function(x){x.hidden=!!hay});
     function pon(s,l,f,no){if(hay)$(s,c).insertAdjacentHTML('afterbegin',l.map(f).join('')||(no?'<li class="au">'+no+'</li>':''))}
