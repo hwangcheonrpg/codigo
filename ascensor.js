@@ -198,7 +198,8 @@ function revisa(doc,pg){
 /* ---------- letrero de luces ---------- */
 var F7={'0':[14,17,19,21,25,17,14],'1':[4,12,4,4,4,4,14],'2':[14,17,1,2,4,8,31],'3':[31,2,4,2,1,17,14],'4':[2,6,10,18,31,2,2],'5':[31,16,30,1,1,17,14],'6':[6,8,16,30,17,17,14],'7':[31,1,2,4,8,8,8],'8':[14,17,17,14,17,17,14],'9':[14,17,17,15,1,2,12],A:[14,17,17,31,17,17,17],E:[31,16,16,30,16,16,31],F:[31,16,16,30,16,16,16],I:[14,4,4,4,4,4,14],K:[17,18,20,24,20,18,17],L:[16,16,16,16,16,16,31],O:[14,17,17,17,17,17,14],R:[30,17,17,30,20,18,17],S:[15,16,16,14,1,1,30],V:[17,17,17,17,17,10,4],' ':[0,0,0,0,0,0,0],v:[0,0,31,14,4,0,0],u:[0,0,4,14,31,0,0]};
 function luces(t,ancho){var d='',x0=(ancho-(t.length*6-1))/2|0;t.split('').forEach(function(c,i){(F7[c]||F7[' ']).forEach(function(f,y){for(var x=0;x<5;x++)if(f>>(4-x)&1)d+='M'+((x0+i*6+x)*4+2)+' '+(y*4+2)+'h0'})});return d}
-function led(el,t){var a=+el.dataset.a;el.innerHTML='<svg viewBox="0 0 '+a*4+' 28" aria-hidden="true"><path d="'+luces(t,a)+'"/><path class="asc30-sa" d="'+luces(a>20?'44':'F',a)+'"/></svg>';el.setAttribute('aria-label',t)}
+function ico(n){return'<i class="asc30-i asc30-i-'+n+'"></i>'}
+function led(el,t,n){var a=+el.dataset.a;el.innerHTML='<svg viewBox="0 0 '+a*4+' 28" aria-hidden="true"><path d="'+luces(t,a)+'"/><path class="asc30-sa" d="'+luces(a>20?'44':'F',a)+'"/></svg>';if(n)el.setAttribute('aria-label',n)}
 function dos(n){return n===4?' F':(n<10?' ':'')+n}
 function lampara(n){return'<span class="asc30-la" title="Nivel '+n+'">'+[1,2,3,4].map(function(i){return'<i'+(i<=n?' class="on"':'')+'></i>'}).join('')+'</span>'}
 function piso(n){return n===4?'F':n}
@@ -230,7 +231,7 @@ function dibuja(r){
   else if(f.w<e.w)fin='Bajas del '+piso(e.w)+' al '+piso(f.w);
   else if(f.w>e.w)fin='Subes del '+piso(e.w)+' al '+piso(f.w);
   else fin='Sigues en el piso '+piso(f.w);
-  s='<div class="asc30-v n'+f.n+(c.b===0?' mal':c.b?' bien':'')+'"><div class="asc30-vf">'+(c.i?'<img src="'+foto(c.i)+'" alt="'+esc(c.q||c.h)+'" loading="lazy">':'<i class="asc30-pu"></i><i class="asc30-pu"></i>')+'</div><div class="asc30-vt"><p class="asc30-l">'+(c.b===undefined||c.v===undefined?'Ascensor de servicio':c.b?'Acertaste':'Te equivocaste')+'</p><h4>'+c.h+'</h4>'+(c.q?'<p class="asc30-vq">'+c.q+'</p>':'')+'<p>'+(c.v?'<b>'+c.v+'.</b> ':'')+c.t+'</p></div><div class="asc30-vp"><div class="asc30-led" data-a="13"></div><b>'+fin+'</b>'+lampara(f.n)+'<span>Nivel '+f.n+'</span></div></div>';
+  s='<div class="asc30-v n'+f.n+(c.b===0?' mal':c.b?' bien':'')+'"><div class="asc30-vf">'+(c.i?'<img src="'+foto(c.i)+'" alt="'+esc(c.q||c.h)+'" loading="lazy">':'<i class="asc30-pu"></i><i class="asc30-pu"></i>')+'</div><div class="asc30-vt"><p class="asc30-l">'+(c.b===undefined||c.v===undefined?ico('entra')+'Ascensor de servicio':c.b?ico('acierta')+'Acertaste':ico('falla')+'Te equivocaste')+'</p><h4>'+c.h+'</h4>'+(c.q?'<p class="asc30-vq">'+c.q+'</p>':'')+'<p>'+(c.v?'<b>'+c.v+'.</b> ':'')+c.t+'</p></div><div class="asc30-vp"><div class="asc30-led" data-a="13"></div><b>'+fin+'</b><span>Nivel '+f.n+lampara(f.n)+'</span></div></div>';
   r.j.innerHTML=s;r.j.classList.add('ya');
   led($('.asc30-led',r.j),f.o&SALIO?' 1':f.o&ATRAPADO?' F':dos(f.w));
 }
@@ -241,40 +242,42 @@ function premia(e){
   return $$('.asc30-pr li',cab).filter(function(li){return!!g[li.dataset.r]});
 }
 
+function ganado(e){var l=premia(e);return l.length?'<p>Ganaste esto. Pídelo con el botón del final de la página.</p><div class="asc30-ga">'+l.map(function(li){return'<span><img src="'+$('img',li).getAttribute('src')+'" alt="">'+$('b',li).textContent+'</span>'}).join('')+'</div>':''}
+
 /* ---------- tu turno ---------- */
 function mio(){var g=gente[yo.user_id];return g?abre(guarda(g.e)):nuevo()}
 function traba(e){
   if(!+yo.session_logged_in)return'Conéctate para entrar al ascensor.';
-  if(e.o&SALIO)return'Ya saliste del edificio. Pide tus premios en el botón 1.';
+  if(e.o&SALIO)return'Ya saliste del edificio. Pide tus premios al final de la página.';
   if(e.o&ATRAPADO&&e.o&SEGUNDO)return'Te quedaste en el cuarto piso en tu segundo intento. El evento termina aquí para ti.';
   if(ult&&ult.id===String(yo.user_id))return'El último mensaje es tuyo. Espera a que publique otro personaje.';
   if(e.d===hoy()&&e.h>=TOPE)return'Ya publicaste '+TOPE+' veces hoy. Puedes volver mañana.';
   return'';
 }
-function botones(l){$('.asc30-ac',cab).innerHTML=l.map(function(b){return'<button type="button" class="asc30-b '+(b[2]||'')+'" data-k="'+b[0]+'">'+b[1]+'</button>'}).join('');$$('.asc30-ac .asc30-b',cab).forEach(function(b){b.onclick=function(){publica(b.dataset.k)}})}
-function escena(src,ab){var i=$('.asc30-es img',cab),s=$('.asc30-es',cab);var n=('  '+piso(+$('.asc30-l1',cab).dataset.p||30)).slice(-2).split('');$$('.asc30-es .asc30-pu',cab).forEach(function(p,j){p.dataset.n=n[j].trim()});if(i.getAttribute('src')!==src){s.classList.remove('ab');i.src=src}setTimeout(function(){s.classList.toggle('ab',!!ab)},120)}
-function pon(n){cab.className=cab.className.replace(/ ?\bn[0-4]\b/,'')+' n'+n;led($('.asc30-l2',cab),LUZ[n]);$$('[data-lv]',cab).forEach(function(b){b.classList.toggle('on',+b.dataset.lv===n);b.setAttribute('aria-pressed',+b.dataset.lv===n)});$$('.asc30-lv',cab).forEach(function(p,i){p.classList.toggle('on',i===n)})}
+function botones(l){$('.asc30-ac',cab).innerHTML=l.map(function(b){return'<button type="button" class="asc30-b '+(b[2]||'')+'" data-k="'+b[0]+'">'+ico(b[3])+b[1]+'</button>'}).join('');$$('.asc30-ac .asc30-b',cab).forEach(function(b){b.onclick=function(){publica(b.dataset.k)}})}
+function escena(src,ab){var i=$('.asc30-es img',cab),s=$('.asc30-es',cab);if(i.getAttribute('src')!==src){s.classList.remove('ab');i.src=src}setTimeout(function(){s.classList.toggle('ab',!!ab)},120)}
+function pon(n){cab.className=cab.className.replace(/ ?\bn[0-4]\b/,'')+' n'+n;led($('.asc30-l2',cab),LUZ[n],'Cabina: '+LUZ[n]);$$('[data-lv]',cab).forEach(function(b){b.classList.toggle('on',+b.dataset.lv===n);b.setAttribute('aria-pressed',+b.dataset.lv===n)});$$('.asc30-lv',cab).forEach(function(p,i){p.classList.toggle('on',i===n)})}
+var PUERTA=[['s','Dejar subir','','sube'],['c','Cerrar puertas','','cierra']];
 function pinta(){
   var e=mio(),t=$('.asc30-tu',cab),no=traba(e),d,h=$('h3',t),q=$('.asc30-qu',t),a='',F=e.w===4;
-  $('.asc30-l1',cab).dataset.p=e.o&SALIO?1:e.w;
-  led($('.asc30-l1',cab),(e.o&SALIO?' 1':dos(e.w))+(e.o&(SALIO|ATRAPADO)?' ':e.r||!e.p?'v':e.m?'u':'v'));
+  led($('.asc30-l1',cab),(e.o&SALIO?' 1':dos(e.w))+(e.o&(SALIO|ATRAPADO)?' ':e.r||!e.p?'v':e.m?'u':'v'),'Piso '+(e.o&SALIO?1:piso(e.w)));
   if(prueba<0)pon(e.n);
   if(!e.p||e.o&ATRAPADO&&!(e.o&SEGUNDO)){
     if(e.p){h.textContent='Te quedaste en el cuarto piso';q.innerHTML='<p>Puedes volver a subir una sola vez. Rolea cómo sales del F y vuelves a entrar a la cabina. Empiezas otra vez en el 30, sin pasajeros y sin daños.</p>';escena(foto(21),1)}
-    else{h.textContent='Estás en el piso 30';q.innerHTML='<p>La puerta de la escalera está tapiada con ladrillos. Te queda este ascensor y las puertas están cerradas.</p><p>Rolea cómo llegaste hasta aquí y cómo entras a la cabina. El motivo lo eliges tú: una apuesta, una persona que buscas o una llave equivocada que te dieron en recepción.</p>';escena(foto(1),0)}
-    botones([['i','Entrar al ascensor']]);
-  }else if(e.o&SALIO){h.textContent='Saliste del edificio';q.innerHTML='<p>Las puertas se abren en el primer piso y ves la calle. Salieron contigo '+e.x+(e.x===1?' persona viva':' personas vivas')+'.</p>';escena(foto(22),1);botones([])}
-  else if(e.o&ATRAPADO){h.textContent='Te quedaste en el cuarto piso';q.innerHTML='<p>La cabina no vuelve a subir.</p>';escena(foto(21),1);botones([])}
-  else if(e.o&CAE){h.textContent='La cabina cae';q.innerHTML='<p>Se cortó el cable y perdiste a tus pasajeros. Queda una palanca roja junto al tablero. Rolea la caída y cómo tiras del freno.</p><p>La mitad de las veces aguanta. Si se rompe, te quedas en el cuarto piso.</p>';escena(foto(23),1);botones([['f','Tirar del freno','ro']])}
+    else{h.textContent='Estás en el piso 30';q.innerHTML='<p>Las puertas están cerradas. Rolea cómo llegaste hasta aquí y cómo entras a la cabina.</p><p>El motivo lo eliges tú: una apuesta, una persona que buscas o una llave equivocada que te dieron en recepción.</p>';escena(foto(1),0)}
+    botones([['i','Entrar al ascensor','','umbral']]);
+  }else if(e.o&SALIO){h.textContent='Saliste del edificio';q.innerHTML='<p>Las puertas se abren en el primer piso y ves la calle. Salieron contigo '+e.x+(e.x===1?' persona viva':' personas vivas')+'.</p>'+ganado(e);escena(foto(22),1);botones([])}
+  else if(e.o&ATRAPADO){h.textContent='Te quedaste en el cuarto piso';q.innerHTML='<p>La cabina no vuelve a subir.</p>'+ganado(e);escena(foto(21),1);botones([])}
+  else if(e.o&CAE){h.textContent='La cabina cae';q.innerHTML='<p>Se cortó el cable y perdiste a tus pasajeros. Queda una palanca roja junto al tablero. Rolea la caída y cómo tiras del freno.</p><p>La mitad de las veces aguanta. Si se rompe, te quedas en el cuarto piso.</p>';escena(foto(23),1);botones([['f','Tirar del freno','','freno']])}
   else if(e.v<0){h.textContent='El dado no salió';q.innerHTML='<p>Tu último mensaje se publicó sin dado. Avisa a la administración para que lo arregle.</p>';botones([])}
   else{
     d=detalles(e);h.textContent=d.n;
-    if(F)a='<p>La cabina se detuvo sola en el cuarto piso. Está oscuro y no ves a quien espera, solo lo oyes.</p>';
+    if(F)a='<p>La cabina se detuvo sola en el cuarto piso. Está oscuro y solo oyes a quien espera.'+(e.n<4&&!(e.o&ESPERO)?' Puedes esperar para oír más, pero el nivel sube uno.':'')+'</p>';
     q.innerHTML=a+lista(d);escena(foto(d.i),1);
-    if(F)botones([['s','Dejar subir'],['c','Cerrar puertas']].concat(e.n<4&&!(e.o&ESPERO)?[['e','Esperar y escuchar','li']]:[]));
-    else botones([['s','Dejar subir'],['c','Cerrar puertas']].concat(e.o&BOTON?[]:[['b','Botón de emergencia','ro']]));
+    if(F)botones(PUERTA.concat(e.n<4&&!(e.o&ESPERO)?[['e','Esperar y escuchar','li','oido']]:[]));
+    else botones(PUERTA.concat(e.o&BOTON?[]:[['b','Botón de emergencia','li','alarma']]));
   }
-  $('.asc30-da',t).innerHTML=e.p&&!(e.o&(SALIO|ATRAPADO|CAE))?'<span>Piso <b>'+piso(e.w)+'</b></span><span>Nivel <b>'+e.n+'</b>'+lampara(e.n)+'</span><span>Contigo <b>'+e.x+'</b></span>'+(e.q<3&&!F?'<span class="asc30-ay">Tu pasajero '+AYUDA[e.q]+'</span>':''):'';
+  $('.asc30-da',t).innerHTML=e.p&&!(e.o&(SALIO|ATRAPADO|CAE))?'<span>'+ico('piso')+'Piso <b>'+piso(e.w)+'</b></span><span>'+ico('peligro')+'Nivel <b>'+e.n+'</b>'+lampara(e.n)+'</span><span>'+ico('contigo')+'Contigo <b>'+e.x+'</b></span>'+(e.q<3&&!F?'<span class="asc30-ay">'+ico('aviso')+'Tu pasajero '+AYUDA[e.q]+'</span>':''):'';
   $('.asc30-ob',t).innerHTML=e.p&&!(e.o&(SALIO|ATRAPADO))?$('.asc30-ro',$$('.asc30-lv',cab)[e.n]).innerHTML:'';
   $$('.asc30-ac .asc30-b',cab).forEach(function(b){b.disabled=!!no});
   $('.asc30-tu textarea',cab).disabled=!+yo.session_logged_in||!$('.asc30-ac .asc30-b',cab);
@@ -290,14 +293,14 @@ function avisa(s){var n=cuenta($('.asc30-tu textarea',cab).value);$('.asc30-tu .
 function estado(e){return e.o&SALIO?'Escapó':e.o&ATRAPADO?'Atrapado':e.o&CAE?'Cayendo':'En descenso'}
 function fila(id){
   var g=gente[id],e=g.e,w=e.o&SALIO?1:e.w,p=+yo.user_level>0?premia(e).map(function(li){return $('b',li).textContent}):[];
-  return'<li class="'+(e.o&SALIO?'sa':e.o&ATRAPADO?'at':'')+'"><b>'+esc(g.n)+'</b><i class="asc30-hu" style="--w:'+w+'"></i><span>Piso '+piso(w)+'</span>'+lampara(e.n)+'<em>'+estado(e)+'</em>'+(g.m?'<a href="/t'+tema+(g.g?'p'+g.g:'')+'-#'+g.m+'">Último turno</a>':'<a></a>')+(p.length?'<small>Ganó: '+esc(p.join(', '))+'</small>':'')+'</li>';
+  return'<li class="'+(e.o&SALIO?'sa':e.o&ATRAPADO?'at':'')+'"><a'+(g.m?' href="/t'+tema+(g.g?'p'+g.g:'')+'-#'+g.m+'" title="Ver su último turno"':'')+'><b>'+esc(g.n)+'</b></a><i class="asc30-hu" style="--w:'+w+'"></i><span>Piso '+piso(w)+'</span>'+lampara(e.n)+'<em>'+estado(e)+'</em>'+(p.length?'<small>Ganó: '+esc(p.join(', '))+'</small>':'')+'</li>';
 }
 function bitacora(){
   var u=$('.asc30-au',cab),ids=Object.keys(gente),todos=u.classList.contains('todos'),mano=$$('.asc30-bi:not(.asc30-au) li:not(.ej) b',cab).map(function(b){return b.textContent.trim().toUpperCase()});
   ids=ids.filter(function(x){return mano.indexOf(gente[x].n.toUpperCase())<0}).sort(function(a,b){return(gente[a].e.o&SALIO?1:gente[a].e.w)-(gente[b].e.o&SALIO?1:gente[b].e.w)});
   if(!todos)ids=ids.filter(function(x){return x===String(yo.user_id)});
-  u.innerHTML=ids.length?ids.map(fila).join(''):'<li class="va">'+(todos?'Todavía no entra ningún personaje.':'Todavía no entras al ascensor.')+'</li>';
-  $('.asc30-todos',cab).textContent=todos?'Ver solo el mío':'Ver a todos ('+Object.keys(gente).length+')';
+  u.innerHTML=ids.length?ids.map(fila).join(''):'<li class="va">'+(todos?'Todavía no entra ningún personaje':'Todavía no entras al ascensor')+'</li>';
+  $('.asc30-todos',cab).innerHTML=ico('todos')+(todos?'Ver solo el mío':'Ver a todos ('+Object.keys(gente).length+')');
 }
 
 /* ---------- publicar ---------- */
@@ -333,22 +336,18 @@ function publica(k){
       try{localStorage.removeItem('ascensor-rol')}catch(x){}
       t.value='';var u=a.getAttribute('href');location.href=u;if(u.split('#')[0]===location.pathname)location.reload();
     });
-  }).catch(function(){envia=0;pinta();avisa('No se pudo publicar. Tu rol sigue aquí: espera un momento y vuelve a intentarlo, o usa los códigos del botón !')});
+  }).catch(function(){envia=0;pinta();avisa('No se pudo publicar. Tu rol sigue aquí: espera un momento y vuelve a intentarlo, o usa los códigos de más abajo')});
 }
 /* códigos de respaldo, ya llenos con los datos de quien mira */
 function codigos(e){
-  var q='Escribe aquí tu rol, con 50 palabras o más.\n\n',l=e.o&CAE?[['f','Tirar del freno']]:!e.p||e.o&ATRAPADO&&!(e.o&SEGUNDO)?[]:e.o&(SALIO|ATRAPADO)||e.v<0?[]:[['s','Dejar subir'],['c','Cerrar puertas']];
-  $('.asc30-c1',cab).value=q+ficha(nuevo(),'i');
-  var b=$('.asc30-cq',cab),k=b.dataset.k;
-  if(!l.some(function(x){return x[0]===k}))k=b.dataset.k=l.length?l[0][0]:'';
-  b.innerHTML=l.map(function(x){return'<button type="button" class="asc30-b li'+(x[0]===k?' on':'')+'" data-q="'+x[0]+'">'+x[1]+'</button>'}).join('');
-  $$('button',b).forEach(function(z){z.onclick=function(){b.dataset.k=z.dataset.q;codigos(mio())}});
-  $('.asc30-c2',cab).value=k?q+ficha(mio(),k):'Cuando estés en una parada, aquí sale tu código de turno.';
-  $('.asc30-c2+button',cab).disabled=!k;
+  var l=!e.p||e.o&ATRAPADO&&!(e.o&SEGUNDO)?[['i','Inscripción']]:e.o&(SALIO|ATRAPADO)||e.v<0&&!(e.o&CAE)?[]:e.o&CAE?[['f','Turno: tirar del freno']]:[['s','Turno: dejar subir'],['c','Turno: cerrar puertas']],q=$('.asc30-cq',cab);
+  q.innerHTML=l.map(function(x){return'<button type="button" class="asc30-b li" data-q="'+x[0]+'">'+(x[0]==='c'?'':ico('copia'))+x[1]+'</button>'}).join('');
+  $$('button',q).forEach(function(b){b.onclick=function(){copia(b)}});
 }
 function copia(b){
-  var t=b.previousElementSibling,ok=function(){b.textContent='Copiado';setTimeout(function(){b.textContent='Copiar código'},1800)};
-  t.select();if(navigator.clipboard)navigator.clipboard.writeText(t.value).then(ok,function(){document.execCommand('copy');ok()});else{document.execCommand('copy');ok()}
+  var t=$('.asc30-c1',cab),s=b.innerHTML,ok=function(){b.textContent='Copiado';setTimeout(function(){b.innerHTML=s},1800)};
+  t.value='Escribe aquí tu rol, con 50 palabras o más.\n\n'+ficha(mio(),b.dataset.q);
+  if(navigator.clipboard)navigator.clipboard.writeText(t.value).then(ok,function(){t.select();document.execCommand('copy');ok()});else{t.select();document.execCommand('copy');ok()}
 }
 function pide(){
   var e=mio(),l=premia(e).map(function(li){return $('b',li).textContent}),q=$('#quickreply textarea[name=message]')||$('form textarea[name=message]'),i=null,
@@ -364,13 +363,8 @@ function empieza(){
   cab=$('.asc30');
   if(!cab||!tema){return}
   IMG=cab.dataset.img;
-  $$('.asc30-bo button',cab).forEach(function(b,i){b.onclick=function(){
-    $$('.asc30-bo button',cab).forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});
-    $$('.asc30-ho>section',cab).forEach(function(s,j){s.classList.toggle('on',i===j)});
-    if(i!==3&&prueba>-1){prueba=-1;pon(mio().n)}
-  }});
-  $$('[data-lv]',cab).forEach(function(b){b.onclick=function(){prueba=+b.dataset.lv;pon(prueba)}});
-  $$('.asc30-cp',cab).forEach(function(b){b.onclick=function(){copia(b)}});
+  /* mirar un nivel: se apaga al tocarlo otra vez */
+  $$('[data-lv]',cab).forEach(function(b){b.onclick=function(){var n=+b.dataset.lv;prueba=prueba===n?-1:n;pon(prueba<0?mio().n:n)}});
   revisa(document,pagina()).forEach(function(r){if(r.e)dibuja(r);else if(r.j)r.j.classList.add('ya')});
   var t=$('.asc30-tu textarea',cab);
   try{t.value=localStorage.getItem('ascensor-rol')||''}catch(x){}
